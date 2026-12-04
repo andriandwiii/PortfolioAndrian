@@ -169,7 +169,7 @@ export const projectsData: Record<Language, ProjectItem[]> = {
     {
       id: "portfolio",
       code: "PRJ-05",
-      title: "Portfolio Atelier V2",
+      title: "Personal Portfolio V2",
       org: "Personal Project",
       role: "Frontend Architect & Designer",
       period: "2026",
@@ -184,7 +184,7 @@ export const projectsData: Record<Language, ProjectItem[]> = {
       ],
       tags: ["React", "TypeScript", "Tailwind CSS", "Framer Motion"],
       hasCaseStudy: true,
-      githubUrl: "https://github.com/andriandwiii/Portfolio.git",
+      githubUrl: "https://github.com/andriandwiii/PortfolioAndrian.git",
       imageUrl:
         "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1200&auto=format&fit=crop",
     },
@@ -279,7 +279,7 @@ export const projectsData: Record<Language, ProjectItem[]> = {
     {
       id: "portfolio",
       code: "PRJ-05",
-      title: "Portfolio Atelier V2",
+      title: "Personal Portfolio V2",
       org: "Personal Project",
       role: "Frontend Architect & Designer",
       period: "2026",
@@ -294,7 +294,7 @@ export const projectsData: Record<Language, ProjectItem[]> = {
       ],
       tags: ["React", "TypeScript", "Tailwind CSS", "Framer Motion"],
       hasCaseStudy: true,
-      githubUrl: "https://github.com/andriandwiii/Portfolio.git",
+      githubUrl: "https://github.com/andriandwiii/PortfolioAndrian.git",
       imageUrl:
         "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1200&auto=format&fit=crop",
     },
@@ -502,14 +502,14 @@ Melakukan 3 iterasi desain berdasarkan umpan balik, termasuk penyesuaian hierark
     },
 
     portfolio: {
-      title: "Portfolio Atelier V2 — Arsitektur Editorial & Dual-Theme System",
+      title: "Personal Portfolio V2 — Arsitektur Editorial & Dual-Theme System",
       subtitle: "Rancang Ulang Total UI/UX dengan Swiss Grid, Command Palette & Mode Terang/Gelap",
       sections: {
         problem: `Portofolio generasi pertama memiliki beberapa keterbatasan UX seperti scroll-locking pada hero yang memperlambat akses konten, pola akordeon berulang di banyak bagian, dan interaksi proyek yang bergantung pada hover desktop.
 
 Untuk portofolio generasi kedua ini, tujuannya adalah merombak 100% seluruh sistem visual, navigasi, struktur informasi, dan pola interaksi agar terasa lebih cepat, matang, berkarakter editorial, dan ramah di perangkat sentuh maupun desktop.`,
 
-        solution: `Seluruh arsitektur UI/UX dibangun ulang dari nol dengan pendekatan **Obsidian & Archival Paper Atelier**:
+        solution: `Seluruh arsitektur UI/UX dibangun ulang dari nol dengan pendekatan **Obsidian & Archival Paper**:
 
 **1. Sistem Tema Ganda (Mode Gelap & Mode Terang)**
 Menggunakan CSS variables RGB dinamis pada \`tailwind.config.js\` dan \`ThemeContext\` sehingga pengunjung dapat beralih mulus antara *Obsidian Dark* (\`#0B0C0E\`) dan *Daylight Archival Paper* (\`#F3EFE7\`) dengan persistensi \`localStorage\`.
@@ -743,14 +743,14 @@ Performed 3 design iterations based on feedback, including CTA hierarchy adjustm
     },
 
     portfolio: {
-      title: "Portfolio Atelier V2 — Editorial Architecture & Dual-Theme System",
+      title: "Personal Portfolio V2 — Editorial Architecture & Dual-Theme System",
       subtitle: "Ground-Up UI/UX Overhaul with Swiss Grid, Command Palette & Light/Dark Modes",
       sections: {
         problem: `The first-generation portfolio suffered from scroll-locking on hero entry, repeated identical accordion lists across multiple sections, and desktop-only hover card reveals that hid vital project context on mobile devices.
 
 For this second edition, the objective was a complete 100% UI/UX overhaul—creating a faster, non-blocking, distinctly editorial engineering showcase without any carryover layout patterns.`,
 
-        solution: `Rebuilt from the ground up around an **Obsidian & Archival Paper Atelier** design language:
+        solution: `Rebuilt from the ground up around an **Obsidian & Archival Paper** design language:
 
 **1. Dual-Theme System (Dark Obsidian & Daylight Archival Paper)**
 Powered by dynamic RGB CSS variables inside \`tailwind.config.js\` and \`ThemeContext\`, allowing instant switching between *Obsidian Dark* (\`#0B0C0E\`) and *Daylight Archival Paper* (\`#F3EFE7\`) with \`localStorage\` persistence.
