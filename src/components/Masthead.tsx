@@ -1,7 +1,8 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
 import { useLanguage } from "../context/LanguageContext";
 import { useTheme } from "../context/ThemeContext";
+import { useDialogA11y } from "../hooks/useDialogA11y";
 import { projectsData, socialLinks } from "../data/portfolio";
 import { CloseIcon, CommandIcon, FileTextIcon, ArrowUpRightIcon, SunIcon, MoonIcon } from "./Icons";
 
@@ -19,6 +20,15 @@ export default function Masthead({ onOpenResume, onOpenCaseStudy }: MastheadProp
   const [cmdOpen, setCmdOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [query, setQuery] = useState("");
+  const cmdDialogRef = useRef<HTMLDivElement>(null);
+  const cmdInputRef = useRef<HTMLInputElement>(null);
+
+  useDialogA11y({
+    open: cmdOpen,
+    onClose: () => setCmdOpen(false),
+    containerRef: cmdDialogRef,
+    initialFocusRef: cmdInputRef,
+  });
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 220, damping: 32, restDelta: 0.001 });
@@ -49,20 +59,19 @@ export default function Masthead({ onOpenResume, onOpenCaseStudy }: MastheadProp
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Keyboard shortcut Ctrl+K / Cmd+K for Command Palette
+  // Handle global Ctrl+K / Cmd+K shortcut and mobile menu Escape key
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
         setCmdOpen((prev) => !prev);
-      } else if (e.key === "Escape") {
-        setCmdOpen(false);
+      } else if (e.key === "Escape" && mobileMenuOpen) {
         setMobileMenuOpen(false);
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
+  }, [mobileMenuOpen]);
 
   const projects = projectsData[language];
 
@@ -80,7 +89,7 @@ export default function Masthead({ onOpenResume, onOpenCaseStudy }: MastheadProp
     ...projects.map((p) => ({
       id: `case-${p.id}`,
       group: language === "id" ? "Studi Kasus Proyek" : "Project Case Studies",
-      label: `${p.code} — ${p.title}`,
+      label: `${p.code} · ${p.title}`,
       hint: p.category,
       run: () => {
         onOpenCaseStudy(p.id);
@@ -127,7 +136,7 @@ export default function Masthead({ onOpenResume, onOpenCaseStudy }: MastheadProp
     {
       id: "action-github",
       group: language === "id" ? "Tautan Luar" : "External",
-      label: "GitHub — @andriandwiii",
+      label: "GitHub (@andriandwiii)",
       hint: "github.com",
       run: () => {
         window.open(socialLinks.github, "_blank", "noreferrer");
@@ -147,7 +156,6 @@ export default function Masthead({ onOpenResume, onOpenCaseStudy }: MastheadProp
     <>
       <header className="no-print fixed top-0 left-0 right-0 z-50 bg-void/90 backdrop-blur-md border-b border-ivory/10">
         <div className="max-w-[1440px] mx-auto px-3 sm:px-8 h-14 flex items-center justify-between gap-2 sm:gap-4">
-          {/* Left Identity + Live Status */}
           <a href="#intro" className="flex items-center gap-2 sm:gap-3 group shrink-0 min-w-0">
             <span className="w-7 h-7 bg-ember text-void font-mono font-bold text-xs flex items-center justify-center tracking-tighter transition-transform group-hover:rotate-6 shrink-0">
               ADS
@@ -156,16 +164,14 @@ export default function Masthead({ onOpenResume, onOpenCaseStudy }: MastheadProp
               <span className="font-display font-bold text-xs sm:text-sm tracking-tight text-ivory truncate">
                 Porto <span className="text-ember">Andrian</span>
               </span>
-              <span className="hidden sm:flex items-center gap-1.5 font-mono text-[10px] tracking-[0.14em] text-ash mt-0.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-volt animate-pulse" />
+              <span className="hidden sm:block font-mono text-[10px] tracking-[0.12em] text-ash mt-0.5">
                 {t("statusAvailable")}
               </span>
             </div>
           </a>
 
-          {/* Center Architectural Navigation Rail (Desktop) */}
           <nav
-            aria-label="Primary Navigation"
+            aria-label={language === "id" ? "Navigasi Utama" : "Primary Navigation"}
             className="hidden xl:flex items-center gap-1 bg-slatebase/90 border border-ivory/10 px-1.5 py-1"
           >
             {navItems.map((item) => {
@@ -174,6 +180,7 @@ export default function Masthead({ onOpenResume, onOpenCaseStudy }: MastheadProp
                 <a
                   key={item.id}
                   href={item.href}
+                  aria-current={isActive ? "location" : undefined}
                   className={`relative px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.08em] transition-colors ${
                     isActive ? "text-void font-semibold" : "text-ash hover:text-ivory"
                   }`}
@@ -191,29 +198,27 @@ export default function Masthead({ onOpenResume, onOpenCaseStudy }: MastheadProp
             })}
           </nav>
 
-          {/* Right Controls */}
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-            {/* Command Palette Button */}
             <button
               type="button"
               onClick={() => {
                 setQuery("");
                 setCmdOpen(true);
               }}
+              aria-expanded={cmdOpen}
               className="hidden md:inline-flex items-center gap-2 px-2.5 py-1.5 border border-ivory/15 bg-slatebase hover:border-ember/60 text-ash hover:text-ivory font-mono text-[11px] transition-colors"
               title="Command Palette (Ctrl+K)"
             >
               <CommandIcon className="w-3.5 h-3.5 text-ember" />
               <span>{t("cmdTrigger")}</span>
-              <kbd className="px-1.5 py-0.5 text-[10px] bg-void border border-ivory/15 text-ivory/80">
+              <kbd className="px-1.5 py-0.5 text-[10px] bg-void border border-ivory/15 text-ivory">
                 ⌘K
               </kbd>
             </button>
 
-            {/* Segmented Theme Toggle */}
             <div
               role="group"
-              aria-label="Theme switcher"
+              aria-label={language === "id" ? "Pengatur tema" : "Theme switcher"}
               className="inline-flex border border-ivory/15 bg-slatebase p-0.5 font-mono text-[11px]"
             >
               <button
@@ -221,6 +226,7 @@ export default function Masthead({ onOpenResume, onOpenCaseStudy }: MastheadProp
                 onClick={() => setTheme("light")}
                 title={t("themeLight")}
                 aria-label={t("themeLight")}
+                aria-pressed={theme === "light"}
                 className={`p-1.5 transition-colors flex items-center justify-center ${
                   theme === "light" ? "bg-ivory text-void" : "text-ash hover:text-ivory"
                 }`}
@@ -232,6 +238,7 @@ export default function Masthead({ onOpenResume, onOpenCaseStudy }: MastheadProp
                 onClick={() => setTheme("dark")}
                 title={t("themeDark")}
                 aria-label={t("themeDark")}
+                aria-pressed={theme === "dark"}
                 className={`p-1.5 transition-colors flex items-center justify-center ${
                   theme === "dark" ? "bg-ivory text-void" : "text-ash hover:text-ivory"
                 }`}
@@ -240,15 +247,15 @@ export default function Masthead({ onOpenResume, onOpenCaseStudy }: MastheadProp
               </button>
             </div>
 
-            {/* Segmented Language Toggle */}
             <div
               role="group"
-              aria-label="Language switcher"
+              aria-label={language === "id" ? "Pengatur bahasa" : "Language switcher"}
               className="inline-flex border border-ivory/15 bg-slatebase p-0.5 font-mono text-[11px]"
             >
               <button
                 type="button"
                 onClick={() => setLanguage("id")}
+                aria-pressed={language === "id"}
                 className={`px-2 py-1 transition-colors ${
                   language === "id" ? "bg-ivory text-void font-bold" : "text-ash hover:text-ivory"
                 }`}
@@ -258,6 +265,7 @@ export default function Masthead({ onOpenResume, onOpenCaseStudy }: MastheadProp
               <button
                 type="button"
                 onClick={() => setLanguage("en")}
+                aria-pressed={language === "en"}
                 className={`px-2 py-1 transition-colors ${
                   language === "en" ? "bg-ivory text-void font-bold" : "text-ash hover:text-ivory"
                 }`}
@@ -266,7 +274,6 @@ export default function Masthead({ onOpenResume, onOpenCaseStudy }: MastheadProp
               </button>
             </div>
 
-            {/* Interactive Resume Trigger */}
             <button
               type="button"
               onClick={onOpenResume}
@@ -276,11 +283,12 @@ export default function Masthead({ onOpenResume, onOpenCaseStudy }: MastheadProp
               <span>{t("viewResume")}</span>
             </button>
 
-            {/* Mobile Drawer Toggle */}
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
-              aria-label="Toggle Menu"
+              aria-label={language === "id" ? "Buka menu navigasi" : "Toggle navigation menu"}
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-nav-drawer"
               className="xl:hidden inline-flex items-center justify-center px-2.5 py-1.5 border border-ivory/15 bg-slatebase font-mono text-[11px] text-ivory hover:border-ember"
             >
               {mobileMenuOpen ? "CLOSE" : "MENU"}
@@ -288,16 +296,15 @@ export default function Masthead({ onOpenResume, onOpenCaseStudy }: MastheadProp
           </div>
         </div>
 
-        {/* Scroll Telemetry Progress Hairline */}
         <motion.div
           style={{ scaleX, transformOrigin: "0% 50%" }}
           className="h-[2px] w-full bg-ember"
         />
 
-        {/* Mobile Dropdown Drawer */}
         <AnimatePresence>
           {mobileMenuOpen && (
             <motion.div
+              id="mobile-nav-drawer"
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
@@ -365,7 +372,6 @@ export default function Masthead({ onOpenResume, onOpenCaseStudy }: MastheadProp
         </AnimatePresence>
       </header>
 
-      {/* Command Palette Overlay */}
       <AnimatePresence>
         {cmdOpen && (
           <div className="no-print fixed inset-0 z-[120] flex items-start justify-center pt-[12vh] px-4">
@@ -377,17 +383,29 @@ export default function Masthead({ onOpenResume, onOpenCaseStudy }: MastheadProp
               className="fixed inset-0 bg-black/75 backdrop-blur-sm"
             />
             <motion.div
+              ref={cmdDialogRef}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="cmd-palette-title"
+              tabIndex={-1}
               initial={{ opacity: 0, y: -16, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -12, scale: 0.98 }}
               transition={{ duration: 0.2 }}
-              className="relative z-10 w-full max-w-xl bg-slatebase border border-ivory/20 shadow-2xl overflow-hidden"
+              className="relative z-10 w-full max-w-xl bg-slatebase border-2 border-ivory/25 overflow-hidden focus:outline-none"
             >
+              <h2 id="cmd-palette-title" className="sr-only">
+                {language === "id" ? "Navigasi Cepat" : "Command Palette"}
+              </h2>
               <div className="flex items-center gap-3 px-4 py-3 border-b border-ivory/10">
                 <CommandIcon className="w-4 h-4 text-ember shrink-0" />
+                <label htmlFor="cmd-search-input" className="sr-only">
+                  {language === "id" ? "Cari perintah navigasi" : "Search navigation commands"}
+                </label>
                 <input
+                  ref={cmdInputRef}
+                  id="cmd-search-input"
                   type="text"
-                  autoFocus
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder={
@@ -401,7 +419,7 @@ export default function Masthead({ onOpenResume, onOpenCaseStudy }: MastheadProp
                   type="button"
                   onClick={() => setCmdOpen(false)}
                   className="p-1 text-ash hover:text-ivory"
-                  aria-label="Close command palette"
+                  aria-label={language === "id" ? "Tutup navigasi cepat" : "Close command palette"}
                 >
                   <CloseIcon className="w-4 h-4" />
                 </button>

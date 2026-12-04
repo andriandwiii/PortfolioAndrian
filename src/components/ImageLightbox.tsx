@@ -1,5 +1,7 @@
-import { useEffect } from "react";
+import { useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useDialogA11y } from "../hooks/useDialogA11y";
+import PortfolioImage from "./PortfolioImage";
 import { CloseIcon } from "./Icons";
 
 interface ImageLightboxProps {
@@ -8,19 +10,13 @@ interface ImageLightboxProps {
 }
 
 export default function ImageLightbox({ image, onClose }: ImageLightboxProps) {
-  useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    if (image) {
-      window.addEventListener("keydown", onKeyDown);
-      document.body.style.overflow = "hidden";
-    }
-    return () => {
-      window.removeEventListener("keydown", onKeyDown);
-      document.body.style.overflow = "";
-    };
-  }, [image, onClose]);
+  const dialogRef = useRef<HTMLDivElement>(null);
+
+  useDialogA11y({
+    open: Boolean(image),
+    onClose,
+    containerRef: dialogRef,
+  });
 
   return (
     <AnimatePresence>
@@ -35,14 +31,19 @@ export default function ImageLightbox({ image, onClose }: ImageLightboxProps) {
           />
 
           <motion.div
+            ref={dialogRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="lightbox-caption"
+            tabIndex={-1}
             initial={{ opacity: 0, scale: 0.96, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
             transition={{ duration: 0.22 }}
-            className="relative z-10 w-full max-w-5xl border border-ivory/20 bg-slatebase shadow-2xl overflow-hidden flex flex-col max-h-[90dvh]"
+            className="relative z-10 w-full max-w-5xl border-2 border-ivory/25 bg-slatebase overflow-hidden flex flex-col max-h-[90dvh] focus:outline-none"
           >
             <div className="flex items-center justify-between gap-3 px-4 sm:px-5 py-3 border-b border-ivory/10 bg-void">
-              <p className="font-mono text-xs text-ivory/90 truncate">{image.caption}</p>
+              <p id="lightbox-caption" className="font-mono text-xs text-ivory truncate">{image.caption}</p>
               <button
                 type="button"
                 onClick={onClose}
@@ -54,9 +55,10 @@ export default function ImageLightbox({ image, onClose }: ImageLightboxProps) {
             </div>
 
             <div className="p-3 sm:p-6 bg-void/80 flex items-center justify-center overflow-auto">
-              <img
+              <PortfolioImage
                 src={image.src}
                 alt={image.caption}
+                loading="eager"
                 className="max-h-[75vh] w-auto object-contain mx-auto border border-ivory/10"
               />
             </div>

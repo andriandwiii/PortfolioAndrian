@@ -4,7 +4,6 @@ import { useTheme } from "../context/ThemeContext";
 import { useLanguage } from "../context/LanguageContext";
 import { socialLinks } from "../data/portfolio";
 import {
-  ArrowUpRightIcon,
   CheckIcon,
   CopyIcon,
   GitHubIcon,
@@ -21,6 +20,7 @@ export default function ContactStudio() {
   const [senderName, setSenderName] = useState("");
   const [topic, setTopic] = useState("Full-Stack Web");
   const [message, setMessage] = useState("");
+  const [errors, setErrors] = useState<{ name?: string; message?: string }>({});
   const [wibTime, setWibTime] = useState("");
 
   const topics =
@@ -62,14 +62,26 @@ export default function ContactStudio() {
 
   const handleComposeSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!senderName.trim() || !message.trim()) {
+    const nextErrors: { name?: string; message?: string } = {};
+    if (!senderName.trim()) {
+      nextErrors.name =
+        language === "id" ? "Nama wajib diisi." : "Please enter your name.";
+    }
+    if (!message.trim()) {
+      nextErrors.message =
+        language === "id" ? "Ringkasan pesan wajib diisi." : "Please enter your message.";
+    }
+
+    if (nextErrors.name || nextErrors.message) {
+      setErrors(nextErrors);
       toast.error(
         language === "id"
-          ? "Mohon isi nama dan pesan Anda terlebih dahulu."
+          ? "Mohon lengkapi nama dan pesan Anda terlebih dahulu."
           : "Please enter your name and brief message first."
       );
       return;
     }
+    setErrors({});
 
     const subject = encodeURIComponent(`[Portfolio · ${topic}] Inquiry from ${senderName.trim()}`);
     const body = encodeURIComponent(
@@ -103,24 +115,6 @@ export default function ContactStudio() {
       href: `mailto:${socialLinks.email}`,
       icon: <MailIcon className="w-4 h-4" />,
     },
-    {
-      name: "Instagram",
-      handle: "Instagram",
-      href: socialLinks.instagram,
-      icon: <ArrowUpRightIcon className="w-4 h-4" />,
-    },
-    {
-      name: "Threads",
-      handle: "Threads",
-      href: socialLinks.threads,
-      icon: <ArrowUpRightIcon className="w-4 h-4" />,
-    },
-    {
-      name: "Facebook",
-      handle: "Facebook",
-      href: socialLinks.facebook,
-      icon: <ArrowUpRightIcon className="w-4 h-4" />,
-    },
   ];
 
   return (
@@ -129,12 +123,10 @@ export default function ContactStudio() {
       className="no-print w-full pt-14 sm:pt-20 md:pt-28 pb-8 sm:pb-10 bg-void bg-atelier-grid text-ivory"
     >
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8">
-        {/* Main Studio Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 pb-12 sm:pb-16 border-b border-ivory/15">
-          {/* Left Column: Headline, Quick Copy & Social Directory */}
           <div className="lg:col-span-6 flex flex-col justify-between">
             <div>
-              <p className="font-mono text-xs uppercase tracking-[0.22em] text-ember mb-3">
+              <p className="font-mono text-xs uppercase tracking-[0.16em] text-ember font-semibold mb-3">
                 {t("contactEyebrow")}
               </p>
               <h2 className="font-display font-extrabold text-3xl sm:text-5xl tracking-[-0.03em] leading-[1.05] text-ivory mb-5">
@@ -147,7 +139,6 @@ export default function ContactStudio() {
                 {t("contactSub")}
               </p>
 
-              {/* Quick Email Console */}
               <div className="border border-ivory/20 bg-slatebase p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10">
                 <div>
                   <p className="font-mono text-[10px] uppercase tracking-widest text-ash">
@@ -177,15 +168,14 @@ export default function ContactStudio() {
               </div>
             </div>
 
-            {/* Social Directory Matrix */}
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-2.5">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
               {socialCards.map((item) => (
                 <a
                   key={item.name}
                   href={item.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group border border-ivory/12 hover:border-ember bg-slatebase/70 p-3.5 flex items-center justify-between gap-2 transition-colors"
+                  target={item.href.startsWith("mailto:") ? undefined : "_blank"}
+                  rel={item.href.startsWith("mailto:") ? undefined : "noreferrer"}
+                  className="group border border-ivory/15 hover:border-ember bg-slatebase/70 p-3.5 flex items-center justify-between gap-2 transition-colors"
                 >
                   <div className="min-w-0">
                     <p className="font-display font-bold text-sm text-ivory group-hover:text-ember transition-colors">
@@ -195,7 +185,7 @@ export default function ContactStudio() {
                       {item.handle}
                     </p>
                   </div>
-                  <span className="text-ash group-hover:text-ember transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0">
+                  <span className="text-ash group-hover:text-ember transition-colors shrink-0">
                     {item.icon}
                   </span>
                 </a>
@@ -203,17 +193,17 @@ export default function ContactStudio() {
             </div>
           </div>
 
-          {/* Right Column: Interactive Quick Inquiry Composer */}
           <div className="lg:col-span-6">
             <form
+              noValidate
               onSubmit={handleComposeSubmit}
               className="border border-ivory/15 bg-slatebase p-4 sm:p-8 space-y-5"
             >
               <div className="flex items-center justify-between pb-4 border-b border-ivory/10">
-                <span className="font-mono text-xs uppercase tracking-[0.18em] text-ivory font-semibold">
+                <span className="font-mono text-xs uppercase tracking-[0.16em] text-ivory font-semibold">
                   QUICK BRIEF COMPOSER
                 </span>
-                <span className="w-2 h-2 rounded-full bg-volt" />
+                <span className="font-mono text-[10px] text-ash uppercase">MAILTO DRAFT</span>
               </div>
 
               <div>
@@ -226,24 +216,40 @@ export default function ContactStudio() {
                 <input
                   id="contact-name"
                   type="text"
+                  required
                   value={senderName}
-                  onChange={(e) => setSenderName(e.target.value)}
+                  aria-invalid={Boolean(errors.name)}
+                  aria-describedby={errors.name ? "contact-name-error" : undefined}
+                  onChange={(e) => {
+                    setSenderName(e.target.value);
+                    if (errors.name && e.target.value.trim()) {
+                      setErrors((prev) => ({ ...prev, name: undefined }));
+                    }
+                  }}
                   placeholder={language === "id" ? "Contoh: Budi Santoso" : "e.g. Alex Morgan"}
-                  className="w-full px-4 py-3 bg-void border border-ivory/15 focus:border-ember text-sm text-ivory placeholder:text-ash/50 focus:outline-none transition-colors"
+                  className={`w-full px-4 py-3 bg-void border focus:border-ember text-sm text-ivory placeholder:text-ash focus:outline-none transition-colors ${
+                    errors.name ? "border-ember" : "border-ivory/20"
+                  }`}
                 />
+                {errors.name && (
+                  <p id="contact-name-error" role="alert" className="font-mono text-xs text-ember font-semibold mt-1.5">
+                    {errors.name}
+                  </p>
+                )}
               </div>
 
               <div>
-                <span className="block font-mono text-[11px] uppercase tracking-wider text-ash mb-2">
+                <span id="contact-topic-label" className="block font-mono text-[11px] uppercase tracking-wider text-ash mb-2">
                   {t("formTopic")}
                 </span>
-                <div className="flex flex-wrap gap-2">
+                <div role="group" aria-labelledby="contact-topic-label" className="flex flex-wrap gap-2">
                   {topics.map((item) => {
                     const active = topic === item;
                     return (
                       <button
                         key={item}
                         type="button"
+                        aria-pressed={active}
                         onClick={() => setTopic(item)}
                         className={`px-3 py-1.5 font-mono text-xs border transition-colors ${
                           active
@@ -268,15 +274,30 @@ export default function ContactStudio() {
                 <textarea
                   id="contact-msg"
                   rows={4}
+                  required
                   value={message}
-                  onChange={(e) => setMessage(e.target.value)}
+                  aria-invalid={Boolean(errors.message)}
+                  aria-describedby={errors.message ? "contact-msg-error" : undefined}
+                  onChange={(e) => {
+                    setMessage(e.target.value);
+                    if (errors.message && e.target.value.trim()) {
+                      setErrors((prev) => ({ ...prev, message: undefined }));
+                    }
+                  }}
                   placeholder={
                     language === "id"
                       ? "Ceritakan proyek, peran, atau kebutuhan sistem Anda..."
                       : "Tell me about your project, role, or engineering needs..."
                   }
-                  className="w-full px-4 py-3 bg-void border border-ivory/15 focus:border-ember text-sm text-ivory placeholder:text-ash/50 focus:outline-none resize-none transition-colors"
+                  className={`w-full px-4 py-3 bg-void border focus:border-ember text-sm text-ivory placeholder:text-ash focus:outline-none resize-none transition-colors ${
+                    errors.message ? "border-ember" : "border-ivory/20"
+                  }`}
                 />
+                {errors.message && (
+                  <p id="contact-msg-error" role="alert" className="font-mono text-xs text-ember font-semibold mt-1.5">
+                    {errors.message}
+                  </p>
+                )}
               </div>
 
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
@@ -285,15 +306,14 @@ export default function ContactStudio() {
                   type="submit"
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 bg-ivory hover:bg-ember text-void font-mono text-xs font-bold uppercase tracking-wider transition-colors shrink-0"
                 >
+                  <MailIcon className="w-4 h-4" />
                   <span>{t("formSend")}</span>
-                  <ArrowUpRightIcon className="w-4 h-4" />
                 </button>
               </div>
             </form>
           </div>
         </div>
 
-        {/* Bottom Architectural Footer Bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-ash text-center sm:text-left">
           <p>
             © {new Date().getFullYear()} Andrian Dwi Saputra, A.Md.Kom. · {t("rights")}

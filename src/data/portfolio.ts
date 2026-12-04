@@ -1,6 +1,39 @@
-// ─── Portfolio V2 Unified Data Source ──────────────────────────────────────────
+// Portfolio unified data source
 
 export type Language = "id" | "en";
+
+export const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }> = {
+  "/img/profile.jpeg": { width: 890, height: 1112 },
+  "/img/growsafe mockup.png": { width: 1333, height: 2000 },
+  "/img/rintisku1.png": { width: 2000, height: 1333 },
+  "/img/rintisku2.png": { width: 1919, height: 949 },
+  "/img/rintisku3 login screen.png": { width: 1919, height: 950 },
+  "/img/mockup siakad.png": { width: 1080, height: 1440 },
+  "/img/siakadd.png": { width: 1919, height: 1042 },
+  "/img/siakad.png": { width: 1919, height: 1044 },
+  "/img/figma.png": { width: 900, height: 706 },
+  "/img/POSTER growsafe.jpg": { width: 1414, height: 2000 },
+  "/img/Dokumentasi.jpeg": { width: 1200, height: 1600 },
+  "/img/dokumentasi2.png": { width: 427, height: 531 },
+  "/img/soshumkunanti.jpg": { width: 1296, height: 728 },
+  "/img/soshumberbaginasi.jpg": { width: 896, height: 1600 },
+  "/img/mythic1.jpg": { width: 1600, height: 900 },
+  "/img/mythic2.jpg": { width: 1500, height: 842 },
+  "/img/farewallparty1.jpg": { width: 960, height: 1280 },
+  "/img/farewallparty2.jpg": { width: 585, height: 1040 },
+  "https://upload.wikimedia.org/wikipedia/commons/d/d4/Gerbang_Depan_UNS_Universitas_Sebelas_Maret_Surakarta_03.jpg": {
+    width: 4032,
+    height: 3024,
+  },
+  "https://images.unsplash.com/photo-1561070791-2526d30994b5?q=85&w=1200&auto=format&fit=crop": {
+    width: 1200,
+    height: 1500,
+  },
+  "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=1200&auto=format&fit=crop": {
+    width: 1200,
+    height: 1500,
+  },
+};
 
 export interface ProjectItem {
   id: string;
@@ -65,18 +98,15 @@ export interface StackGroup {
   items: { name: string; role: string }[];
 }
 
-// ─── Social & Contact ──────────────────────────────────────────────────────────
+// Social & Contact
 
 export const socialLinks = {
   linkedin: "https://www.linkedin.com/in/andrian-dwi-0250a3407/",
   github: "https://github.com/andriandwiii",
   email: "andriands025@gmail.com",
-  instagram: "https://www.instagram.com/",
-  threads: "https://www.threads.net/",
-  facebook: "https://www.facebook.com/",
 };
 
-// ─── Projects (Bilingual) ──────────────────────────────────────────────────────
+// Projects (Bilingual)
 
 export const projectsData: Record<Language, ProjectItem[]> = {
   id: [
@@ -176,7 +206,7 @@ export const projectsData: Record<Language, ProjectItem[]> = {
       category: "Web Development",
       tagline: "Arsitektur Editorial Dual-Theme & Dossier Interaktif",
       highlight:
-        "Website portofolio generasi kedua dengan tema ganda (Dark Obsidian & Light Archival Paper), navigasi Command Palette (⌘K), pembaca studi kasus bertab, dan CV cetak interaktif.",
+        "Website portofolio pribadi dengan tema ganda (Dark Obsidian & Light Archival Paper), navigasi Command Palette (⌘K), pembaca studi kasus bertab, dan CV cetak interaktif.",
       metrics: [
         { label: "Tema Visual", value: "Dark & Light" },
         { label: "Bahasa", value: "ID / EN" },
@@ -185,8 +215,7 @@ export const projectsData: Record<Language, ProjectItem[]> = {
       tags: ["React", "TypeScript", "Tailwind CSS", "Framer Motion"],
       hasCaseStudy: true,
       githubUrl: "https://github.com/andriandwiii/PortfolioAndrian.git",
-      imageUrl:
-        "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1200&auto=format&fit=crop",
+      imageUrl: "",
     },
   ],
   en: [
@@ -286,7 +315,7 @@ export const projectsData: Record<Language, ProjectItem[]> = {
       category: "Web Development",
       tagline: "Dual-Theme Editorial Architecture & Dossier System",
       highlight:
-        "Second-generation portfolio built around Dark Obsidian & Light Archival Paper themes, featuring instant ⌘K command navigation, split-stage showcase, drawer reader, and printable CV.",
+        "Personal engineering portfolio built around Dark Obsidian & Light Archival Paper themes, featuring instant ⌘K command navigation, split-stage showcase, drawer reader, and printable CV.",
       metrics: [
         { label: "Visual Modes", value: "Dark & Light" },
         { label: "Localization", value: "ID / EN" },
@@ -295,21 +324,20 @@ export const projectsData: Record<Language, ProjectItem[]> = {
       tags: ["React", "TypeScript", "Tailwind CSS", "Framer Motion"],
       hasCaseStudy: true,
       githubUrl: "https://github.com/andriandwiii/PortfolioAndrian.git",
-      imageUrl:
-        "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1200&auto=format&fit=crop",
+      imageUrl: "",
     },
   ],
 };
 
-// ─── Case Studies (Bilingual) ──────────────────────────────────────────────────
+// Case Studies (Bilingual)
 
 export const caseStudies: Record<Language, Record<string, CaseStudyData>> = {
   id: {
     growsafe: {
-      title: "Growsafe — Sistem Prediksi Risiko Black Mold & Potensi Panen Jamur Berbasis IoT dan AI",
+      title: "Growsafe: Sistem Prediksi Risiko Black Mold & Potensi Panen Jamur Berbasis IoT dan AI",
       subtitle: "Fusi Data Sensor IoT ESP32, Backend FastAPI, & Computer Vision YOLOv11s",
       sections: {
-        problem: `Sektor budidaya jamur tiram merupakan komoditas agribisnis yang menjanjikan, namun rentan terhadap serangan patogen. Kerugian terbesar sering disebabkan oleh **Black Mold (Mucor spp.)**, yang muncul akibat kondisi lingkungan yang tidak ideal—terutama suhu ruangan yang terlalu tinggi dan kelembaban yang berlebihan.
+        problem: `Sektor budidaya jamur tiram merupakan komoditas agribisnis yang menjanjikan, namun rentan terhadap serangan patogen. Kerugian terbesar sering disebabkan oleh **Black Mold (Mucor spp.)**, yang muncul akibat kondisi lingkungan yang tidak ideal, terutama suhu ruangan yang terlalu tinggi dan kelembaban yang berlebihan.
 
 Suhu optimal untuk pertumbuhan jamur berada pada rentang **22°C - 28°C** dengan kelembaban optimal **80% - 90%**. Penyakit ini tidak hanya merusak media tanam (baglog), tetapi juga secara signifikan menurunkan potensi kuantitas dan kualitas hasil panen.
 
@@ -324,7 +352,7 @@ Sensor presisi tinggi DHT22 yang terhubung ke mikrokontroler ESP32 membaca data 
 Server backend dibangun menggunakan framework **FastAPI** berkinerja tinggi sebagai pusat orkestrasi data, manajemen RESTful API, dan inferensi AI:
 • **RESTful API Asinkron:** Menyediakan endpoint API berkecepatan tinggi berbasis asynchronous (ASGI) untuk menerima data telemetri dari mikrokontroler ESP32, melayani permintaan data aplikasi mobile, dan mengelola alur autentikasi.
 • **Deteksi Visual YOLO (YOLOv11s):** Memproses gambar hasil pemindaian kamera langsung dari aplikasi mobile untuk mendeteksi persentase luasan area gejala black mold pada baglog secara instan.
-• **Prediksi Risiko — Regresi Linier Polinomial:** Meleburkan data sensor IoT (suhu, kelembapan) dengan hasil deteksi visual YOLO untuk menghasilkan prediksi risiko black mold (0%-100%) berbasis 5 parameter: suhu, kelembapan, fase pertumbuhan, durasi stres lingkungan, dan persentase area terinfeksi.
+• **Prediksi Risiko (Regresi Linier Polinomial):** Meleburkan data sensor IoT (suhu, kelembapan) dengan hasil deteksi visual YOLO untuk menghasilkan prediksi risiko black mold (0%-100%) berbasis 5 parameter: suhu, kelembapan, fase pertumbuhan, durasi stres lingkungan, dan persentase area terinfeksi.
 • **Estimasi Potensi Panen:** Menggunakan metode Efisiensi Biologis dengan konstanta produktivitas 0,4 kg/baglog yang tervalidasi mitra petani, direduksi proporsional berdasarkan prinsip Yield Loss dari output model prediksi.
 
 **3. Frontend Mobile (React Native)**
@@ -334,7 +362,7 @@ Antarmuka mobile interaktif sebagai dashboard pemantauan real-time, fitur pemind
 Menggabungkan data sensor IoT real-time dengan hasil ekstraksi Computer Vision menjadi input tunggal untuk model prediksi merupakan tantangan arsitektur yang kompleks. Solusi: Merancang pipeline data asinkron di FastAPI yang mengorkestrasikan aliran data dari ESP32 dan hasil inferensi YOLO ke dalam satu vektor fitur sebelum diumpankan ke model Regresi Polinomial.
 
 **Tantangan 2: Pola Biologis Non-Linier**
-Penyebaran black mold pada jamur bersifat eksponensial dan non-linier—tidak bisa dimodelkan dengan regresi linier sederhana. Solusi: Menggunakan **Polynomial Features (Degree 2)** pada Regresi Linier agar model dapat membaca interaksi kuadratik antar fitur, meningkatkan R² Score menjadi **0.9765**.
+Penyebaran black mold pada jamur bersifat eksponensial dan non-linier, sehingga tidak bisa dimodelkan dengan regresi linier sederhana. Solusi: Menggunakan **Polynomial Features (Degree 2)** pada Regresi Linier agar model dapat membaca interaksi kuadratik antar fitur, meningkatkan R² Score menjadi **0.9765**.
 
 **Tantangan 3: Deteksi Visual pada Objek Organik**
 Baglog jamur memiliki variasi warna, tekstur, dan bentuk yang tinggi, membuat deteksi black mold menjadi challenging. Solusi: Melatih model YOLOv11s dengan dataset custom menggunakan teknik **overlap masking** untuk filtrasi area infeksi, dan augmentasi data untuk meningkatkan generalisasi.
@@ -342,32 +370,32 @@ Baglog jamur memiliki variasi warna, tekstur, dan bentuk yang tinggi, membuat de
 **Tantangan 4: Latensi Pemindaian Real-Time di Mobile**
 Memproses gambar dari kamera mobile dan mengirimkannya ke server AI tanpa delay yang mengganggu UX. Solusi: Mengoptimalkan payload gambar dengan kompresi JPEG sebelum dikirim, dan mengimplementasikan loading state yang informatif di sisi frontend.`,
 
-        testing: `**Fase 1 — Pengujian Fungsionalitas (Black Box Testing)**
+        testing: `**Fase 1: Pengujian Fungsionalitas (Black Box Testing)**
 Menguji kelancaran aliran data dari sensor IoT, pemrosesan endpoint REST API di backend FastAPI, hingga tampilan di aplikasi mobile. Semua fitur utama (monitoring real-time, scan kamera, prediksi risiko, estimasi panen, push notification) diverifikasi berfungsi sesuai spesifikasi.
 
-**Fase 2 — Evaluasi Model Computer Vision (YOLO)**
+**Fase 2: Evaluasi Model Computer Vision (YOLO)**
 Mengukur akurasi model YOLOv11s dalam mendeteksi area infeksi black mold menggunakan metrik standar:
 • **Precision:** Ketepatan deteksi positif
 • **Recall:** Kemampuan menangkap seluruh objek target
 • **mAP (Mean Average Precision):** Rata-rata akurasi deteksi keseluruhan
 
-**Fase 3 — Evaluasi Model Machine Learning (Regresi Polinomial)**
+**Fase 3: Evaluasi Model Machine Learning (Regresi Polinomial)**
 Memvalidasi akurasi prediksi risiko dan estimasi panen menggunakan metrik evaluasi standar:
 • **MAE (Mean Absolute Error):** Rata-rata simpangan absolut prediksi
 • **RMSE (Root Mean Square Error):** Akar kuadrat rata-rata kuadrat error
-• **R² Score: 0.9765** — Model mampu menjelaskan 97.65% variansi data
+• **R² Score: 0.9765** (model mampu menjelaskan 97.65% variansi data)
 
-**Fase 4 — Pengujian Integrasi & Simulasi**
-Memverifikasi logika estimasi potensi panen berbasis Efisiensi Biologis, komunikasi dua arah backend↔mobile, dan ketepatan pemicu Push Notification peringatan dini.`,
+**Fase 4: Pengujian Integrasi & Simulasi**
+Memverifikasi logika estimasi potensi panen berbasis Efisiensi Biologis, komunikasi dua arah backend dan aplikasi mobile, serta ketepatan pemicu Push Notification peringatan dini.`,
       },
       documentation: [
-        { image: "/img/growsafe mockup.png", caption: "Mockup Aplikasi Mobile GrowSafe — Dashboard & Login Screen" },
-        { image: "/img/POSTER growsafe.jpg", caption: "Poster Penelitian Tugas Akhir — Arsitektur Sistem & Hasil Evaluasi" },
+        { image: "/img/growsafe mockup.png", caption: "Mockup Aplikasi Mobile GrowSafe: Dashboard & Login Screen" },
+        { image: "/img/POSTER growsafe.jpg", caption: "Poster Penelitian Tugas Akhir: Arsitektur Sistem & Hasil Evaluasi" },
       ],
     },
 
     rintisku: {
-      title: "Rintisku.id — Digitalisasi Pencatatan UMKM",
+      title: "Rintisku.id: Digitalisasi Pencatatan UMKM",
       subtitle: "Produksi Batch, Manajemen SDM Geofencing, dan Inkubasi SEMESTA UNS",
       sections: {
         problem: `UMKM di Kabupaten Madiun menghadapi kendala dalam mengelola data operasional yang masih terpisah-pisah antar divisi (Gudang, Produksi, SDM, dan Penjualan). Catatan stok, produksi, dan laporan penjualan sering kali tidak akurat. Selain itu, verifikasi kinerja harian karyawan sering kali tidak terdokumentasi secara objektif, dan terdapat hambatan dalam perhitungan Harga Pokok Penjualan (HPP) secara akurat.`,
@@ -395,22 +423,22 @@ Menyajikan laporan performa dari ribuan data mentah logbook dan presensi. Solusi
 **Tantangan 3: Mencegah Human Error dalam Produksi**
 Sinkronisasi progres produksi sering meleset jika diinput manual. Solusi: Membangun fungsi \`recalculateBatchProgress\` yang secara real-time menghitung ulang output hanya dari logbook yang berstatus "Approved", lalu otomatis mengubah status batch menjadi "Completed".`,
 
-        testing: `**Fase 1 — Pengujian Fungsional (Black-box Testing)**
+        testing: `**Fase 1: Pengujian Fungsional (Black-box Testing)**
 Melakukan simulasi alur penugasan karyawan pada setiap batch produksi dan pengisian logbook harian untuk memastikan validitas sinkronisasi data serta keamanan hak akses sesuai peran masing-masing pengguna.
 
-**Fase 2 — Validasi Bisnis & Inkubasi (SEMESTA UNS)**
-Terpilih sebagai salah satu tim yang lolos pendanaan dalam program Sebelas Maret Startup Academy (SEMESTA UNS). Selama program, kami mendapat mentoring rutin dari ahli bisnis dan teknologi, serta berkesempatan demo day di Surabaya Great Expo untuk pitching langsung di hadapan para expert dan calon investor. Proses pitching memberikan masukan berharga terkait validasi model bisnis dan arah pengembangan produk. Saat ini, RINTISKU.ID telah digunakan oleh 30 pengguna aktif dari kalangan UMKM. Program ini sangat mengasah kemampuan validasi bisnis, pengembangan produk berbasis kebutuhan pengguna nyata, serta komunikasi persuasif di hadapan audiens profesional.`,
+**Fase 2: Validasi Bisnis & Inkubasi (SEMESTA UNS)**
+Terpilih sebagai salah satu tim yang lolos pendanaan dalam program Sebelas Maret Startup Academy (SEMESTA UNS). Selama program, kami mendapat mentoring rutin dari ahli bisnis dan teknologi, serta berkesempatan demo day di Surabaya Great Expo untuk pitching langsung di hadapan para praktisi dan calon investor. Saat ini, RINTISKU.ID telah digunakan oleh 30 pengguna aktif dari kalangan UMKM.`,
       },
       documentation: [
         { image: "/img/rintisku1.png", caption: "Mockup Rintisku" },
         { image: "/img/rintisku2.png", caption: "Landing Page Rintisku" },
         { image: "/img/rintisku3 login screen.png", caption: "Halaman Login Rintisku" },
-        { image: "/img/Dokumentasi.jpeg", caption: "Kegiatan Diskusi dan Validasi Produk Rintisku.id bersama Tim/Mentor" },
+        { image: "/img/Dokumentasi.jpeg", caption: "Kegiatan Diskusi dan Validasi Produk Rintisku.id bersama Tim & Mentor" },
       ],
     },
 
     siakad: {
-      title: "Sistem Informasi Akademik — Digitalisasi Administrasi Sekolah",
+      title: "Sistem Informasi Akademik: Digitalisasi Administrasi Sekolah",
       subtitle: "Manajemen Kurikulum, Jadwal Terpadu, Presensi Digital & Rapor",
       sections: {
         problem: `Banyak sekolah masih mengelola data akademik secara manual menggunakan spreadsheet atau bahkan buku catatan. Proses pencatatan siswa, penjadwalan, absensi, dan penilaian yang tersebar di berbagai file menyebabkan inkonsistensi data dan memperlambat proses administrasi.
@@ -440,14 +468,14 @@ Setiap pengguna (Admin, Guru, Siswa, Orang Tua) memiliki hak akses yang berbeda.
 **Tantangan 3: Performa Query pada Data Besar**
 Sekolah dengan ratusan siswa dan ribuan record nilai membutuhkan query yang efisien. Solusi: Implementasi indexing strategis pada kolom yang sering diquery, pagination server-side, dan caching layer.`,
 
-        testing: `**Fase 1 — Unit Testing & Integration Testing**
+        testing: `**Fase 1: Unit Testing & Integration Testing**
 Pengujian endpoint API menggunakan Jest dan Supertest, memastikan setiap modul (CRUD siswa, penjadwalan, absensi, penilaian) berfungsi secara independen dan terintegrasi.
 
-**Fase 2 — Black Box Testing**
+**Fase 2: Black Box Testing**
 Pengujian fungsionalitas sistem secara menyeluruh mencakup alur kerja dari pendaftaran siswa hingga pencetakan rapor, memastikan semua fitur berjalan sesuai spesifikasi kebutuhan.
 
-**Fase 3 — User Acceptance Testing (UAT)**
-Demonstrasi sistem kepada pihak sekolah mitra untuk mendapatkan umpan balik langsung dari end-user (admin sekolah, guru, dan siswa).`,
+**Fase 3: User Acceptance Testing (UAT)**
+Demonstrasi sistem kepada pihak sekolah mitra untuk mendapatkan umpan balik langsung dari pengguna (admin sekolah, guru, dan siswa).`,
       },
       documentation: [
         { image: "/img/mockup siakad.png", caption: "Mockup Sistem Informasi Akademik" },
@@ -457,12 +485,12 @@ Demonstrasi sistem kepada pihak sekolah mitra untuk mendapatkan umpan balik lang
     },
 
     "rintisku-ui": {
-      title: "Rintisku.id Landing Page — Desain Antarmuka ERP",
+      title: "Rintisku.id Landing Page: Desain Antarmuka ERP",
       subtitle: "User Research UMKM, Design System Figma & Prototyping Interaktif",
       sections: {
-        problem: `Platform ERP Rintisku.id membutuhkan halaman utama (landing page) yang mampu mengkomunikasikan value proposition produk secara efektif kepada target audiens UMKM. Tanpa landing page yang menarik dan informatif, calon pengguna sulit memahami manfaat platform dan enggan untuk mendaftar.
+        problem: `Platform ERP Rintisku.id membutuhkan halaman utama (landing page) yang mampu mengomunikasikan manfaat produk secara jelas kepada target audiens UMKM. Tanpa informasi yang terstruktur, calon pengguna sulit memahami cara kerja platform dan enggan untuk mendaftar.
 
-Tantangan utamanya adalah bagaimana menyajikan fitur-fitur ERP yang kompleks dalam bahasa visual yang sederhana dan mudah dipahami oleh pelaku UMKM yang umumnya belum familiar dengan teknologi digital.`,
+Tantangan utamanya adalah menyajikan fitur-fitur ERP yang kompleks ke dalam bahasa visual yang sederhana bagi pelaku UMKM yang sebagian besar baru mengenal sistem digital.`,
 
         solution: `Saya merancang UI/UX landing page menggunakan Figma dengan pendekatan user-centered design:
 
@@ -470,31 +498,31 @@ Tantangan utamanya adalah bagaimana menyajikan fitur-fitur ERP yang kompleks dal
 Melakukan analisis kompetitor dan user persona UMKM, kemudian merancang wireframe low-fidelity untuk memvalidasi alur informasi sebelum masuk ke desain visual.
 
 **Visual Design System**
-Membangun design system yang konsisten meliputi tipografi, color palette, spacing, dan komponen UI yang reusable—memastikan brand identity Rintisku.id terjaga di seluruh halaman.
+Membangun design system yang konsisten meliputi tipografi, color palette, spacing, dan komponen UI yang dapat digunakan ulang untuk menjaga identitas merek Rintisku.id di seluruh halaman.
 
-**Storytelling Visual**
-Menyusun hierarki konten yang mengarahkan pengunjung dari hero section yang eye-catching, fitur highlight dengan ilustrasi, testimonial, hingga CTA (Call to Action) yang persuasif.
+**Hierarki Konten Visual**
+Menyusun alur konten yang mengarahkan pengunjung dari bagian pembuka yang jelas, ringkasan fitur beserta pratinjau layar, hingga ajakan aksi (CTA) pendaftaran.
 
 **Prototyping Interaktif**
-Membuat prototype high-fidelity dengan micro-interactions dan transisi halaman untuk mensimulasikan pengalaman pengguna sebelum implementasi.`,
+Membuat prototype high-fidelity dengan interaksi komponen dan transisi antarlayar untuk mensimulasikan alur penggunaan sebelum implementasi.`,
 
         challenges: `**Tantangan 1: Menyederhanakan Kompleksitas ERP**
-Fitur ERP seperti manajemen inventaris dan penggajian secara inheren kompleks. Solusi: Menggunakan pendekatan "show, don't tell" dengan ilustrasi visual dan screenshot produk yang dipoles, sehingga pengunjung bisa langsung membayangkan pengalaman menggunakan platform.
+Fitur ERP seperti manajemen inventaris dan penggajian memiliki banyak alur. Solusi: Menampilkan pratinjau antarmuka produk yang ringkas agar pengunjung langsung memahami fungsi tiap modul.
 
 **Tantangan 2: Aksesibilitas untuk Audiens Non-Teknis**
-Target audiens UMKM memiliki tingkat literasi digital yang bervariasi. Solusi: Menggunakan bahasa visual yang universal, ikon yang intuitif, dan CTA yang jelas dengan teks aksi langsung seperti "Mulai Gratis" alih-alih jargon teknis.
+Target audiens UMKM memiliki tingkat literasi digital yang bervariasi. Solusi: Menggunakan label visual yang umum dikenal dan CTA dengan teks aksi langsung seperti "Mulai Gratis" alih-alih jargon teknis.
 
 **Tantangan 3: Konsistensi dengan Platform Utama**
-Landing page harus terasa seamless dengan dashboard ERP tanpa mengorbankan daya tarik promosi. Solusi: Mengekstrak komponen design system dari dashboard utama dan mengadaptasinya untuk konteks marketing.`,
+Landing page perlu selaras dengan dashboard ERP tanpa menghilangkan kejelasan informasi promosi. Solusi: Mengambil komponen warna dan tipografi dari dashboard utama lalu menyesuaikannya untuk halaman informasi publik.`,
 
-        testing: `**Fase 1 — Usability Testing**
-Melakukan usability testing dengan 5 partisipan dari segmen UMKM, menggunakan metode think-aloud untuk mengidentifikasi pain points navigasi dan pemahaman konten.
+        testing: `**Fase 1: Usability Testing**
+Melakukan usability testing bersama 5 partisipan dari segmen UMKM dengan metode think-aloud untuk menemukan kendala navigasi dan pemahaman konten.
 
-**Fase 2 — Design Review dengan Stakeholder**
-Presentasi desain kepada tim development dan product manager untuk memvalidasi feasibility teknis dan kesesuaian dengan roadmap produk.
+**Fase 2: Design Review dengan Stakeholder**
+Presentasi desain kepada tim engineering untuk memvalidasi kelayakan teknis dan kesesuaian dengan rencana rilis produk.
 
-**Fase 3 — Iterasi Berdasarkan Feedback**
-Melakukan 3 iterasi desain berdasarkan umpan balik, termasuk penyesuaian hierarki CTA, penambahan section FAQ, dan penyempurnaan responsive layout untuk mobile.`,
+**Fase 3: Iterasi Berdasarkan Feedback**
+Menjalankan 3 siklus perbaikan berdasarkan masukan pengujian, mencakup penataan ulang urutan CTA, penambahan bagian tanya jawab, serta penyesuaian layout mobile.`,
       },
       documentation: [
         { image: "/img/figma.png", caption: "Proses Wireframing & UI Design di Figma" },
@@ -502,44 +530,44 @@ Melakukan 3 iterasi desain berdasarkan umpan balik, termasuk penyesuaian hierark
     },
 
     portfolio: {
-      title: "Personal Portfolio — Arsitektur Editorial & Dual-Theme System",
-      subtitle: "Rancang Ulang Total UI/UX dengan Swiss Grid, Command Palette & Mode Terang/Gelap",
+      title: "Personal Portfolio: Arsitektur Editorial & Dual-Theme System",
+      subtitle: "Rancang Ulang UI/UX dengan Swiss Grid, Command Palette & Mode Terang/Gelap",
       sections: {
-        problem: `Portofolio generasi pertama memiliki beberapa keterbatasan UX seperti scroll-locking pada hero yang memperlambat akses konten, pola akordeon berulang di banyak bagian, dan interaksi proyek yang bergantung pada hover desktop.
+        problem: `Portofolio sebelumnya memiliki keterbatasan UX seperti scroll-locking pada hero yang memperlambat akses konten, pola akordeon berulang di banyak bagian, dan interaksi proyek yang hanya bekerja saat hover desktop.
 
-Untuk portofolio generasi kedua ini, tujuannya adalah merombak 100% seluruh sistem visual, navigasi, struktur informasi, dan pola interaksi agar terasa lebih cepat, matang, berkarakter editorial, dan ramah di perangkat sentuh maupun desktop.`,
+Tujuan perancangan ini adalah merombak struktur visual, navigasi, dan pola interaksi agar informasi proyek dan kompetensi dapat diakses cepat di perangkat mobile maupun desktop.`,
 
-        solution: `Seluruh arsitektur UI/UX dibangun ulang dari nol dengan pendekatan **Obsidian & Archival Paper**:
+        solution: `Seluruh arsitektur UI/UX dibangun ulang dari awal dengan pendekatan **Obsidian & Archival Paper**:
 
 **1. Sistem Tema Ganda (Mode Gelap & Mode Terang)**
-Menggunakan CSS variables RGB dinamis pada \`tailwind.config.js\` dan \`ThemeContext\` sehingga pengunjung dapat beralih mulus antara *Obsidian Dark* (\`#0B0C0E\`) dan *Daylight Archival Paper* (\`#F3EFE7\`) dengan persistensi \`localStorage\`.
+Menggunakan CSS variables RGB dinamis pada \`tailwind.config.js\` dan \`ThemeContext\` sehingga pengunjung dapat beralih antara *Obsidian Dark* (\`#0B0C0E\`) dan *Daylight Archival Paper* (\`#F3EFE7\`) dengan persistensi \`localStorage\`.
 
-**2. Navigasi Tanpa Hambatan & Command Palette (⌘K)**
-Menggantikan hero pengunci scroll dengan tata letak Swiss Split-Hero yang langsung responsif, ditemani Masthead persisten dengan indikator scroll real-time dan Command Palette cepat (\`Ctrl+K\` / \`⌘K\`).
+**2. Navigasi Langsung & Command Palette (⌘K)**
+Menggantikan hero pengunci scroll dengan tata letak Swiss Split-Hero, ditemani Masthead persisten dengan indikator progres scroll dan Command Palette (\`Ctrl+K\` / \`⌘K\`).
 
 **3. Panggung Proyek Terpisah (Split-Stage Showcase)**
-Menghilangkan kartu tersembunyi berbasis hover. Pengunjung dapat memfilter kategori dan menelusuri pratinjau visual, metrik utama, tautan sumber, serta tombol studi kasus secara langsung di semua perangkat.
+Menghilangkan kartu tersembunyi berbasis hover. Pengunjung dapat memfilter kategori dan langsung memeriksa pratinjau, metrik utama, tautan sumber, serta tombol studi kasus di semua ukuran layar.
 
 **4. Kronik Perjalanan & Brankas Kredensial**
-Menyatukan Pengalaman Magang, Pendidikan, dan Organisasi ke dalam tampilan Master-Detail Chronicle dengan galeri lightbox, serta mengubah daftar sertifikat menjadi kisi kredensial terverifikasi yang dapat diperiksa detailnya.`,
+Menyatukan Magang Industri, Pendidikan, dan Organisasi ke dalam tampilan Master-Detail Chronicle dengan galeri lightbox, serta menyusun sertifikasi dalam kisi kredensial yang dapat diperiksa detail kompetensinya.`,
 
         challenges: `**Tantangan 1: Konsistensi Kontras pada Dual-Theme**
-Memastikan warna aksen dan seksi kontras tetap tajam pada latar gelap maupun terang. Solusi: Menggunakan pasangan token semantik (\`--c-void\`, \`--c-ivory\`, \`--c-paper\`, \`--c-contrastink\`, \`--c-volt\`) yang menyesuaikan kecerahan secara otomatis di masing-masing mode.
+Memastikan warna aksen dan seksi kontras tetap terbaca jelas pada latar gelap maupun terang. Solusi: Mendefinisikan token terkalibrasi (\`--c-void\`, \`--c-ivory\`, \`--c-paper\`, \`--c-contrastink\`, \`--c-contrastember\`) yang diaudit menggunakan \`contrast-check.py\` agar seluruh pasangan teks memenuhi standar WCAG AA (>= 4.5:1).
 
-**Tantangan 2: Konsistensi Pengalaman Sentuh & Desktop**
-Menghindari komponen yang hanya berfungsi saat hover mouse. Solusi: Mengubah panggung proyek dan kronik perjalanan menjadi sistem pilihan eksplisit (click/tap master-detail) dengan umpan balik transisi \`layoutId\` dari Framer Motion.
+**Tantangan 2: Kesetaraan Pengalaman Sentuh & Keyboard**
+Menghindari detail tersembunyi di balik hover dan memastikan seluruh modal mendukung navigasi keyboard. Solusi: Memakai pola klik/tap eksplisit serta dialog ARIA lengkap dengan focus trap dan pengembalian fokus saat ditutup.
 
-**Tantangan 3: Penggantian Fitur CV Statis**
-Alih-alih mengandalkan tautan file PDF eksternal yang rentan gagal muat, dibangun komponen **Interactive Resume Modal** dengan dukungan \`@media print\` sehingga pengunjung dapat melihat ringkasan CV atau mencetaknya ke PDF langsung dari browser.`,
+**Tantangan 3: Penggantian Tautan CV Statis**
+Alih-alih mengandalkan file PDF eksternal, dibangun komponen **Interactive Resume Modal** dengan aturan \`@media print\` serta palet kertas cetak khusus sehingga CV dapat dibaca atau dicetak menjadi PDF dari browser.`,
 
-        testing: `**Fase 1 — Audit TypeScript & Dual-Theme**
-Memastikan seluruh komponen baru lulus pemeriksaan tipe ketat \`tsc --noEmit\` dan \`tsc -b\` tanpa error maupun variabel tidak terpakai, serta memiliki rasio kontras yang jelas pada Mode Gelap maupun Mode Terang.
+        testing: `**Fase 1: Verifikasi TypeScript, Kontras & Aksesibilitas**
+Memastikan proyek lolos pemeriksaan tipe ketat \`tsc --noEmit\` dan \`vite build\`, menguji seluruh pasangan warna Dark/Light menggunakan \`contrast-check.py\`, serta memverifikasi \`prefers-reduced-motion\`, focus trap dialog, dan sinkronisasi atribut \`lang\`.
 
-**Fase 2 — Pengujian Responsif & Aksesibilitas**
-Memverifikasi navigasi keyboard (\`Escape\`, \`⌘K\` / \`Ctrl+K\`), dukungan \`prefers-reduced-motion\`, dan tata letak adaptif di layar mobile hingga ultrawide desktop.
+**Fase 2: Pengujian Responsif & Alur Interaksi**
+Menguji perpindahan tema terang/gelap, ganti bahasa ID/EN, Command Palette (\`⌘K\`), filter proyek, drawer studi kasus, modal kredensial, lightbox gambar, dan validasi form kontak di viewport mobile hingga desktop.
 
-**Fase 3 — Validasi Aset Lokal & Build Produksi**
-Memeriksa bahwa seluruh gambar proyek, dokumentasi magang, poster penelitian, dan sertifikat terhubung ke aset lokal valid di \`public/img/\` dan lulus kompilasi \`vite build\`.`,
+**Fase 3: Integritas Media, Dimensi & Kebersihan Kode**
+Memastikan seluruh media proyek dan dokumentasi memiliki dimensi eksplisit \`width\`/\`height\` untuk mencegah pergeseran layout serta fallback bila gagal dimuat.`,
       },
       documentation: [],
     },
@@ -547,10 +575,10 @@ Memeriksa bahwa seluruh gambar proyek, dokumentasi magang, poster penelitian, da
 
   en: {
     growsafe: {
-      title: "Growsafe — Black Mold Risk Prediction & Mushroom Harvest Potential System Based on IoT and AI",
+      title: "Growsafe: Black Mold Risk Prediction & Mushroom Harvest Potential System Based on IoT and AI",
       subtitle: "ESP32 IoT Telemetry Fusion, Async FastAPI, & YOLOv11s Vision Inference",
       sections: {
-        problem: `The oyster mushroom cultivation sector is a promising agribusiness commodity, yet it is vulnerable to pathogen attacks. The greatest losses are often caused by **Black Mold (Mucor spp.)**, which emerges due to non-ideal environmental conditions—particularly excessively high room temperatures and excessive humidity.
+        problem: `The oyster mushroom cultivation sector is a promising agribusiness commodity, yet it is vulnerable to pathogen attacks. The greatest losses are often caused by **Black Mold (Mucor spp.)**, which emerges due to non-ideal environmental conditions, particularly excessively high room temperatures and high humidity.
 
 The optimal temperature for mushroom growth ranges between **22°C - 28°C** with optimal humidity of **80% - 90%**. This disease not only damages the growing medium (baglog) but also significantly reduces the potential quantity and quality of harvest yields.
 
@@ -565,7 +593,7 @@ High-precision DHT22 sensors connected to an ESP32 microcontroller read real-tim
 The backend server was built using the high-performance **FastAPI** framework, serving as the central hub for data orchestration, asynchronous RESTful API management, and AI inference:
 • **Asynchronous RESTful API:** Provides high-speed ASGI-based endpoints to ingest real-time IoT sensor telemetry from the ESP32 microcontroller, serve mobile application data requests, and manage authentication workflows.
 • **YOLO Visual Detection (YOLOv11s):** Processes images from the mobile app's live camera scan to instantly detect the percentage of black mold symptom area on baglogs.
-• **Risk Prediction — Polynomial Linear Regression:** Fuses IoT sensor data (temperature, humidity) with YOLO detection results to generate black mold risk predictions (0%-100%) based on 5 parameters: temperature, humidity, growth phase, environmental stress duration, and infected area percentage.
+• **Risk Prediction (Polynomial Linear Regression):** Fuses IoT sensor data (temperature, humidity) with YOLO detection results to generate black mold risk predictions (0%-100%) based on 5 parameters: temperature, humidity, growth phase, environmental stress duration, and infected area percentage.
 • **Harvest Potential Estimation:** Uses the Biological Efficiency method with a validated productivity constant of 0.4 kg/baglog, proportionally reduced based on Yield Loss principles from the prediction model output.
 
 **3. Mobile Frontend (React Native)**
@@ -575,7 +603,7 @@ An interactive mobile interface serving as a real-time monitoring dashboard, liv
 Combining real-time IoT sensor data with Computer Vision extraction results into a single input for the prediction model was a complex architectural challenge. Solution: Designed an asynchronous data pipeline in FastAPI that orchestrates data flow from ESP32 and YOLO inference results into a single feature vector before feeding it to the Polynomial Regression model.
 
 **Challenge 2: Non-Linear Biological Patterns**
-Black mold spread on mushrooms is exponential and non-linear—it cannot be modeled with simple linear regression. Solution: Used **Polynomial Features (Degree 2)** on Linear Regression so the model can capture quadratic interactions between features, achieving an R² Score of **0.9765**.
+Black mold spread on mushrooms is exponential and non-linear; it cannot be modeled with simple linear regression. Solution: Used **Polynomial Features (Degree 2)** on Linear Regression so the model can capture quadratic interactions between features, achieving an R² Score of **0.9765**.
 
 **Challenge 3: Visual Detection on Organic Objects**
 Mushroom baglogs have high variation in color, texture, and shape, making black mold detection challenging. Solution: Trained the YOLOv11s model with a custom dataset using **overlap masking** technique for infection area filtration, and data augmentation to improve generalization.
@@ -583,32 +611,32 @@ Mushroom baglogs have high variation in color, texture, and shape, making black 
 **Challenge 4: Real-Time Scanning Latency on Mobile**
 Processing images from the mobile camera and sending them to the AI server without UX-disrupting delay. Solution: Optimized image payload with JPEG compression before transmission, and implemented informative loading states on the frontend.`,
 
-        testing: `**Phase 1 — Functional Testing (Black Box Testing)**
-Tested the smooth flow of data from IoT sensors, FastAPI REST API endpoint processing, to mobile app display. All main features (real-time monitoring, camera scan, risk prediction, harvest estimation, push notification) were verified to function according to specifications.
+        testing: `**Phase 1: Functional Testing (Black Box Testing)**
+Tested the flow of data from IoT sensors, FastAPI REST API endpoint processing, to mobile app display. All main features (real-time monitoring, camera scan, risk prediction, harvest estimation, push notification) were verified to function according to specifications.
 
-**Phase 2 — Computer Vision Model Evaluation (YOLO)**
+**Phase 2: Computer Vision Model Evaluation (YOLO)**
 Measured YOLOv11s model accuracy in detecting black mold infection areas using standard metrics:
 • **Precision:** Positive detection accuracy
 • **Recall:** Ability to capture all target objects
 • **mAP (Mean Average Precision):** Overall detection accuracy average
 
-**Phase 3 — Machine Learning Model Evaluation (Polynomial Regression)**
+**Phase 3: Machine Learning Model Evaluation (Polynomial Regression)**
 Validated risk prediction and harvest estimation accuracy using standard evaluation metrics:
 • **MAE (Mean Absolute Error):** Average absolute prediction deviation
 • **RMSE (Root Mean Square Error):** Root of mean squared error
-• **R² Score: 0.9765** — The model explains 97.65% of data variance
+• **R² Score: 0.9765** (the model explains 97.65% of data variance)
 
-**Phase 4 — Integration & Simulation Testing**
+**Phase 4: Integration & Simulation Testing**
 Verified Biological Efficiency-based harvest potential estimation logic, two-way backend↔mobile communication, and early warning Push Notification trigger accuracy.`,
       },
       documentation: [
-        { image: "/img/growsafe mockup.png", caption: "GrowSafe Mobile App Mockup — Dashboard & Login Screen" },
-        { image: "/img/POSTER growsafe.jpg", caption: "Final Year Research Poster — System Architecture & Evaluation Results" },
+        { image: "/img/growsafe mockup.png", caption: "GrowSafe Mobile App Mockup: Dashboard & Login Screen" },
+        { image: "/img/POSTER growsafe.jpg", caption: "Final Year Research Poster: System Architecture & Evaluation Results" },
       ],
     },
 
     rintisku: {
-      title: "Rintisku.id — SME Digital Record-Keeping",
+      title: "Rintisku.id: SME Digital Record-Keeping",
       subtitle: "Production Batches, Geofenced HR Management, & SEMESTA UNS Incubation",
       sections: {
         problem: `SMEs in Madiun Regency faced significant challenges managing operational data that was fragmented across divisions (Warehouse, Production, HR, and Sales). Stock records, production logs, and sales reports were frequently inaccurate. Additionally, daily employee performance verification was not documented objectively, creating bottlenecks in calculating accurate Cost of Goods Sold (COGS).`,
@@ -636,11 +664,11 @@ Generating performance reports from thousands of raw logbook and attendance data
 **Challenge 3: Mitigating Human Error in Production**
 Manual production tracking is prone to calculation errors. Solution: Built a \`recalculateBatchProgress\` function that aggregates output strictly from "Approved" logbooks in real-time, subsequently auto-updating the batch status to "Completed" when targets are met.`,
 
-        testing: `**Phase 1 — Functional Testing (Black-box Testing)**
+        testing: `**Phase 1: Functional Testing (Black-box Testing)**
 Conducted simulation testing on the employee assignment workflow for production batches and daily logbook entries to ensure data synchronization validity and role-based access security.
 
-**Phase 2 — Business Validation & Incubation (SEMESTA UNS)**
-Selected as one of the teams that received funding in the Sebelas Maret Startup Academy (SEMESTA UNS) program. During the program, we received regular mentoring from business and technology experts, and had the opportunity to conduct a demo day at the Surabaya Great Expo, pitching the product directly to experts and potential investors. The pitching process provided valuable feedback regarding business model validation and future product development. To date, RINTISKU.ID has been used by 30 active SME users. This program significantly honed skills in business validation, user-centric product development, and persuasive communication in front of a professional audience.`,
+**Phase 2: Business Validation & Incubation (SEMESTA UNS)**
+Selected as one of the teams that received funding in the Sebelas Maret Startup Academy (SEMESTA UNS) program. During the program, we received regular mentoring from business and technology experts, and presented at a demo day at the Surabaya Great Expo. To date, RINTISKU.ID has been used by 30 active SME users.`,
       },
       documentation: [
         { image: "/img/rintisku1.png", caption: "Mockup Rintisku" },
@@ -651,7 +679,7 @@ Selected as one of the teams that received funding in the Sebelas Maret Startup 
     },
 
     siakad: {
-      title: "Academic Information System — School Administration Digitalization",
+      title: "Academic Information System: School Administration Digitalization",
       subtitle: "Curriculum Dashboard, Conflict-Free Timetables & Integrated Grading",
       sections: {
         problem: `Many schools still manage academic data manually using spreadsheets or even notebooks. The process of student registration, scheduling, attendance, and grading scattered across various files causes data inconsistency and slows down administrative processes.
@@ -681,13 +709,13 @@ Each user (Admin, Teacher, Student, Parent) has different access rights. Solutio
 **Challenge 3: Query Performance on Large Data**
 Schools with hundreds of students and thousands of grade records require efficient queries. Solution: Implementing strategic indexing on frequently queried columns, server-side pagination, and caching layer.`,
 
-        testing: `**Phase 1 — Unit Testing & Integration Testing**
+        testing: `**Phase 1: Unit Testing & Integration Testing**
 Testing API endpoints using Jest and Supertest, ensuring each module (student CRUD, scheduling, attendance, grading) functions independently and in integration.
 
-**Phase 2 — Black Box Testing**
+**Phase 2: Black Box Testing**
 Comprehensive system functionality testing covering the workflow from student registration to report card printing, ensuring all features work according to requirement specifications.
 
-**Phase 3 — User Acceptance Testing (UAT)**
+**Phase 3: User Acceptance Testing (UAT)**
 System demonstration to partner schools to get direct feedback from end-users (school admin, teachers, and students).`,
       },
       documentation: [
@@ -698,12 +726,12 @@ System demonstration to partner schools to get direct feedback from end-users (s
     },
 
     "rintisku-ui": {
-      title: "Rintisku.id Landing Page — ERP Interface Design",
+      title: "Rintisku.id Landing Page: ERP Interface Design",
       subtitle: "SME User Research, Figma Design System & Interactive Prototyping",
       sections: {
-        problem: `The Rintisku.id ERP platform needed a landing page capable of effectively communicating the product's value proposition to its target SME audience. Without an attractive and informative landing page, potential users struggle to understand the platform's benefits and are reluctant to sign up.
+        problem: `The Rintisku.id ERP platform needed a landing page capable of communicating the product's benefits clearly to its target SME audience. Without clear structure and explanations, prospective users struggle to understand how the software fits their daily workflow.
 
-The main challenge was how to present complex ERP features in a visual language that is simple and easy to understand for SME operators who are generally unfamiliar with digital technology.`,
+The main challenge was presenting complex ERP features in direct, visual terms that remain clear to SME operators unfamiliar with technical jargon.`,
 
         solution: `I designed the landing page UI/UX using Figma with a user-centered design approach:
 
@@ -711,31 +739,31 @@ The main challenge was how to present complex ERP features in a visual language 
 Conducted competitor analysis and SME user persona research, then designed low-fidelity wireframes to validate information flow before proceeding to visual design.
 
 **Visual Design System**
-Built a consistent design system encompassing typography, color palette, spacing, and reusable UI components—ensuring Rintisku.id's brand identity is maintained throughout the page.
+Built a design system covering typography, color palette, spacing, and reusable UI components to keep Rintisku.id's brand identity consistent across the page.
 
-**Visual Storytelling**
-Structured content hierarchy guiding visitors from an eye-catching hero section, feature highlights with illustrations, testimonials, to a persuasive CTA (Call to Action).
+**Visual Content Hierarchy**
+Structured the layout to guide visitors from a clear hero introduction, feature previews with product screenshots, through to direct sign-up CTAs.
 
 **Interactive Prototyping**
-Created high-fidelity prototypes with micro-interactions and page transitions to simulate the user experience before implementation.`,
+Created interactive prototypes with screen transitions in Figma to test flows with stakeholders before development.`,
 
         challenges: `**Challenge 1: Simplifying ERP Complexity**
-ERP features like inventory management and payroll are inherently complex. Solution: Using a "show, don't tell" approach with visual illustrations and polished product screenshots, so visitors can directly envision the platform experience.
+ERP workflows like inventory management and payroll have multiple steps. Solution: Showing concise product screenshots and workflow summaries so visitors immediately grasp what each module does.
 
 **Challenge 2: Accessibility for Non-Technical Audiences**
-The SME target audience has varying levels of digital literacy. Solution: Using universal visual language, intuitive icons, and clear CTAs with direct action text like "Start Free" instead of technical jargon.
+The SME target audience has varying levels of digital literacy. Solution: Pairing plain UI labels with direct action buttons like "Start Free" instead of technical terms.
 
 **Challenge 3: Consistency with Main Platform**
-The landing page must feel seamless with the ERP dashboard without sacrificing promotional appeal. Solution: Extracting design system components from the main dashboard and adapting them for a marketing context.`,
+The landing page needed visual alignment with the ERP web app while staying clear for prospective buyers. Solution: Reusing color and typography tokens directly from the ERP dashboard for the public landing page.`,
 
-        testing: `**Phase 1 — Usability Testing**
+        testing: `**Phase 1: Usability Testing**
 Conducted usability testing with 5 participants from the SME segment, using the think-aloud method to identify navigation pain points and content comprehension issues.
 
-**Phase 2 — Design Review with Stakeholders**
-Presented designs to the development team and product manager to validate technical feasibility and alignment with the product roadmap.
+**Phase 2: Design Review with Stakeholders**
+Presented designs to the engineering team to validate technical feasibility and release schedule alignment.
 
-**Phase 3 — Feedback-Based Iteration**
-Performed 3 design iterations based on feedback, including CTA hierarchy adjustments, FAQ section addition, and responsive layout refinements for mobile.`,
+**Phase 3: Feedback-Based Iteration**
+Performed 3 design iterations based on feedback, including CTA order adjustments, FAQ section addition, and responsive layout refinements for mobile.`,
       },
       documentation: [
         { image: "/img/figma.png", caption: "Wireframing & UI Design Process in Figma" },
@@ -743,51 +771,51 @@ Performed 3 design iterations based on feedback, including CTA hierarchy adjustm
     },
 
     portfolio: {
-      title: "Personal Portfolio — Editorial Architecture & Dual-Theme System",
-      subtitle: "Ground-Up UI/UX Overhaul with Swiss Grid, Command Palette & Light/Dark Modes",
+      title: "Personal Portfolio: Editorial Architecture & Dual-Theme System",
+      subtitle: "UI/UX Architecture with Swiss Grid, Command Palette & Light/Dark Modes",
       sections: {
-        problem: `The first-generation portfolio suffered from scroll-locking on hero entry, repeated identical accordion lists across multiple sections, and desktop-only hover card reveals that hid vital project context on mobile devices.
+        problem: `The previous portfolio relied on scroll-locking on hero entry, repeated accordion lists across sections, and desktop hover reveals that hid project context on touchscreens.
 
-For this second edition, the objective was a complete 100% UI/UX overhaul—creating a faster, non-blocking, distinctly editorial engineering showcase without any carryover layout patterns.`,
+The goal of this build was to replace those blockers with direct keyboard, touch, and mouse navigation while keeping project architecture, credentials, and metrics readable across screens.`,
 
-        solution: `Rebuilt from the ground up around an **Obsidian & Archival Paper** design language:
+        solution: `Built around an **Obsidian & Archival Paper** design language:
 
 **1. Dual-Theme System (Dark Obsidian & Daylight Archival Paper)**
 Powered by dynamic RGB CSS variables inside \`tailwind.config.js\` and \`ThemeContext\`, allowing instant switching between *Obsidian Dark* (\`#0B0C0E\`) and *Daylight Archival Paper* (\`#F3EFE7\`) with \`localStorage\` persistence.
 
 **2. Unblocked Navigation & Command Palette (⌘K)**
-Replaces scroll-trapping animations with a viewport-fitted Swiss split hero, a persistent top utility masthead with live scroll telemetry, and keyboard-first \`Ctrl+K\` / \`⌘K\` quick jumping.
+Replaces scroll-trapping animations with a viewport-fitted Swiss split hero, a persistent top utility masthead with scroll progress indicator, and keyboard-first \`Ctrl+K\` / \`⌘K\` quick jumping.
 
 **3. Split-Stage Project Showcase**
-Replaces hover-masked wipe cards with a tactile master-detail stage where visitors filter categories and immediately inspect mockups, verified metrics, source links, and deep case studies across all screen sizes.
+Replaces hover-masked cards with a tactile master-detail stage where visitors filter categories and inspect mockups, verified metrics, source links, and case studies across screen sizes.
 
 **4. Unified Chronicle & Credentials Vault**
-Consolidates work internships, education, and campus leadership into a single filterable Master-Detail Chronicle with image lightbox inspection, paired with a dedicated Credentials Vault.`,
+Consolidates work internships, education, and campus leadership into one filterable Master-Detail Chronicle with image lightbox inspection, paired with a dedicated Credentials Vault.`,
 
         challenges: `**Challenge 1: Contrast Parity Across Dark & Light Themes**
-Ensuring accent badges, technical metrics, and inverted contrast sections remain legible in both modes. Solution: Defining semantic RGB channel tokens (\`--c-void\`, \`--c-ivory\`, \`--c-paper\`, \`--c-contrastink\`, \`--c-volt\`) calibrated independently for Dark and Light modes.
+Ensuring accent badges, technical metrics, and inverted contrast sections meet WCAG AA in both modes. Solution: Calibrating semantic RGB channel tokens (\`--c-void\`, \`--c-ivory\`, \`--c-paper\`, \`--c-contrastink\`, \`--c-contrastember\`) verified with \`contrast-check.py\` (>= 4.5:1 for normal text).
 
-**Challenge 2: Touch & Mobile Parity**
-Eliminating hover-gated information. Solution: Moving all project details, metrics, and case study triggers into explicit click/tap selection flows with smooth \`layoutId\` state transitions.
+**Challenge 2: Touch & Keyboard Parity**
+Eliminating hover-gated details and keyboard focus escapes in overlays. Solution: Converting project inspection into click/tap flows and wiring modal dialogs with ARIA roles, focus trapping, and trigger focus restoration on close.
 
 **Challenge 3: Resilient Resume Delivery**
-Avoiding fragile static PDF links by engineering an in-app **Interactive Resume Sheet** backed by \`@media print\` CSS rules for crisp browser PDF export.`,
+Avoiding fragile external PDF links by building an in-app **Interactive Resume Sheet** backed by \`@media print\` CSS rules and dedicated print-sheet tokens for crisp browser PDF export.`,
 
-        testing: `**Phase 1 — Strict TypeScript & Dual-Theme Verification**
-Verified zero strict-mode TypeScript errors via \`tsc --noEmit\` and \`tsc -b\`, alongside balanced contrast across both Light and Dark themes.
+        testing: `**Phase 1: Strict TypeScript, Contrast & Accessibility Verification**
+Verified zero TypeScript errors via \`tsc --noEmit\` and production bundling via \`vite build\`, tested Dark/Light contrast pairs with \`contrast-check.py\`, and checked \`prefers-reduced-motion\`, ARIA dialog focus traps, and dynamic \`<html lang>\` synchronization.
 
-**Phase 2 — Responsive & Keyboard Accessibility Audit**
-Validated keyboard navigation (\`Escape\`, \`⌘K\` / \`Ctrl+K\`), \`prefers-reduced-motion\` compatibility, and layout parity across mobile and desktop viewports.
+**Phase 2: Interactive & Responsive Check**
+Tested theme toggling, ID/EN localization switching, Command Palette (\`⌘K\`), category filters, case study drawer navigation, credentials modal inspection, lightbox zoom, and inline contact form validation across viewports.
 
-**Phase 3 — Local Asset Integrity & Production Bundle**
-Confirmed all local project mockups, research posters, certificates, and documentation photos resolve cleanly under \`vite build\`.`,
+**Phase 3: Media Integrity & Dimension Stability**
+Verified all visual assets declare explicit \`width\`/\`height\` dimensions to prevent layout shift and include error fallback states.`,
       },
       documentation: [],
     },
   },
 };
 
-// ─── Chronicle Data: Work + Education + Organizations ──────────────────────────
+// Chronicle Data: Work + Education + Organizations
 
 export const chronicleData: Record<Language, ChronicleItem[]> = {
   id: [
@@ -796,7 +824,7 @@ export const chronicleData: Record<Language, ChronicleItem[]> = {
       track: "work",
       title: "PT Garapan Indonesia Sukses",
       subtitle: "Full Stack Developer Intern",
-      period: "Feb 2026 — Mar 2026",
+      period: "Feb 2026 - Mar 2026",
       location: "Madiun, Jawa Timur",
       summary:
         "Bertanggung jawab mengembangkan platform ERP berbasis web (Rintisku.id) untuk mengotomatisasi pencatatan operasional harian dan pengelolaan keuangan UMKM lokal.",
@@ -807,7 +835,7 @@ export const chronicleData: Record<Language, ChronicleItem[]> = {
       ],
       tags: ["Next.js", "Express.js", "MySQL", "ERP", "Geofencing"],
       images: [
-        { src: "/img/Dokumentasi.jpeg", caption: "Team Discussion — Validasi Fitur Rintisku.id" },
+        { src: "/img/Dokumentasi.jpeg", caption: "Team Discussion: Validasi Fitur Rintisku.id" },
         { src: "/img/dokumentasi2.png", caption: "Workspace & Koordinasi Perancangan Sistem" },
       ],
     },
@@ -816,7 +844,7 @@ export const chronicleData: Record<Language, ChronicleItem[]> = {
       track: "work",
       title: "PT Marstech Global",
       subtitle: "Full Stack Developer Intern",
-      period: "Sep 2025 — Dec 2025",
+      period: "Sep 2025 - Dec 2025",
       location: "Madiun, Jawa Timur",
       summary:
         "Membangun dan merancang Sistem Informasi Akademik (SIAKAD) menggunakan teknologi web modern untuk meningkatkan efisiensi administrasi akademik.",
@@ -827,8 +855,8 @@ export const chronicleData: Record<Language, ChronicleItem[]> = {
       ],
       tags: ["Next.js", "Express.js", "MySQL", "SIAKAD", "RBAC"],
       images: [
-        { src: "/img/mockup siakad.png", caption: "SIAKAD Mockup — Sistem Informasi Akademik" },
-        { src: "/img/siakad.png", caption: "SIAKAD Interface — Halaman Autentikasi" },
+        { src: "/img/mockup siakad.png", caption: "SIAKAD Mockup: Sistem Informasi Akademik" },
+        { src: "/img/siakad.png", caption: "SIAKAD Interface: Halaman Autentikasi" },
       ],
     },
     {
@@ -836,7 +864,7 @@ export const chronicleData: Record<Language, ChronicleItem[]> = {
       track: "education",
       title: "Universitas Sebelas Maret (UNS)",
       subtitle: "Diploma 3 Teknik Informatika · IPK 3.72 / 4.00 (Cum Laude)",
-      period: "2023 — 2026",
+      period: "2023 - 2026",
       location: "PSDKU Madiun, Jawa Timur",
       summary:
         "Fokus pada pengembangan perangkat lunak, pemrograman web modern, dan basis data dengan IPK 3.72/4.00 (Cum Laude).",
@@ -850,12 +878,8 @@ export const chronicleData: Record<Language, ChronicleItem[]> = {
       images: [
         { src: "/img/POSTER growsafe.jpg", caption: "Poster Penelitian Tugas Akhir D3 Teknik Informatika UNS" },
         {
-          src: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1200&auto=format&fit=crop",
-          caption: "Software Engineering & Full-Stack Practice",
-        },
-        {
           src: "https://upload.wikimedia.org/wikipedia/commons/d/d4/Gerbang_Depan_UNS_Universitas_Sebelas_Maret_Surakarta_03.jpg",
-          caption: "Sebelas Maret University Campus",
+          caption: "Kampus Universitas Sebelas Maret (UNS)",
         },
       ],
     },
@@ -864,7 +888,7 @@ export const chronicleData: Record<Language, ChronicleItem[]> = {
       track: "education",
       title: "SMAN 1 Pilangkenceng",
       subtitle: "Jurusan IPS (Double Track Multimedia)",
-      period: "2020 — 2023",
+      period: "2020 - 2023",
       location: "Kab. Madiun, Jawa Timur",
       summary:
         "Mengikuti program vokasi Double Track dengan fokus pada pengolahan media digital dan multimedia.",
@@ -876,7 +900,11 @@ export const chronicleData: Record<Language, ChronicleItem[]> = {
       images: [
         {
           src: "https://images.unsplash.com/photo-1561070791-2526d30994b5?q=85&w=1200&auto=format&fit=crop",
-          caption: "Multimedia & Design",
+          caption: "Pengolahan Desain Grafis & Media Digital",
+        },
+        {
+          src: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=1200&auto=format&fit=crop",
+          caption: "Fotografi & Produksi Konten Multimedia",
         },
       ],
     },
@@ -885,7 +913,7 @@ export const chronicleData: Record<Language, ChronicleItem[]> = {
       track: "organization",
       title: "Himpunan Mahasiswa",
       subtitle: "Staf Divisi Sosial dan Humas (Soshum)",
-      period: "Jan 2024 — Jan 2025",
+      period: "Jan 2024 - Jan 2025",
       location: "Madiun, Jawa Timur",
       summary:
         "Himpunan Mahasiswa (HIMA) merupakan organisasi kemahasiswaan di Universitas Sebelas Maret PSDKU Madiun yang menaungi tiga program studi, yaitu Akuntansi, Teknik Informatika, dan Teknologi Hasil Pertanian.",
@@ -945,7 +973,7 @@ export const chronicleData: Record<Language, ChronicleItem[]> = {
       track: "work",
       title: "PT Garapan Indonesia Sukses",
       subtitle: "Full Stack Developer Intern",
-      period: "Feb 2026 — Mar 2026",
+      period: "Feb 2026 - Mar 2026",
       location: "Madiun, East Java",
       summary:
         "Responsible for developing a web-based ERP platform (Rintisku.id) to automate daily operational recording and financial management for local SMEs.",
@@ -956,7 +984,7 @@ export const chronicleData: Record<Language, ChronicleItem[]> = {
       ],
       tags: ["Next.js", "Express.js", "MySQL", "ERP", "Geofencing"],
       images: [
-        { src: "/img/Dokumentasi.jpeg", caption: "Team Discussion — Rintisku.id Validation" },
+        { src: "/img/Dokumentasi.jpeg", caption: "Team Discussion: Rintisku.id Validation" },
         { src: "/img/dokumentasi2.png", caption: "Workspace & System Planning Session" },
       ],
     },
@@ -965,7 +993,7 @@ export const chronicleData: Record<Language, ChronicleItem[]> = {
       track: "work",
       title: "PT Marstech Global",
       subtitle: "Full Stack Developer Intern",
-      period: "Sep 2025 — Dec 2025",
+      period: "Sep 2025 - Dec 2025",
       location: "Madiun, East Java",
       summary:
         "Built and designed an Academic Information System (SIAKAD) using modern web technologies to improve academic administration efficiency.",
@@ -976,8 +1004,8 @@ export const chronicleData: Record<Language, ChronicleItem[]> = {
       ],
       tags: ["Next.js", "Express.js", "MySQL", "SIAKAD", "RBAC"],
       images: [
-        { src: "/img/mockup siakad.png", caption: "SIAKAD Mockup — Academic Information System" },
-        { src: "/img/siakad.png", caption: "SIAKAD Interface — Login Screen" },
+        { src: "/img/mockup siakad.png", caption: "SIAKAD Mockup: Academic Information System" },
+        { src: "/img/siakad.png", caption: "SIAKAD Interface: Login Screen" },
       ],
     },
     {
@@ -985,7 +1013,7 @@ export const chronicleData: Record<Language, ChronicleItem[]> = {
       track: "education",
       title: "Sebelas Maret University (UNS)",
       subtitle: "Diploma 3 Informatics Engineering · GPA 3.72 / 4.00 (Cum Laude)",
-      period: "2023 — 2026",
+      period: "2023 - 2026",
       location: "PSDKU Madiun, East Java",
       summary:
         "Focused on software engineering, modern web programming, and databases with a GPA of 3.72/4.00 (Cum Laude).",
@@ -997,14 +1025,10 @@ export const chronicleData: Record<Language, ChronicleItem[]> = {
       ],
       tags: ["Software Engineering", "Web Development", "Mobile Development", "Database Architecture"],
       images: [
-        { src: "/img/POSTER growsafe.jpg", caption: "Final Year Research Poster — D3 Informatics Engineering UNS" },
-        {
-          src: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1200&auto=format&fit=crop",
-          caption: "Software Engineering & Coding",
-        },
+        { src: "/img/POSTER growsafe.jpg", caption: "Final Year Research Poster: D3 Informatics Engineering UNS" },
         {
           src: "https://upload.wikimedia.org/wikipedia/commons/d/d4/Gerbang_Depan_UNS_Universitas_Sebelas_Maret_Surakarta_03.jpg",
-          caption: "Sebelas Maret University Campus",
+          caption: "Sebelas Maret University Campus (UNS)",
         },
       ],
     },
@@ -1013,7 +1037,7 @@ export const chronicleData: Record<Language, ChronicleItem[]> = {
       track: "education",
       title: "SMAN 1 Pilangkenceng",
       subtitle: "Social Sciences (Multimedia Double Track)",
-      period: "2020 — 2023",
+      period: "2020 - 2023",
       location: "Madiun Regency, East Java",
       summary:
         "Participated in the Double Track vocational program focusing on digital media processing and multimedia.",
@@ -1025,7 +1049,11 @@ export const chronicleData: Record<Language, ChronicleItem[]> = {
       images: [
         {
           src: "https://images.unsplash.com/photo-1561070791-2526d30994b5?q=85&w=1200&auto=format&fit=crop",
-          caption: "Multimedia & Design",
+          caption: "Graphic Design & Digital Media Workshop",
+        },
+        {
+          src: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=1200&auto=format&fit=crop",
+          caption: "Photography & Multimedia Production",
         },
       ],
     },
@@ -1034,7 +1062,7 @@ export const chronicleData: Record<Language, ChronicleItem[]> = {
       track: "organization",
       title: "Student Association",
       subtitle: "Social & Public Relations Division Staff",
-      period: "Jan 2024 — Jan 2025",
+      period: "Jan 2024 - Jan 2025",
       location: "Madiun, East Java",
       summary:
         "The Student Association (HIMA) is a student organization at Universitas Sebelas Maret PSDKU Madiun covering three study programs: Accounting, Informatics Engineering, and Agricultural Product Technology.",
@@ -1090,7 +1118,7 @@ export const chronicleData: Record<Language, ChronicleItem[]> = {
   ],
 };
 
-// ─── Credentials Vault Data (Complete Original Competencies) ───────────────────
+// Credentials Vault Data
 
 export const credentialsData: Record<Language, CredentialItem[]> = {
   id: [
@@ -1099,7 +1127,7 @@ export const credentialsData: Record<Language, CredentialItem[]> = {
       issuer: "BNSP (Badan Nasional Sertifikasi Profesi)",
       issuerCode: "BNSP",
       title: "Pemrogram (Programmer)",
-      period: "Apr 2026 — Apr 2029",
+      period: "Apr 2026 - Apr 2029",
       summary:
         "Sertifikasi kompetensi kerja profesi Pemrogram berskala nasional dari Badan Nasional Sertifikasi Profesi (BNSP).",
       tags: ["Sertifikasi Profesi", "Programmer", "Nasional"],
@@ -1200,7 +1228,7 @@ export const credentialsData: Record<Language, CredentialItem[]> = {
       issuer: "BNSP (National Professional Certification Board)",
       issuerCode: "BNSP",
       title: "Programmer",
-      period: "Apr 2026 — Apr 2029",
+      period: "Apr 2026 - Apr 2029",
       summary:
         "National competency certification for the Programmer profession from the National Professional Certification Board (BNSP).",
       tags: ["Professional Certification", "Programmer", "National"],
@@ -1297,7 +1325,7 @@ export const credentialsData: Record<Language, CredentialItem[]> = {
   ],
 };
 
-// ─── Structured Engineering Stack Matrix (All Original Skills Restored) ────────
+// Structured Engineering Stack Matrix
 
 export const stackGroups: StackGroup[] = [
   {

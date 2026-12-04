@@ -13,32 +13,43 @@
 
   /* Daylight Archival Paper Theme (Light Mode) */
   :root {
-    --c-void: 243 239 231;        /* #F3EFE7 */
-    --c-slatebase: 234 228 216;   /* #EAE4D8 */
-    --c-slateelev: 224 216 200;   /* #E0D8C8 */
-    --c-ivory: 18 19 22;          /* #121316 (Primary Dark Ink) */
-    --c-ash: 89 86 78;            /* #59564E (Muted Graphite Ink) */
-    --c-paper: 20 22 26;          /* #14161A (Contrast Obsidian Band) */
-    --c-paperlight: 28 31 37;     /* #1C1F25 (Contrast Card Surface) */
-    --c-contrastink: 243 239 231; /* #F3EFE7 (Ink on Contrast Band) */
-    --c-ember: 224 62 18;         /* #E03E12 (Signal Vermilion) */
-    --c-volt: 63 107 0;           /* #3F6B00 (High-Contrast Signal Volt) */
+    --c-void: 243 239 231;              /* #F3EFE7 */
+    --c-slatebase: 234 228 216;         /* #EAE4D8 */
+    --c-slateelev: 224 216 200;         /* #E0D8C8 */
+    --c-ivory: 18 19 22;                /* #121316 */
+    --c-ash: 89 86 78;                  /* #59564E */
+    --c-paper: 20 22 26;                /* #14161A */
+    --c-paperlight: 28 31 37;           /* #1C1F25 */
+    --c-contrastink: 243 239 231;       /* #F3EFE7 */
+    --c-contrastash: 181 177 168;       /* #B5B1A8 */
+    --c-contrastember: 255 110 71;      /* #FF6E47 */
+    --c-contrastember-ink: 20 22 26;    /* #14161A */
+    --c-ember: 168 40 6;                /* #A82806 */
+    --c-volt: 63 107 0;                 /* #3F6B00 */
+    --c-sheet-bg: 255 255 255;          /* #FFFFFF */
+    --c-sheet-surface: 245 245 244;     /* #F5F5F4 */
+    --c-sheet-ink: 0 0 0;               /* #000000 */
+    --c-sheet-muted: 51 51 51;          /* #333333 */
+    --c-sheet-accent: 0 0 0;            /* #000000 */
     --grid-line: rgba(18, 19, 22, 0.055);
     --grid-contrast: rgba(243, 239, 231, 0.055);
   }
 
   /* Obsidian Technical Atelier Theme (Dark Mode) */
   html.dark {
-    --c-void: 11 12 14;           /* #0B0C0E */
-    --c-slatebase: 19 21 25;      /* #131519 */
-    --c-slateelev: 26 29 35;      /* #1A1D23 */
-    --c-ivory: 243 239 231;       /* #F3EFE7 (Primary Ivory Ink) */
-    --c-ash: 156 152 143;         /* #9C988F (Warm Ash Ink) */
-    --c-paper: 234 229 220;       /* #EAE5DC (Contrast Stone Band) */
-    --c-paperlight: 244 241 234;  /* #F4F1EA (Contrast Paper Card) */
-    --c-contrastink: 17 18 20;    /* #111214 (Ink on Contrast Band) */
-    --c-ember: 255 77 28;         /* #FF4D1C (Signal Ember) */
-    --c-volt: 210 250 56;         /* #D2FA38 (Telemetry Volt) */
+    --c-void: 11 12 14;                 /* #0B0C0E */
+    --c-slatebase: 19 21 25;            /* #131519 */
+    --c-slateelev: 26 29 35;            /* #1A1D23 */
+    --c-ivory: 243 239 231;             /* #F3EFE7 */
+    --c-ash: 156 152 143;               /* #9C988F */
+    --c-paper: 234 229 220;             /* #EAE5DC */
+    --c-paperlight: 244 241 234;        /* #F4F1EA */
+    --c-contrastink: 17 18 20;          /* #111214 */
+    --c-contrastash: 79 77 71;          /* #4F4D47 */
+    --c-contrastember: 168 40 6;        /* #A82806 */
+    --c-contrastember-ink: 244 241 234; /* #F4F1EA */
+    --c-ember: 255 77 28;               /* #FF4D1C */
+    --c-volt: 210 250 56;               /* #D2FA38 */
     --grid-line: rgba(243, 239, 231, 0.045);
     --grid-contrast: rgba(17, 18, 20, 0.055);
   }
@@ -93,6 +104,30 @@
     display: block;
     max-width: 100%;
   }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  a[href] {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
 }
 
 /* Architectural hairline grid backdrops */
@@ -118,23 +153,79 @@
   scrollbar-width: none;
 }
 
-/* Editorial print rules for interactive Resume modal */
+/* Editorial print rules for interactive ATS Resume modal */
+@page {
+  size: A4 portrait;
+  margin: 12mm 14mm;
+}
+
 @media print {
-  body {
+  html,
+  body,
+  #root,
+  #root > div {
     background: #ffffff !important;
-    color: #111111 !important;
+    color: #111214 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: block !important;
   }
+
   .no-print {
     display: none !important;
   }
+
+  body.printing-resume #root > div > *:not(.print-resume-portal) {
+    display: none !important;
+  }
+
+  body.printing-resume .print-resume-portal {
+    position: static !important;
+    inset: auto !important;
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    background: transparent !important;
+  }
+
   .print-only-sheet {
     position: static !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
     max-height: none !important;
+    height: auto !important;
     overflow: visible !important;
     box-shadow: none !important;
     border: none !important;
+    transform: none !important;
     background: #ffffff !important;
-    color: #111111 !important;
+    color: #111214 !important;
     padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .print-only-scroll {
+    overflow: visible !important;
+    height: auto !important;
+    max-height: none !important;
+    padding: 0 !important;
+    font-family: "Times New Roman", Times, Georgia, serif !important;
+  }
+
+  .ats-entry {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .ats-section-title {
+    break-after: avoid;
+    page-break-after: avoid;
   }
 }

@@ -26,13 +26,11 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-void text-ivory transition-colors duration-300">
-        {/* Persistent Top Masthead + Command Palette (⌘K) */}
         <Masthead
           onOpenResume={() => setResumeOpen(true)}
           onOpenCaseStudy={setActiveCaseStudy}
         />
 
-        {/* Main Content Flow */}
         <main>
           <AtelierHero
             onOpenResume={() => setResumeOpen(true)}
@@ -51,10 +49,8 @@ export default function App() {
           <CredentialsVault onInspectImage={setLightboxImage} />
         </main>
 
-        {/* Interactive Collaboration Studio & Footer */}
         <ContactStudio />
 
-        {/* Theme-Adaptive Case Study Reader */}
         <CaseStudyDrawer
           projectId={activeCaseStudy}
           onSelectProject={setActiveCaseStudy}
@@ -62,13 +58,10 @@ export default function App() {
           onInspectImage={setLightboxImage}
         />
 
-        {/* Printable Interactive Resume / CV Modal */}
         <ResumeModal open={resumeOpen} onClose={() => setResumeOpen(false)} />
 
-        {/* High-Resolution Visual Evidence Lightbox */}
         <ImageLightbox image={lightboxImage} onClose={() => setLightboxImage(null)} />
 
-        {/* Global Toast Feedback */}
         <Toaster
           position="bottom-right"
           toastOptions={{
@@ -91,7 +84,7 @@ export default function App() {
             },
             error: {
               iconTheme: {
-                primary: isDark ? "#FF4D1C" : "#E03E12",
+                primary: isDark ? "#FF4D1C" : "#A82806",
                 secondary: isDark ? "#0B0C0E" : "#F3EFE7",
               },
             },

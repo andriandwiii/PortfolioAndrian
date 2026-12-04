@@ -2,13 +2,8 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useLanguage } from "../context/LanguageContext";
 import { socialLinks } from "../data/portfolio";
-import {
-  ArrowDownIcon,
-  ArrowUpRightIcon,
-  FileTextIcon,
-  GitHubIcon,
-  LinkedInIcon,
-} from "./Icons";
+import { ArrowDownIcon, ArrowUpRightIcon, FileTextIcon, GitHubIcon, LinkedInIcon } from "./Icons";
+import PortfolioImage from "./PortfolioImage";
 
 interface AtelierHeroProps {
   onOpenResume: () => void;
@@ -65,19 +60,12 @@ export default function AtelierHero({ onOpenResume, onOpenCaseStudy }: AtelierHe
       id="intro"
       className="relative w-full pt-[72px] pb-10 sm:pt-24 sm:pb-16 bg-void bg-atelier-grid border-b border-ivory/10 overflow-hidden"
     >
-      {/* Subtle architectural ember corner aura — static, crisp, never overwhelms */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-40 right-0 w-[340px] sm:w-[540px] h-[340px] sm:h-[540px] rounded-full bg-ember/[0.08] blur-[120px] sm:blur-[140px]"
-      />
-
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8">
-        {/* Top Metadata Blueprint Bar */}
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45 }}
-          className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 py-2.5 sm:py-3 border-y border-ivory/10 mb-7 sm:mb-12 font-mono text-[10px] sm:text-[11px] tracking-[0.12em] sm:tracking-[0.14em] uppercase"
+          className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 py-2.5 sm:py-3 border-y border-ivory/10 mb-7 sm:mb-12 font-mono text-[10px] sm:text-[11px] tracking-[0.12em] uppercase"
         >
           <span className="text-ash">{t("heroCoord")}</span>
           <span className="inline-flex items-center gap-2 text-ivory">
@@ -86,16 +74,14 @@ export default function AtelierHero({ onOpenResume, onOpenCaseStudy }: AtelierHe
           </span>
         </motion.div>
 
-        {/* Main 12-Col Swiss Split Stage */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-          {/* Left Narrative & Interactive Focus Column */}
           <div className="lg:col-span-7 flex flex-col justify-between">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
             >
-              <p className="font-mono text-[11px] sm:text-xs uppercase tracking-[0.2em] text-ember mb-3 sm:mb-4">
+              <p className="font-mono text-[11px] sm:text-xs uppercase tracking-[0.16em] text-ember font-semibold mb-3 sm:mb-4">
                 01 // SOFTWARE ENGINEER DOSSIER
               </p>
 
@@ -116,20 +102,27 @@ export default function AtelierHero({ onOpenResume, onOpenCaseStudy }: AtelierHe
               </p>
             </motion.div>
 
-            {/* Interactive Discipline Lens Switcher */}
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
               className="border border-ivory/15 bg-slatebase p-3.5 sm:p-5 mb-6 sm:mb-8"
             >
-              <div className="grid grid-cols-3 sm:flex sm:flex-wrap items-center gap-1.5 sm:gap-2 border-b border-ivory/10 pb-3 mb-3.5 sm:mb-4">
+              <div
+                role="tablist"
+                aria-label={language === "id" ? "Fokus keahlian" : "Engineering disciplines"}
+                className="grid grid-cols-3 sm:flex sm:flex-wrap items-center gap-1.5 sm:gap-2 border-b border-ivory/10 pb-3 mb-3.5 sm:mb-4"
+              >
                 {disciplines.map((item, idx) => {
                   const selected = idx === focusIndex;
                   return (
                     <button
                       key={item.key}
+                      id={`hero-tab-${item.key}`}
                       type="button"
+                      role="tab"
+                      aria-selected={selected}
+                      aria-controls={`hero-panel-${item.key}`}
                       onClick={() => setFocusIndex(idx)}
                       className={`relative px-2 sm:px-3 py-2 sm:py-1.5 font-mono text-[10px] sm:text-xs transition-colors text-center leading-tight ${
                         selected ? "text-void font-bold" : "text-ash hover:text-ivory"
@@ -151,6 +144,9 @@ export default function AtelierHero({ onOpenResume, onOpenCaseStudy }: AtelierHe
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeFocus.key}
+                  id={`hero-panel-${activeFocus.key}`}
+                  role="tabpanel"
+                  aria-labelledby={`hero-tab-${activeFocus.key}`}
                   initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -6 }}
@@ -177,7 +173,6 @@ export default function AtelierHero({ onOpenResume, onOpenCaseStudy }: AtelierHe
               </AnimatePresence>
             </motion.div>
 
-            {/* Primary CTA Row */}
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
@@ -226,7 +221,6 @@ export default function AtelierHero({ onOpenResume, onOpenCaseStudy }: AtelierHe
             </motion.div>
           </div>
 
-          {/* Right Viewfinder Portrait Frame */}
           <motion.div
             initial={{ opacity: 0, scale: 0.97 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -234,29 +228,26 @@ export default function AtelierHero({ onOpenResume, onOpenCaseStudy }: AtelierHe
             className="lg:col-span-5"
           >
             <div className="relative border border-ivory/20 bg-slatebase p-3">
-              {/* Architectural Corner Crosshairs */}
               <span className="absolute -top-2 -left-2 font-mono text-xs text-ember select-none">+</span>
               <span className="absolute -top-2 -right-2 font-mono text-xs text-ember select-none">+</span>
               <span className="absolute -bottom-2 -left-2 font-mono text-xs text-ember select-none">+</span>
               <span className="absolute -bottom-2 -right-2 font-mono text-xs text-ember select-none">+</span>
 
-              {/* Portrait Header Plate */}
-              <div className="flex items-center justify-between pb-2.5 mb-2.5 border-b border-ivory/10 font-mono text-[10px] tracking-[0.16em] text-ash uppercase">
+              <div className="flex items-center justify-between pb-2.5 mb-2.5 border-b border-ivory/10 font-mono text-[10px] tracking-[0.14em] text-ash uppercase">
                 <span>PORTRAIT // PROFILE_02</span>
-                <span className="text-volt">● VERIFIED ENGINEER</span>
+                <span className="text-volt font-semibold">VERIFIED ENGINEER</span>
               </div>
 
-              {/* Studio Portrait Image */}
               <div className="relative aspect-[4/4.2] sm:aspect-[4/4.6] overflow-hidden bg-void group">
-                <img
+                <PortfolioImage
                   src="/img/profile.jpeg"
                   alt="Andrian Dwi Saputra, A.Md.Kom."
+                  priority
                   className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-void via-void/20 to-transparent opacity-80 pointer-events-none" />
 
-                {/* Bottom Overlay Dossier Plate */}
-                <div className="absolute bottom-2.5 left-2.5 right-2.5 sm:bottom-3 sm:left-3 sm:right-3 border border-ivory/20 bg-void/85 backdrop-blur-md p-3 sm:p-3.5">
+                <div className="absolute bottom-2.5 left-2.5 right-2.5 sm:bottom-3 sm:left-3 sm:right-3 border border-ivory/20 bg-void/95 p-3 sm:p-3.5">
                   <div className="flex items-start justify-between gap-2">
                     <div>
                       <p className="font-display font-bold text-sm sm:text-base text-ivory leading-tight">
@@ -276,7 +267,6 @@ export default function AtelierHero({ onOpenResume, onOpenCaseStudy }: AtelierHe
           </motion.div>
         </div>
 
-        {/* Bottom Architectural KPI Telemetry Strip (clean 1px hairline grid on mobile 2x2 & desktop 1x4) */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}

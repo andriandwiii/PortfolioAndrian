@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useLanguage } from "../context/LanguageContext";
 import { chronicleData, type ChronicleItem } from "../data/portfolio";
 import { ZoomInIcon } from "./Icons";
+import PortfolioImage from "./PortfolioImage";
 
 interface JourneyChronicleProps {
   onInspectImage: (img: { src: string; caption: string }) => void;
@@ -58,10 +59,9 @@ export default function JourneyChronicle({ onInspectImage }: JourneyChroniclePro
       className="w-full py-14 sm:py-20 md:py-28 bg-void border-b border-ivory/10"
     >
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8">
-        {/* Header & Track Switcher */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 sm:gap-8 mb-8 sm:mb-12">
           <div>
-            <p className="font-mono text-xs uppercase tracking-[0.22em] text-ember mb-3">
+            <p className="font-mono text-xs uppercase tracking-[0.16em] text-ember font-semibold mb-3">
               {t("journeyEyebrow")}
             </p>
             <h2 className="font-display font-bold text-3xl sm:text-5xl tracking-[-0.03em] text-ivory leading-[1.06] max-w-2xl">
@@ -72,13 +72,18 @@ export default function JourneyChronicle({ onInspectImage }: JourneyChroniclePro
             </h2>
           </div>
 
-          <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
+          <div
+            role="group"
+            aria-label={language === "id" ? "Filter kategori kronik" : "Chronicle category filter"}
+            className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2"
+          >
             {filterOptions.map((opt) => {
               const active = trackFilter === opt.key;
               return (
                 <button
                   key={opt.key}
                   type="button"
+                  aria-pressed={active}
                   onClick={() => setTrackFilter(opt.key)}
                   className={`px-3 sm:px-3.5 py-2.5 sm:py-2 font-mono text-[11px] sm:text-xs border transition-colors text-center ${
                     active
@@ -93,20 +98,17 @@ export default function JourneyChronicle({ onInspectImage }: JourneyChroniclePro
           </div>
         </div>
 
-        {/* Master-Detail Split Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-start">
-          {/* Mobile Swipe Hint */}
           <div className="lg:hidden flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-ash -mb-2">
             <span>
               {filteredEntries.findIndex((e) => e.id === activeItem.id) + 1} /{" "}
               {filteredEntries.length}
             </span>
             <span>
-              {language === "id" ? "Geser & Pilih Jejak →" : "Swipe & Tap Entry →"}
+              {language === "id" ? "Geser & Pilih Jejak" : "Swipe & Tap Entry"}
             </span>
           </div>
 
-          {/* Left Chronological Selector Rail */}
           <div className="lg:col-span-5 flex lg:flex-col gap-2.5 overflow-x-auto lg:overflow-visible pb-2 lg:pb-0 -mx-4 px-4 lg:mx-0 lg:px-0 snap-x snap-mandatory no-scrollbar">
             {filteredEntries.map((item) => {
               const isSelected = activeItem.id === item.id;
@@ -114,6 +116,7 @@ export default function JourneyChronicle({ onInspectImage }: JourneyChroniclePro
                 <button
                   key={item.id}
                   type="button"
+                  aria-pressed={isSelected}
                   onClick={() => setSelectedId(item.id)}
                   className={`shrink-0 lg:shrink snap-start text-left min-w-[220px] max-w-[240px] lg:max-w-none lg:min-w-0 w-auto lg:w-full p-3.5 sm:p-4 border transition-all flex flex-col justify-between gap-2 ${
                     isSelected
@@ -133,7 +136,7 @@ export default function JourneyChronicle({ onInspectImage }: JourneyChroniclePro
                   <div>
                     <h3
                       className={`font-display font-bold text-lg leading-snug ${
-                        isSelected ? "text-ivory" : "text-ivory/80"
+                        isSelected ? "text-ivory" : "text-ivory/90"
                       }`}
                     >
                       {item.title}
@@ -145,7 +148,6 @@ export default function JourneyChronicle({ onInspectImage }: JourneyChroniclePro
             })}
           </div>
 
-          {/* Right Dossier Inspection Canvas */}
           <div className="lg:col-span-7">
             <AnimatePresence mode="wait">
               <motion.div
@@ -156,12 +158,11 @@ export default function JourneyChronicle({ onInspectImage }: JourneyChroniclePro
                 transition={{ duration: 0.22 }}
                 className="border border-ivory/15 bg-slatebase p-4 sm:p-8"
               >
-                {/* Header Plate */}
                 <div className="flex flex-wrap items-center justify-between gap-3 pb-5 mb-6 border-b border-ivory/10">
                   <div className="flex items-center gap-3 font-mono text-xs">
                     <span className="text-ember font-bold">{activeItem.id}</span>
-                    <span className="text-ivory/25">·</span>
-                    <span className="text-ivory/80">{activeItem.period}</span>
+                    <span className="text-ash">·</span>
+                    <span className="text-ivory">{activeItem.period}</span>
                   </div>
                   <span className="font-mono text-xs text-ash">{activeItem.location}</span>
                 </div>
@@ -169,23 +170,22 @@ export default function JourneyChronicle({ onInspectImage }: JourneyChroniclePro
                 <h3 className="font-display font-bold text-2xl sm:text-3xl text-ivory mb-1.5">
                   {activeItem.title}
                 </h3>
-                <p className="font-mono text-xs sm:text-sm text-ember mb-5">
+                <p className="font-mono text-xs sm:text-sm text-ember font-semibold mb-5">
                   {activeItem.subtitle}
                 </p>
 
-                <p className="text-[15px] sm:text-base text-ivory/85 leading-relaxed mb-7">
+                <p className="text-[15px] sm:text-base text-ivory/90 leading-relaxed mb-7">
                   {activeItem.summary}
                 </p>
 
-                {/* Key Deliverables */}
                 <div className="mb-7">
-                  <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-ash mb-4">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ash mb-4">
                     {t("journeyDeliverables")}
                   </p>
                   <ul className="space-y-3">
                     {activeItem.highlights.map((hl, i) => (
-                      <li key={i} className="flex items-start gap-3 text-sm sm:text-[15px] text-ivory/85">
-                        <span className="font-mono text-xs text-ember mt-0.5 shrink-0">
+                      <li key={i} className="flex items-start gap-3 text-sm sm:text-[15px] text-ivory/90">
+                        <span className="font-mono text-xs text-ember font-semibold mt-0.5 shrink-0">
                           0{i + 1}
                         </span>
                         <span className="leading-relaxed">{hl}</span>
@@ -194,22 +194,20 @@ export default function JourneyChronicle({ onInspectImage }: JourneyChroniclePro
                   </ul>
                 </div>
 
-                {/* Focus Tags */}
                 <div className="flex flex-wrap gap-2 mb-8">
                   {activeItem.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="px-2.5 py-1 border border-ivory/15 bg-void font-mono text-[11px] text-paper/85"
+                      className="px-2.5 py-1 border border-ivory/15 bg-void font-mono text-[11px] text-ivory"
                     >
                       {tag}
                     </span>
                   ))}
                 </div>
 
-                {/* Visual Evidence Strip */}
                 {activeItem.images.length > 0 && (
                   <div className="pt-6 border-t border-ivory/10">
-                    <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-ash mb-4">
+                    <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ash mb-4">
                       {t("journeyEvidence")}
                     </p>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -221,13 +219,12 @@ export default function JourneyChronicle({ onInspectImage }: JourneyChroniclePro
                           className="group text-left border border-ivory/15 hover:border-ember bg-void overflow-hidden transition-colors"
                         >
                           <div className="relative aspect-[16/10] overflow-hidden bg-slateelev">
-                            <img
+                            <PortfolioImage
                               src={img.src}
                               alt={img.caption}
-                              loading="lazy"
                               className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                             />
-                            <span className="absolute top-2.5 right-2.5 p-1.5 bg-void/85 border border-ivory/20 text-ivory group-hover:text-ember transition-colors">
+                            <span className="absolute top-2.5 right-2.5 p-1.5 bg-void/95 border border-ivory/20 text-ivory group-hover:text-ember transition-colors">
                               <ZoomInIcon className="w-3.5 h-3.5" />
                             </span>
                           </div>

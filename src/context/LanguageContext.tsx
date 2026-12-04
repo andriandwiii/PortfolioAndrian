@@ -1,4 +1,4 @@
-import { createContext, useState, useContext, ReactNode } from "react";
+import { createContext, useState, useEffect, useContext, ReactNode } from "react";
 import type { Language } from "../data/portfolio";
 
 interface LanguageContextProps {
@@ -31,7 +31,7 @@ const translations = {
     heroHeadlineMid: "& Antarmuka",
     heroHeadlineAccent2: "Cerdas.",
     heroSub:
-      "Saya Andrian Dwi Saputra, A.Md.Kom. — Full-Stack, Mobile, IoT & AI Software Engineer yang memadukan arsitektur backend presisi, basis data relasional, serta pengalaman antarmuka berkarakter tinggi.",
+      "Saya Andrian Dwi Saputra, A.Md.Kom., Full-Stack, Mobile, IoT & AI Software Engineer yang membangun layanan backend terstruktur, basis data relasional, serta aplikasi web dan mobile.",
     heroCtaWork: "Jelajahi Karya Pilihan",
     heroCtaResume: "Buka CV Interaktif",
     focusTab1: "Full-Stack Web",
@@ -139,7 +139,7 @@ const translations = {
     heroHeadlineMid: "& Intelligent",
     heroHeadlineAccent2: "Interfaces.",
     heroSub:
-      "I'm Andrian Dwi Saputra, A.Md.Kom. — a Full-Stack, Mobile, IoT & AI Software Engineer blending precision backend architecture, normalized databases, and high-craft user interfaces.",
+      "I'm Andrian Dwi Saputra, A.Md.Kom., a Full-Stack, Mobile, IoT & AI Software Engineer building reliable backend APIs, normalized databases, and web/mobile applications.",
     heroCtaWork: "Explore Selected Work",
     heroCtaResume: "Open Interactive CV",
     focusTab1: "Full-Stack Web",
@@ -173,7 +173,7 @@ const translations = {
     aboutStory1:
       "An Informatics Engineering Diploma graduate from Universitas Sebelas Maret (UNS) with a 3.72/4.00 GPA, focused on software development (Fullstack Web & Mobile Development). Skilled in building applications using React Native, Next.js, and Tailwind CSS, as well as designing backend architecture and relational databases with Node.js (Express.js) and MySQL.",
     aboutStory2:
-      "Experienced in handling the full system development lifecycle—from design, development, deployment, to maintenance—through roles as a Fullstack Developer Intern at PT Garapan Indonesia Sukses and PT Marstech Global, building school academic information systems (SIAKAD).",
+      "Experienced in handling the full system development lifecycle (from design, development, deployment, to maintenance) through roles as a Fullstack Developer Intern at PT Garapan Indonesia Sukses and PT Marstech Global, building school academic information systems (SIAKAD).",
     aboutStory3:
       "Beyond industry experience, I actively develop RINTISKU.ID, an ERP platform for SMEs that secured funding from the Sebelas Maret Startup Academy (SEMESTA UNS). I am also experienced in designing integrated systems through my final project 'Growsafe', which combines a Mobile App, IoT, and AI (YOLO) to create innovative and applicable solutions.",
     aboutStory4:
@@ -231,6 +231,10 @@ const LanguageContext = createContext<LanguageContextProps | undefined>(undefine
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [language, setLanguage] = useState<Language>("id");
+
+  useEffect(() => {
+    document.documentElement.lang = language;
+  }, [language]);
 
   const toggleLanguage = () => {
     setLanguage((prev) => (prev === "id" ? "en" : "id"));
