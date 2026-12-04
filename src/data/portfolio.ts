@@ -169,7 +169,7 @@ export const projectsData: Record<Language, ProjectItem[]> = {
     {
       id: "portfolio",
       code: "PRJ-05",
-      title: "Personal Portfolio V2",
+      title: "Personal Portfolio",
       org: "Personal Project",
       role: "Frontend Architect & Designer",
       period: "2026",
@@ -279,7 +279,7 @@ export const projectsData: Record<Language, ProjectItem[]> = {
     {
       id: "portfolio",
       code: "PRJ-05",
-      title: "Personal Portfolio V2",
+      title: "Personal Portfolio",
       org: "Personal Project",
       role: "Frontend Architect & Designer",
       period: "2026",
@@ -502,7 +502,7 @@ Melakukan 3 iterasi desain berdasarkan umpan balik, termasuk penyesuaian hierark
     },
 
     portfolio: {
-      title: "Personal Portfolio V2 — Arsitektur Editorial & Dual-Theme System",
+      title: "Personal Portfolio — Arsitektur Editorial & Dual-Theme System",
       subtitle: "Rancang Ulang Total UI/UX dengan Swiss Grid, Command Palette & Mode Terang/Gelap",
       sections: {
         problem: `Portofolio generasi pertama memiliki beberapa keterbatasan UX seperti scroll-locking pada hero yang memperlambat akses konten, pola akordeon berulang di banyak bagian, dan interaksi proyek yang bergantung pada hover desktop.
@@ -743,7 +743,7 @@ Performed 3 design iterations based on feedback, including CTA hierarchy adjustm
     },
 
     portfolio: {
-      title: "Personal Portfolio V2 — Editorial Architecture & Dual-Theme System",
+      title: "Personal Portfolio — Editorial Architecture & Dual-Theme System",
       subtitle: "Ground-Up UI/UX Overhaul with Swiss Grid, Command Palette & Light/Dark Modes",
       sections: {
         problem: `The first-generation portfolio suffered from scroll-locking on hero entry, repeated identical accordion lists across multiple sections, and desktop-only hover card reveals that hid vital project context on mobile devices.

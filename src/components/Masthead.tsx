@@ -154,7 +154,7 @@ export default function Masthead({ onOpenResume, onOpenCaseStudy }: MastheadProp
             </span>
             <div className="flex flex-col leading-none min-w-0">
               <span className="font-display font-bold text-xs sm:text-sm tracking-tight text-ivory truncate">
-                ANDRIAN<span className="text-ember">.</span>DEV
+                Porto <span className="text-ember">Andrian</span>
               </span>
               <span className="hidden sm:flex items-center gap-1.5 font-mono text-[10px] tracking-[0.14em] text-ash mt-0.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-volt animate-pulse" />

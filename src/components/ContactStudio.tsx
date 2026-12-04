@@ -71,7 +71,7 @@ export default function ContactStudio() {
       return;
     }
 
-    const subject = encodeURIComponent(`[Portfolio V2 · ${topic}] Inquiry from ${senderName.trim()}`);
+    const subject = encodeURIComponent(`[Portfolio · ${topic}] Inquiry from ${senderName.trim()}`);
     const body = encodeURIComponent(
       `Halo Andrian,\n\nNama: ${senderName.trim()}\nTopik: ${topic}\n\nPesan:\n${message.trim()}\n`
     );
