@@ -1,0 +1,69 @@
+import { useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { CloseIcon } from "./Icons";
+
+interface ImageLightboxProps {
+  image: { src: string; caption: string } | null;
+  onClose: () => void;
+}
+
+export default function ImageLightbox({ image, onClose }: ImageLightboxProps) {
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    if (image) {
+      window.addEventListener("keydown", onKeyDown);
+      document.body.style.overflow = "hidden";
+    }
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = "";
+    };
+  }, [image, onClose]);
+
+  return (
+    <AnimatePresence>
+      {image && (
+        <div className="no-print fixed inset-0 z-[260] flex items-center justify-center p-3 sm:p-8">
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={onClose}
+            className="fixed inset-0 bg-black/88 backdrop-blur-md"
+          />
+
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96, y: 12 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.96, y: 12 }}
+            transition={{ duration: 0.22 }}
+            className="relative z-10 w-full max-w-5xl border border-ivory/20 bg-slatebase shadow-2xl overflow-hidden flex flex-col max-h-[90dvh]"
+          >
+            <div className="flex items-center justify-between gap-3 px-4 sm:px-5 py-3 border-b border-ivory/10 bg-void">
+              <p className="font-mono text-xs text-ivory/90 truncate">{image.caption}</p>
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label="Close image preview"
+                className="w-8 h-8 border border-ivory/15 hover:border-ember flex items-center justify-center text-ash hover:text-ivory transition-colors shrink-0"
+              >
+                <CloseIcon className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="p-3 sm:p-6 bg-void/80 flex items-center justify-center overflow-auto">
+              <img
+                src={image.src}
+                alt={image.caption}
+                className="max-h-[75vh] w-auto object-contain mx-auto border border-ivory/10"
+              />
+            </div>
+          </motion.div>
+        </div>
+      )}
+    </AnimatePresence>
+  );
+}
+

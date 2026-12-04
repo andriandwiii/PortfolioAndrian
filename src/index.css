@@ -1,0 +1,140 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Daylight Archival Paper Theme (Light Mode) */
+  :root {
+    --c-void: 243 239 231;        /* #F3EFE7 */
+    --c-slatebase: 234 228 216;   /* #EAE4D8 */
+    --c-slateelev: 224 216 200;   /* #E0D8C8 */
+    --c-ivory: 18 19 22;          /* #121316 (Primary Dark Ink) */
+    --c-ash: 89 86 78;            /* #59564E (Muted Graphite Ink) */
+    --c-paper: 20 22 26;          /* #14161A (Contrast Obsidian Band) */
+    --c-paperlight: 28 31 37;     /* #1C1F25 (Contrast Card Surface) */
+    --c-contrastink: 243 239 231; /* #F3EFE7 (Ink on Contrast Band) */
+    --c-ember: 224 62 18;         /* #E03E12 (Signal Vermilion) */
+    --c-volt: 63 107 0;           /* #3F6B00 (High-Contrast Signal Volt) */
+    --grid-line: rgba(18, 19, 22, 0.055);
+    --grid-contrast: rgba(243, 239, 231, 0.055);
+  }
+
+  /* Obsidian Technical Atelier Theme (Dark Mode) */
+  html.dark {
+    --c-void: 11 12 14;           /* #0B0C0E */
+    --c-slatebase: 19 21 25;      /* #131519 */
+    --c-slateelev: 26 29 35;      /* #1A1D23 */
+    --c-ivory: 243 239 231;       /* #F3EFE7 (Primary Ivory Ink) */
+    --c-ash: 156 152 143;         /* #9C988F (Warm Ash Ink) */
+    --c-paper: 234 229 220;       /* #EAE5DC (Contrast Stone Band) */
+    --c-paperlight: 244 241 234;  /* #F4F1EA (Contrast Paper Card) */
+    --c-contrastink: 17 18 20;    /* #111214 (Ink on Contrast Band) */
+    --c-ember: 255 77 28;         /* #FF4D1C (Signal Ember) */
+    --c-volt: 210 250 56;         /* #D2FA38 (Telemetry Volt) */
+    --grid-line: rgba(243, 239, 231, 0.045);
+    --grid-contrast: rgba(17, 18, 20, 0.055);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 68px;
+    -webkit-text-size-adjust: 100%;
+    background-color: rgb(var(--c-void));
+    color: rgb(var(--c-ivory));
+  }
+
+  body {
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: rgb(var(--c-void));
+    color: rgb(var(--c-ivory));
+    line-height: 1.6;
+    overflow-x: hidden;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  /* Custom slim technical scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: rgb(var(--c-void));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgb(var(--c-ivory) / 0.22);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgb(var(--c-ember));
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--c-ember));
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: rgb(var(--c-ember));
+    color: rgb(var(--c-void));
+  }
+
+  img,
+  video {
+    display: block;
+    max-width: 100%;
+  }
+}
+
+/* Architectural hairline grid backdrops */
+.bg-atelier-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.bg-paper-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-contrast) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-contrast) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Editorial print rules for interactive Resume modal */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only-sheet {
+    position: static !important;
+    max-height: none !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+    border: none !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+    padding: 0 !important;
+  }
+}

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="id" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Andrian Dwi Saputra, A.Md.Kom. — Full-Stack, Mobile, IoT & AI Software Engineer. Portfolio V2."
+    />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Andrian Dwi Saputra — Software Engineer (Portfolio V2)" />
+    <meta
+      property="og:description"
+      content="Andrian Dwi Saputra, A.Md.Kom. — Full-Stack Web, React Native, IoT & AI Engineer from Universitas Sebelas Maret."
+    />
+    <meta property="og:image" content="/img/profile.jpeg" />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:title" content="Andrian Dwi Saputra — Software Engineer (Portfolio V2)" />
+    <meta
+      property="twitter:description"
+      content="Full-Stack Web, Mobile, IoT & AI Engineer — Portfolio V2."
+    />
+    <meta property="twitter:image" content="/img/profile.jpeg" />
+
+    <meta name="theme-color" content="#0B0C0E" />
+    <title>Andrian Dwi Saputra — Full-Stack &amp; AI Engineer</title>
+
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("portfolio-v2-theme");
+          var prefersLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+          var theme = saved === "light" || saved === "dark" ? saved : prefersLight ? "light" : "dark";
+          var root = document.documentElement;
+          root.classList.toggle("dark", theme === "dark");
+          root.classList.toggle("light", theme === "light");
+          root.style.colorScheme = theme;
+        } catch (e) {}
+      })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
