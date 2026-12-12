@@ -81,16 +81,13 @@ export default function ResumeModal({ open, onClose }: ResumeModalProps) {
               className="print-only-scroll flex-1 overflow-y-auto px-6 py-6 sm:px-11 sm:py-9 text-[15px] print:text-[10.5pt] leading-[1.55] print:leading-[1.35] text-sheetink space-y-4 print:space-y-2.5 antialiased"
             >
               {/* ATS Header */}
-              <header className="border-b-2 border-sheetink pb-3 text-center">
+              <header className="border-b-2 border-sheetink pb-2.5 text-center">
                 <h2
                   id="resume-modal-title"
                   className="text-[26px] sm:text-[32px] print:text-[22pt] font-bold tracking-[0.02em] text-sheetink leading-tight"
                 >
                   ANDRIAN DWI SAPUTRA
                 </h2>
-                <p className="text-[14px] sm:text-[15px] print:text-[11pt] font-semibold text-sheetink mt-1">
-                  Full-Stack Web, Mobile, IoT &amp; AI Software Engineer
-                </p>
                 <p className="text-[13px] print:text-[9.5pt] text-sheetmuted mt-1 leading-snug">
                   Madiun, Jawa Timur, Indonesia | {socialLinks.email} | github.com/andriandwiii | linkedin.com/in/andrian-dwi-0250a3407
                 </p>
@@ -103,8 +100,8 @@ export default function ResumeModal({ open, onClose }: ResumeModalProps) {
                 </h3>
                 <p className="text-sheetink text-justify">
                   {isId
-                    ? "Lulusan Cum Laude D3 Teknik Informatika Universitas Sebelas Maret (IPK 3,72/4,00) dengan fokus pengembangan perangkat lunak Full-Stack Web (React, Next.js, Node.js/Express.js, MySQL) dan Mobile (React Native). Berpengalaman menangani siklus hidup pengembangan sistem secara penuh dari perancangan ERD, arsitektur RESTful API, autentikasi JWT + RBAC, hingga deployment melalui magang industri di PT Garapan Indonesia Sukses (ERP Rintisku.id, didanai SEMESTA UNS, 30 UMKM aktif) dan PT Marstech Global (SIAKAD), serta merancang sistem terintegrasi IoT + AI GrowSafe (ESP32, FastAPI, YOLOv11s, R² 0,9765)."
-                    : "Cum Laude Diploma 3 Informatics Engineering graduate from Universitas Sebelas Maret (3.72/4.00 GPA) specializing in Full-Stack Web (React, Next.js, Node.js/Express.js, MySQL) and Mobile Development (React Native). Experienced across the full software lifecycle from relational ERD design, RESTful API architecture, and JWT + RBAC security to deployment through internships at PT Garapan Indonesia Sukses (Rintisku.id SME ERP funded by SEMESTA UNS, 30 active SMEs) and PT Marstech Global (SIAKAD), as well as integrating IoT + AI in GrowSafe (ESP32, FastAPI, YOLOv11s, 0.9765 R²)."}
+                    ? "Lulusan Cum Laude D3 Teknik Informatika Universitas Sebelas Maret (UNS) dengan IPK 3,72/4,00 yang berfokus pada pengembangan perangkat lunak full-stack web dan mobile. Berpengalaman membangun antarmuka menggunakan React, Next.js, React Native, dan Tailwind CSS, serta arsitektur backend dengan Node.js (Express.js), RESTful API, autentikasi JWT + RBAC, dan basis data relasional MySQL. Menangani analisis kebutuhan sistem, perancangan ERD, pengujian aplikasi (Unit, Integration, dan UAT), deployment, maintenance, hingga version control Git sebagai Full Stack Developer Intern di PT Marstech Global (sistem SIAKAD) dan PT Garapan Indonesia Sukses (platform ERP RINTISKU.ID untuk 30 pengguna aktif UMKM, didanai program SEMESTA UNS). Sebagai proyek Tugas Akhir, merancang GrowSafe, sistem IoT dan AI untuk prediksi risiko black mold serta potensi panen jamur (ESP32, FastAPI, YOLOv11s, R² 0,9765) dengan aplikasi mobile React Native. Terbiasa berkolaborasi lintas tim melalui proyek magang dan Himpunan Mahasiswa PSDKU UNS."
+                    : "Cum Laude Diploma 3 Informatics Engineering graduate from Universitas Sebelas Maret (UNS) with a 3.72/4.00 GPA focused on full-stack web and mobile development. Experienced in building interfaces with React, Next.js, React Native, and Tailwind CSS, alongside backend architectures using Node.js (Express.js), RESTful APIs, JWT + RBAC authentication, and MySQL relational databases. Handled requirements analysis, ERD design, application testing (Unit, Integration, and UAT), deployment, maintenance, and Git version control as a Full Stack Developer Intern at PT Marstech Global (SIAKAD platform) and PT Garapan Indonesia Sukses (RINTISKU.ID SME ERP serving 30 active SMEs, funded by SEMESTA UNS). For the Diploma final project, built GrowSafe, an IoT and AI system for black mold risk and mushroom yield prediction (ESP32, FastAPI, YOLOv11s, 0.9765 R²) with a React Native mobile app. Accustomed to cross-team collaboration through software internships and Himpunan Mahasiswa PSDKU UNS."}
                 </p>
               </section>
 
