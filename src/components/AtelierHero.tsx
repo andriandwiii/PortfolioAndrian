@@ -70,6 +70,16 @@ export default function AtelierHero({ onOpenResume, onOpenCaseStudy }: AtelierHe
   const [focusIndex, setFocusIndex] = useState(0);
   const sectionRef = useRef<HTMLElement>(null);
   const prefersReduced = useReducedMotion();
+  const [isDesktop, setIsDesktop] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia?.("(min-width: 1024px)");
+    if (!mq) return;
+    const sync = () => setIsDesktop(mq.matches);
+    sync();
+    mq.addEventListener?.("change", sync);
+    return () => mq.removeEventListener?.("change", sync);
+  }, []);
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -341,20 +351,20 @@ export default function AtelierHero({ onOpenResume, onOpenCaseStudy }: AtelierHe
           </div>
 
           <motion.div
-            style={prefersReduced ? undefined : { y: portraitParallaxY }}
+            style={isDesktop && !prefersReduced ? { y: portraitParallaxY } : undefined}
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.58, delay: 0.12, ease: EASE_OUT_EXPO }}
             className="lg:col-span-5"
           >
-            <div className="rounded-3xl border border-ivory/12 bg-slatebase p-3 shadow-[0_18px_45px_-18px_rgb(15_23_42/0.12)]">
+            <div className="rounded-3xl border border-ivory/12 bg-slatebase p-3 shadow-sm lg:shadow-[0_18px_45px_-18px_rgb(15_23_42/0.12)]">
               <div className="relative aspect-[4/4.3] rounded-2xl overflow-hidden bg-slateelev group">
                 <PortfolioImage
-                  src="/img/profile.jpeg"
+                  src="/img/profile.webp"
                   alt="Andrian Dwi Saputra"
                   priority
                   wipeDirection="up"
-                  className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                  className="w-full h-full object-cover object-top transition-transform duration-700 ease-out lg:group-hover:scale-[1.03]"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/15 to-transparent pointer-events-none" />
 

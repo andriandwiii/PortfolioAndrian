@@ -27,7 +27,7 @@ export default function ImageLightbox({ image, onClose }: ImageLightboxProps) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-slate-950/75 backdrop-blur-sm"
+            className="fixed inset-0 bg-slate-950/80 lg:backdrop-blur-sm"
           />
 
           <motion.div

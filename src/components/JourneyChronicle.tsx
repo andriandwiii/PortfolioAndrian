@@ -187,7 +187,7 @@ export default function JourneyChronicle({ onInspectImage }: JourneyChroniclePro
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.24, ease: EASE_OUT_EXPO }}
-                className="rounded-2xl border border-ivory/12 bg-paperlight p-5 sm:p-8 shadow-[0_14px_38px_-18px_rgb(15_23_42/0.09)]"
+                className="rounded-2xl border border-ivory/12 bg-paperlight p-5 sm:p-8 shadow-sm lg:shadow-[0_14px_38px_-18px_rgb(15_23_42/0.09)]"
               >
                 <div className="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-ivory/10 text-xs">
                   <div className="flex items-center gap-2.5 font-mono">

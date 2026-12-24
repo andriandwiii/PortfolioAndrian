@@ -60,27 +60,47 @@ export default function Masthead({ onOpenResume }: MastheadProps) {
   const isSecondaryActive = activeSection === "about" || activeSection === "credentials";
 
   useEffect(() => {
-    const handleScroll = () => {
-      const y = window.scrollY;
-      setIsScrolled(y > 48);
+    let rafId = 0;
 
-      if (window.innerHeight + y >= document.documentElement.scrollHeight - 40) {
-        setActiveSection("contact");
-        return;
-      }
-
-      const scrollPos = y + 200;
-      for (let i = SECTION_IDS.length - 1; i >= 0; i--) {
-        const el = document.getElementById(SECTION_IDS[i]);
-        if (el && el.offsetTop <= scrollPos) {
-          setActiveSection(SECTION_IDS[i]);
-          break;
-        }
+    const syncScrollFlag = () => {
+      rafId = 0;
+      const next = window.scrollY > 48;
+      setIsScrolled((prev) => (prev !== next ? next : prev));
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
+        setActiveSection((prev) => (prev !== "contact" ? "contact" : prev));
       }
     };
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(syncScrollFlag);
+      }
+    };
+
+    syncScrollFlag();
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        }
+      },
+      { rootMargin: "-30% 0px -55% 0px", threshold: 0.01 }
+    );
+
+    SECTION_IDS.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+      observer.disconnect();
+    };
   }, []);
 
   useEffect(() => {
@@ -140,7 +160,7 @@ export default function Masthead({ onOpenResume }: MastheadProps) {
         data-scroll-progress="true"
         aria-hidden="true"
         style={{ scaleX: readingProgress }}
-        className="no-print fixed top-0 inset-x-0 h-[2px] bg-ember origin-left z-[60] pointer-events-none"
+        className="no-print hidden lg:block fixed top-0 inset-x-0 h-[2px] bg-ember origin-left z-[60] pointer-events-none"
       />
 
       {/* Desktop: Fixed Centered Floating Pill · Mobile: Static Non-Sticky Top Brand & Utility Bar */}
@@ -388,7 +408,7 @@ export default function Masthead({ onOpenResume }: MastheadProps) {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 8, scale: 0.94 }}
               transition={{ duration: 0.22, ease: EASE_OUT_EXPO }}
-              className="pointer-events-auto mb-2.5 w-full max-w-[304px] rounded-2xl bg-void/95 backdrop-blur-xl border border-ivory/15 p-2.5 shadow-[0_14px_38px_-10px_rgb(15_23_42/0.24)]"
+              className="pointer-events-auto mb-2.5 w-full max-w-[304px] rounded-2xl bg-void/95 lg:backdrop-blur-xl border border-ivory/15 p-2.5 shadow-lg"
             >
               {/* Quick Destination Row for Fitur & Kredensial */}
               <div className="grid grid-cols-2 gap-1.5 pb-2 mb-2 border-b border-ivory/10">
@@ -456,13 +476,11 @@ export default function Masthead({ onOpenResume }: MastheadProps) {
         </AnimatePresence>
 
         {/* 5-Slot Symmetric Floating Bottom Pill (Profil · Karya | ADS | Kronik · Kontak) */}
-        <motion.nav
+        <nav
           aria-label={language === "id" ? "Navigasi Tab Bawah" : "Mobile Bottom Tab Bar"}
-          layout
           data-mobile-nav="true"
           data-compact={mobileCompact ? "true" : "false"}
-          transition={{ duration: 0.36, ease: EASE_OUT_EXPO }}
-          className={`pointer-events-auto flex items-center justify-center rounded-full bg-void/95 backdrop-blur-xl border border-ivory/15 shadow-[0_14px_38px_-10px_rgb(15_23_42/0.26)] ${
+          className={`pointer-events-auto flex items-center justify-center rounded-full bg-void/95 border border-ivory/15 shadow-lg transition-[padding,gap] duration-300 ease-out ${
             mobileCompact ? "p-1.5 gap-0" : "px-2 py-1.5 gap-1"
           }`}
         >
@@ -577,7 +595,7 @@ export default function Masthead({ onOpenResume }: MastheadProps) {
               );
             })}
           </motion.div>
-        </motion.nav>
+        </nav>
       </div>
     </>
   );

@@ -164,7 +164,7 @@ export default function CaseStudyDrawer({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
             onClick={onClose}
-            className="fixed inset-0 bg-slate-950/60 backdrop-blur-sm"
+            className="fixed inset-0 bg-slate-950/70 lg:backdrop-blur-sm"
           />
 
           <motion.aside

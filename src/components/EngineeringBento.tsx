@@ -89,7 +89,7 @@ export default function EngineeringBento() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.55, ease: EASE_OUT_EXPO }}
-            className="lg:col-span-5 rounded-2xl border border-[#1E3A8A]/40 bg-cobalt-blueprint text-white p-5 sm:p-8 flex flex-col justify-between shadow-[0_18px_42px_-18px_rgb(29_78_216/0.45)]"
+            className="lg:col-span-5 rounded-2xl border border-[#1E3A8A]/40 bg-cobalt-blueprint text-white p-5 sm:p-8 flex flex-col justify-between shadow-md lg:shadow-[0_18px_42px_-18px_rgb(29_78_216/0.45)]"
           >
             <div>
               <div className="flex items-center justify-between gap-3 border-b border-white/20 pb-4 mb-6">
@@ -194,7 +194,7 @@ export default function EngineeringBento() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.55, delay: 0.08, ease: EASE_OUT_EXPO }}
-            className="lg:col-span-7 rounded-2xl border border-ivory/10 bg-paperlight p-5 sm:p-8 flex flex-col justify-between shadow-[0_12px_36px_-18px_rgb(15_23_42/0.08)]"
+            className="lg:col-span-7 rounded-2xl border border-ivory/10 bg-paperlight p-5 sm:p-8 flex flex-col justify-between shadow-sm lg:shadow-[0_12px_36px_-18px_rgb(15_23_42/0.08)]"
           >
             <div>
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-ivory/10 pb-4 mb-6">

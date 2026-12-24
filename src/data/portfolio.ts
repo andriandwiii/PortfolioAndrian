@@ -3,24 +3,24 @@
 export type Language = "id" | "en";
 
 export const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }> = {
-  "/img/profile.jpeg": { width: 890, height: 1112 },
-  "/img/growsafe mockup.png": { width: 1333, height: 2000 },
-  "/img/rintisku1.png": { width: 2000, height: 1333 },
-  "/img/rintisku2.png": { width: 1919, height: 949 },
-  "/img/rintisku3 login screen.png": { width: 1919, height: 950 },
-  "/img/mockup siakad.png": { width: 1080, height: 1440 },
-  "/img/siakadd.png": { width: 1919, height: 1042 },
-  "/img/siakad.png": { width: 1919, height: 1044 },
-  "/img/figma.png": { width: 900, height: 706 },
-  "/img/POSTER growsafe.jpg": { width: 1414, height: 2000 },
-  "/img/Dokumentasi.jpeg": { width: 1200, height: 1600 },
-  "/img/dokumentasi2.png": { width: 427, height: 531 },
-  "/img/soshumkunanti.jpg": { width: 1296, height: 728 },
-  "/img/soshumberbaginasi.jpg": { width: 896, height: 1600 },
-  "/img/mythic1.jpg": { width: 1600, height: 900 },
-  "/img/mythic2.jpg": { width: 1500, height: 842 },
-  "/img/farewallparty1.jpg": { width: 960, height: 1280 },
-  "/img/farewallparty2.jpg": { width: 585, height: 1040 },
+  "/img/profile.webp": { width: 890, height: 1112 },
+  "/img/growsafe mockup.webp": { width: 933, height: 1400 },
+  "/img/rintisku1.webp": { width: 1400, height: 933 },
+  "/img/rintisku2.webp": { width: 1400, height: 692 },
+  "/img/rintisku3 login screen.webp": { width: 1400, height: 693 },
+  "/img/mockup siakad.webp": { width: 1050, height: 1400 },
+  "/img/siakadd.webp": { width: 1400, height: 760 },
+  "/img/siakad.webp": { width: 1400, height: 762 },
+  "/img/figma.webp": { width: 900, height: 706 },
+  "/img/POSTER growsafe.webp": { width: 990, height: 1400 },
+  "/img/Dokumentasi.webp": { width: 1050, height: 1400 },
+  "/img/dokumentasi2.webp": { width: 427, height: 531 },
+  "/img/soshumkunanti.webp": { width: 1296, height: 728 },
+  "/img/soshumberbaginasi.webp": { width: 784, height: 1400 },
+  "/img/mythic1.webp": { width: 1400, height: 788 },
+  "/img/mythic2.webp": { width: 1400, height: 786 },
+  "/img/farewallparty1.webp": { width: 960, height: 1280 },
+  "/img/farewallparty2.webp": { width: 585, height: 1040 },
   "https://upload.wikimedia.org/wikipedia/commons/d/d4/Gerbang_Depan_UNS_Universitas_Sebelas_Maret_Surakarta_03.jpg": {
     width: 4032,
     height: 3024,
@@ -129,7 +129,7 @@ export const projectsData: Record<Language, ProjectItem[]> = {
       tags: ["React Native", "Python (FastAPI)", "YOLO", "ESP32", "Polynomial Regression"],
       hasCaseStudy: true,
       githubUrl: "https://github.com/andriandwiii/TA_GrowSafe.git",
-      imageUrl: "/img/growsafe mockup.png",
+      imageUrl: "/img/growsafe mockup.webp",
     },
     {
       id: "rintisku",
@@ -151,7 +151,7 @@ export const projectsData: Record<Language, ProjectItem[]> = {
       hasCaseStudy: true,
       githubUrl: "https://github.com/andriandwiii/ERP.git",
       siteUrl: "https://rintisku.id/",
-      imageUrl: "/img/rintisku1.png",
+      imageUrl: "/img/rintisku1.webp",
     },
     {
       id: "siakad",
@@ -172,7 +172,7 @@ export const projectsData: Record<Language, ProjectItem[]> = {
       tags: ["Next.js", "Express.js", "MySQL", "Geofencing API", "RBAC"],
       hasCaseStudy: true,
       githubUrl: "https://github.com/andriandwiii/SistemAkademik.git",
-      imageUrl: "/img/mockup siakad.png",
+      imageUrl: "/img/mockup siakad.webp",
     },
     {
       id: "rintisku-ui",
@@ -194,7 +194,7 @@ export const projectsData: Record<Language, ProjectItem[]> = {
       hasCaseStudy: true,
       githubUrl:
         "https://www.figma.com/design/Skdthski5YdEGcDofCikox/Landing-page-Rintisku?node-id=0-1&t=gyXZ7WAM61P12Mki-0",
-      imageUrl: "/img/figma.png",
+      imageUrl: "/img/figma.webp",
     },
     {
       id: "portfolio",
@@ -238,7 +238,7 @@ export const projectsData: Record<Language, ProjectItem[]> = {
       tags: ["React Native", "Python (FastAPI)", "YOLO", "ESP32", "Polynomial Regression"],
       hasCaseStudy: true,
       githubUrl: "https://github.com/andriandwiii/TA_GrowSafe.git",
-      imageUrl: "/img/growsafe mockup.png",
+      imageUrl: "/img/growsafe mockup.webp",
     },
     {
       id: "rintisku",
@@ -260,7 +260,7 @@ export const projectsData: Record<Language, ProjectItem[]> = {
       hasCaseStudy: true,
       githubUrl: "https://github.com/andriandwiii/ERP.git",
       siteUrl: "https://rintisku.id/",
-      imageUrl: "/img/rintisku1.png",
+      imageUrl: "/img/rintisku1.webp",
     },
     {
       id: "siakad",
@@ -281,7 +281,7 @@ export const projectsData: Record<Language, ProjectItem[]> = {
       tags: ["Next.js", "Express.js", "MySQL", "Geofencing API", "RBAC"],
       hasCaseStudy: true,
       githubUrl: "https://github.com/andriandwiii/SistemAkademik.git",
-      imageUrl: "/img/mockup siakad.png",
+      imageUrl: "/img/mockup siakad.webp",
     },
     {
       id: "rintisku-ui",
@@ -303,7 +303,7 @@ export const projectsData: Record<Language, ProjectItem[]> = {
       hasCaseStudy: true,
       githubUrl:
         "https://www.figma.com/design/Skdthski5YdEGcDofCikox/Landing-page-Rintisku?node-id=0-1&t=gyXZ7WAM61P12Mki-0",
-      imageUrl: "/img/figma.png",
+      imageUrl: "/img/figma.webp",
     },
     {
       id: "portfolio",
@@ -389,8 +389,8 @@ Memvalidasi akurasi prediksi risiko dan estimasi panen menggunakan metrik evalua
 Memverifikasi logika estimasi potensi panen berbasis Efisiensi Biologis, komunikasi dua arah backend dan aplikasi mobile, serta ketepatan pemicu Push Notification peringatan dini.`,
       },
       documentation: [
-        { image: "/img/growsafe mockup.png", caption: "Mockup Aplikasi Mobile GrowSafe: Dashboard & Login Screen" },
-        { image: "/img/POSTER growsafe.jpg", caption: "Poster Penelitian Tugas Akhir: Arsitektur Sistem & Hasil Evaluasi" },
+        { image: "/img/growsafe mockup.webp", caption: "Mockup Aplikasi Mobile GrowSafe: Dashboard & Login Screen" },
+        { image: "/img/POSTER growsafe.webp", caption: "Poster Penelitian Tugas Akhir: Arsitektur Sistem & Hasil Evaluasi" },
       ],
     },
 
@@ -430,10 +430,10 @@ Melakukan simulasi alur penugasan karyawan pada setiap batch produksi dan pengis
 Terpilih sebagai salah satu tim yang lolos pendanaan dalam program Sebelas Maret Startup Academy (SEMESTA UNS). Selama program, kami mendapat mentoring rutin dari ahli bisnis dan teknologi, serta berkesempatan demo day di Surabaya Great Expo untuk pitching langsung di hadapan para praktisi dan calon investor. Saat ini, RINTISKU.ID telah digunakan oleh 30 pengguna aktif dari kalangan UMKM.`,
       },
       documentation: [
-        { image: "/img/rintisku1.png", caption: "Mockup Rintisku" },
-        { image: "/img/rintisku2.png", caption: "Landing Page Rintisku" },
-        { image: "/img/rintisku3 login screen.png", caption: "Halaman Login Rintisku" },
-        { image: "/img/Dokumentasi.jpeg", caption: "Kegiatan Diskusi dan Validasi Produk Rintisku.id bersama Tim & Mentor" },
+        { image: "/img/rintisku1.webp", caption: "Mockup Rintisku" },
+        { image: "/img/rintisku2.webp", caption: "Landing Page Rintisku" },
+        { image: "/img/rintisku3 login screen.webp", caption: "Halaman Login Rintisku" },
+        { image: "/img/Dokumentasi.webp", caption: "Kegiatan Diskusi dan Validasi Produk Rintisku.id bersama Tim & Mentor" },
       ],
     },
 
@@ -478,9 +478,9 @@ Pengujian fungsionalitas sistem secara menyeluruh mencakup alur kerja dari penda
 Demonstrasi sistem kepada pihak sekolah mitra untuk mendapatkan umpan balik langsung dari pengguna (admin sekolah, guru, dan siswa).`,
       },
       documentation: [
-        { image: "/img/mockup siakad.png", caption: "Mockup Sistem Informasi Akademik" },
-        { image: "/img/siakadd.png", caption: "Dashboard Kurikulum Sistem Informasi Akademik" },
-        { image: "/img/siakad.png", caption: "Halaman Login SIAKAD" },
+        { image: "/img/mockup siakad.webp", caption: "Mockup Sistem Informasi Akademik" },
+        { image: "/img/siakadd.webp", caption: "Dashboard Kurikulum Sistem Informasi Akademik" },
+        { image: "/img/siakad.webp", caption: "Halaman Login SIAKAD" },
       ],
     },
 
@@ -525,7 +525,7 @@ Presentasi desain kepada tim engineering untuk memvalidasi kelayakan teknis dan 
 Menjalankan 3 siklus perbaikan berdasarkan masukan pengujian, mencakup penataan ulang urutan CTA, penambahan bagian tanya jawab, serta penyesuaian layout mobile.`,
       },
       documentation: [
-        { image: "/img/figma.png", caption: "Proses Wireframing & UI Design di Figma" },
+        { image: "/img/figma.webp", caption: "Proses Wireframing & UI Design di Figma" },
       ],
     },
 
@@ -630,8 +630,8 @@ Validated risk prediction and harvest estimation accuracy using standard evaluat
 Verified Biological Efficiency-based harvest potential estimation logic, two-way backend↔mobile communication, and early warning Push Notification trigger accuracy.`,
       },
       documentation: [
-        { image: "/img/growsafe mockup.png", caption: "GrowSafe Mobile App Mockup: Dashboard & Login Screen" },
-        { image: "/img/POSTER growsafe.jpg", caption: "Final Year Research Poster: System Architecture & Evaluation Results" },
+        { image: "/img/growsafe mockup.webp", caption: "GrowSafe Mobile App Mockup: Dashboard & Login Screen" },
+        { image: "/img/POSTER growsafe.webp", caption: "Final Year Research Poster: System Architecture & Evaluation Results" },
       ],
     },
 
@@ -671,10 +671,10 @@ Conducted simulation testing on the employee assignment workflow for production 
 Selected as one of the teams that received funding in the Sebelas Maret Startup Academy (SEMESTA UNS) program. During the program, we received regular mentoring from business and technology experts, and presented at a demo day at the Surabaya Great Expo. To date, RINTISKU.ID has been used by 30 active SME users.`,
       },
       documentation: [
-        { image: "/img/rintisku1.png", caption: "Mockup Rintisku" },
-        { image: "/img/rintisku2.png", caption: "Landing Page Rintisku" },
-        { image: "/img/rintisku3 login screen.png", caption: "Rintisku Login Screen" },
-        { image: "/img/Dokumentasi.jpeg", caption: "Rintisku.id Product Discussion and Validation Session" },
+        { image: "/img/rintisku1.webp", caption: "Mockup Rintisku" },
+        { image: "/img/rintisku2.webp", caption: "Landing Page Rintisku" },
+        { image: "/img/rintisku3 login screen.webp", caption: "Rintisku Login Screen" },
+        { image: "/img/Dokumentasi.webp", caption: "Rintisku.id Product Discussion and Validation Session" },
       ],
     },
 
@@ -719,9 +719,9 @@ Comprehensive system functionality testing covering the workflow from student re
 System demonstration to partner schools to get direct feedback from end-users (school admin, teachers, and students).`,
       },
       documentation: [
-        { image: "/img/mockup siakad.png", caption: "Academic Information System Mockup" },
-        { image: "/img/siakadd.png", caption: "Curriculum Dashboard - Academic Information System" },
-        { image: "/img/siakad.png", caption: "SIAKAD Login Page" },
+        { image: "/img/mockup siakad.webp", caption: "Academic Information System Mockup" },
+        { image: "/img/siakadd.webp", caption: "Curriculum Dashboard - Academic Information System" },
+        { image: "/img/siakad.webp", caption: "SIAKAD Login Page" },
       ],
     },
 
@@ -766,7 +766,7 @@ Presented designs to the engineering team to validate technical feasibility and 
 Performed 3 design iterations based on feedback, including CTA order adjustments, FAQ section addition, and responsive layout refinements for mobile.`,
       },
       documentation: [
-        { image: "/img/figma.png", caption: "Wireframing & UI Design Process in Figma" },
+        { image: "/img/figma.webp", caption: "Wireframing & UI Design Process in Figma" },
       ],
     },
 
@@ -835,8 +835,8 @@ export const chronicleData: Record<Language, ChronicleItem[]> = {
       ],
       tags: ["Next.js", "Express.js", "MySQL", "ERP", "Geofencing"],
       images: [
-        { src: "/img/Dokumentasi.jpeg", caption: "Team Discussion: Validasi Fitur Rintisku.id" },
-        { src: "/img/dokumentasi2.png", caption: "Workspace & Koordinasi Perancangan Sistem" },
+        { src: "/img/Dokumentasi.webp", caption: "Team Discussion: Validasi Fitur Rintisku.id" },
+        { src: "/img/dokumentasi2.webp", caption: "Workspace & Koordinasi Perancangan Sistem" },
       ],
     },
     {
@@ -855,8 +855,8 @@ export const chronicleData: Record<Language, ChronicleItem[]> = {
       ],
       tags: ["Next.js", "Express.js", "MySQL", "SIAKAD", "RBAC"],
       images: [
-        { src: "/img/mockup siakad.png", caption: "SIAKAD Mockup: Sistem Informasi Akademik" },
-        { src: "/img/siakad.png", caption: "SIAKAD Interface: Halaman Autentikasi" },
+        { src: "/img/mockup siakad.webp", caption: "SIAKAD Mockup: Sistem Informasi Akademik" },
+        { src: "/img/siakad.webp", caption: "SIAKAD Interface: Halaman Autentikasi" },
       ],
     },
     {
@@ -876,7 +876,7 @@ export const chronicleData: Record<Language, ChronicleItem[]> = {
       ],
       tags: ["Software Engineering", "Web Development", "Mobile Development", "Database Architecture"],
       images: [
-        { src: "/img/POSTER growsafe.jpg", caption: "Poster Penelitian Tugas Akhir D3 Teknik Informatika UNS" },
+        { src: "/img/POSTER growsafe.webp", caption: "Poster Penelitian Tugas Akhir D3 Teknik Informatika UNS" },
         {
           src: "https://upload.wikimedia.org/wikipedia/commons/d/d4/Gerbang_Depan_UNS_Universitas_Sebelas_Maret_Surakarta_03.jpg",
           caption: "Kampus Universitas Sebelas Maret (UNS)",
@@ -924,8 +924,8 @@ export const chronicleData: Record<Language, ChronicleItem[]> = {
       ],
       tags: ["Sosial & Humas", "Public Relations", "Pengabdian Masyarakat"],
       images: [
-        { src: "/img/soshumkunanti.jpg", caption: "Dokumentasi Kunjungan dan Pengabdian ke Panti Asuhan" },
-        { src: "/img/soshumberbaginasi.jpg", caption: "Dokumentasi Kegiatan Sosial Berbagi Makanan kepada Masyarakat" },
+        { src: "/img/soshumkunanti.webp", caption: "Dokumentasi Kunjungan dan Pengabdian ke Panti Asuhan" },
+        { src: "/img/soshumberbaginasi.webp", caption: "Dokumentasi Kegiatan Sosial Berbagi Makanan kepada Masyarakat" },
       ],
     },
     {
@@ -943,8 +943,8 @@ export const chronicleData: Record<Language, ChronicleItem[]> = {
       ],
       tags: ["Event Organizer", "Kompetisi IT Nasional", "Logistik"],
       images: [
-        { src: "/img/mythic1.jpg", caption: "Dokumentasi Kepanitiaan & Pelaksanaan Kompetisi MYTHIC 1.0" },
-        { src: "/img/mythic2.jpg", caption: "Koordinasi Teknis & Manajemen Perlengkapan Acara MYTHIC 1.0" },
+        { src: "/img/mythic1.webp", caption: "Dokumentasi Kepanitiaan & Pelaksanaan Kompetisi MYTHIC 1.0" },
+        { src: "/img/mythic2.webp", caption: "Koordinasi Teknis & Manajemen Perlengkapan Acara MYTHIC 1.0" },
       ],
     },
     {
@@ -962,8 +962,8 @@ export const chronicleData: Record<Language, ChronicleItem[]> = {
       ],
       tags: ["Event Organizer", "Logistik", "Koordinasi Tim"],
       images: [
-        { src: "/img/farewallparty1.jpg", caption: "Dokumentasi Kepanitiaan Farewell Party 2023" },
-        { src: "/img/farewallparty2.jpg", caption: "Persiapan dan Pelaksanaan Acara Farewell Party 2023" },
+        { src: "/img/farewallparty1.webp", caption: "Dokumentasi Kepanitiaan Farewell Party 2023" },
+        { src: "/img/farewallparty2.webp", caption: "Persiapan dan Pelaksanaan Acara Farewell Party 2023" },
       ],
     },
   ],
@@ -984,8 +984,8 @@ export const chronicleData: Record<Language, ChronicleItem[]> = {
       ],
       tags: ["Next.js", "Express.js", "MySQL", "ERP", "Geofencing"],
       images: [
-        { src: "/img/Dokumentasi.jpeg", caption: "Team Discussion: Rintisku.id Validation" },
-        { src: "/img/dokumentasi2.png", caption: "Workspace & System Planning Session" },
+        { src: "/img/Dokumentasi.webp", caption: "Team Discussion: Rintisku.id Validation" },
+        { src: "/img/dokumentasi2.webp", caption: "Workspace & System Planning Session" },
       ],
     },
     {
@@ -1004,8 +1004,8 @@ export const chronicleData: Record<Language, ChronicleItem[]> = {
       ],
       tags: ["Next.js", "Express.js", "MySQL", "SIAKAD", "RBAC"],
       images: [
-        { src: "/img/mockup siakad.png", caption: "SIAKAD Mockup: Academic Information System" },
-        { src: "/img/siakad.png", caption: "SIAKAD Interface: Login Screen" },
+        { src: "/img/mockup siakad.webp", caption: "SIAKAD Mockup: Academic Information System" },
+        { src: "/img/siakad.webp", caption: "SIAKAD Interface: Login Screen" },
       ],
     },
     {
@@ -1025,7 +1025,7 @@ export const chronicleData: Record<Language, ChronicleItem[]> = {
       ],
       tags: ["Software Engineering", "Web Development", "Mobile Development", "Database Architecture"],
       images: [
-        { src: "/img/POSTER growsafe.jpg", caption: "Final Year Research Poster: D3 Informatics Engineering UNS" },
+        { src: "/img/POSTER growsafe.webp", caption: "Final Year Research Poster: D3 Informatics Engineering UNS" },
         {
           src: "https://upload.wikimedia.org/wikipedia/commons/d/d4/Gerbang_Depan_UNS_Universitas_Sebelas_Maret_Surakarta_03.jpg",
           caption: "Sebelas Maret University Campus (UNS)",
@@ -1073,8 +1073,8 @@ export const chronicleData: Record<Language, ChronicleItem[]> = {
       ],
       tags: ["Social & PR", "Public Relations", "Community Service"],
       images: [
-        { src: "/img/soshumkunanti.jpg", caption: "Orphanage Visit & Community Service Documentation" },
-        { src: "/img/soshumberbaginasi.jpg", caption: "Food-Sharing Social Activity Documentation for the Community" },
+        { src: "/img/soshumkunanti.webp", caption: "Orphanage Visit & Community Service Documentation" },
+        { src: "/img/soshumberbaginasi.webp", caption: "Food-Sharing Social Activity Documentation for the Community" },
       ],
     },
     {
@@ -1092,8 +1092,8 @@ export const chronicleData: Record<Language, ChronicleItem[]> = {
       ],
       tags: ["Event Organizer", "National IT Competition", "Logistics"],
       images: [
-        { src: "/img/mythic1.jpg", caption: "MYTHIC 1.0 Competition Execution & Committee Documentation" },
-        { src: "/img/mythic2.jpg", caption: "Technical Coordination & Event Logistics Management for MYTHIC 1.0" },
+        { src: "/img/mythic1.webp", caption: "MYTHIC 1.0 Competition Execution & Committee Documentation" },
+        { src: "/img/mythic2.webp", caption: "Technical Coordination & Event Logistics Management for MYTHIC 1.0" },
       ],
     },
     {
@@ -1111,8 +1111,8 @@ export const chronicleData: Record<Language, ChronicleItem[]> = {
       ],
       tags: ["Event Organizer", "Logistics", "Team Coordination"],
       images: [
-        { src: "/img/farewallparty1.jpg", caption: "Farewell Party 2023 Committee Documentation" },
-        { src: "/img/farewallparty2.jpg", caption: "Event Preparation & Execution of Farewell Party 2023" },
+        { src: "/img/farewallparty1.webp", caption: "Farewell Party 2023 Committee Documentation" },
+        { src: "/img/farewallparty2.webp", caption: "Event Preparation & Execution of Farewell Party 2023" },
       ],
     },
   ],

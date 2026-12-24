@@ -91,7 +91,7 @@ export default function FooterBar() {
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.6, ease: EASE_OUT_EXPO }}
-          className="rounded-[28px] bg-paperlight border border-ivory/10 shadow-[0_20px_50px_-20px_rgb(15_23_42/0.12)] px-6 py-7 sm:px-10 sm:py-9"
+          className="rounded-[28px] bg-paperlight border border-ivory/10 shadow-md lg:shadow-[0_20px_50px_-20px_rgb(15_23_42/0.12)] px-6 py-7 sm:px-10 sm:py-9"
         >
           {/* Top Row: Brand Wordmark, Glide Nav Links, Rounded Square Social Tiles */}
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">

@@ -109,7 +109,7 @@ export default function PortfolioImage({
         )}
       </AnimatePresence>
 
-      {/* Opaque directional wipe curtain that sweeps away with a Cobalt glint as soon as image completes */}
+      {/* Lightweight GPU wipe curtain + flat Cobalt edge sweeping smoothly upon load */}
       <AnimatePresence>
         {loaded && !wipeDone && !prefersReduced && (
           <motion.span
@@ -118,26 +118,26 @@ export default function PortfolioImage({
             initial={wipeDirection === "up" ? { y: "0%" } : { x: "0%" }}
             animate={wipeDirection === "up" ? { y: "-105%" } : { x: "105%" }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.6, ease: EASE_OUT_EXPO }}
+            transition={{ duration: 0.5, ease: EASE_OUT_EXPO }}
             className="pointer-events-none absolute inset-0 z-20 bg-slateelev"
           >
             <span
               className={
                 wipeDirection === "up"
-                  ? "absolute inset-x-0 bottom-0 h-[2px] bg-ember shadow-[0_0_12px_rgb(var(--c-ember)/0.55)]"
-                  : "absolute inset-y-0 left-0 w-[2px] bg-ember shadow-[0_0_12px_rgb(var(--c-ember)/0.55)]"
+                  ? "absolute inset-x-0 bottom-0 h-[2px] bg-ember"
+                  : "absolute inset-y-0 left-0 w-[2px] bg-ember"
               }
             />
           </motion.span>
         )}
       </AnimatePresence>
 
-      {/* Image element remains unclipped at full layout bounds so browser lazy-loading is never suppressed */}
+      {/* Unclipped image container avoids GPU scale texture reallocation on mobile */}
       <motion.span
         key={`frame-${src}`}
-        initial={prefersReduced ? false : { scale: 1.04 }}
-        animate={{ scale: loaded ? 1 : 1.04 }}
-        transition={{ duration: prefersReduced ? 0 : 0.6, ease: EASE_OUT_EXPO }}
+        initial={prefersReduced ? false : { opacity: 0.85 }}
+        animate={{ opacity: loaded ? 1 : 0.85 }}
+        transition={{ duration: prefersReduced ? 0 : 0.35, ease: "easeOut" }}
         className={`block ${wrapperClassName.includes("h-full") ? "w-full h-full" : "w-full"}`}
       >
         <img

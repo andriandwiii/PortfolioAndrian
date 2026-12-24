@@ -181,7 +181,7 @@ export default function ContactStudio({ onOpenResume }: ContactStudioProps) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.5, delay: 0.06, ease: EASE_OUT_EXPO }}
-            className="lg:col-span-7 rounded-2xl bg-paperlight text-ivory border border-white/25 shadow-[0_24px_60px_-20px_rgb(15_23_42/0.45)] p-5 sm:p-8"
+            className="lg:col-span-7 rounded-2xl bg-paperlight text-ivory border border-white/25 shadow-lg lg:shadow-[0_24px_60px_-20px_rgb(15_23_42/0.45)] p-5 sm:p-8"
           >
             <div className="flex items-center justify-between gap-4 pb-4 mb-5 border-b border-ivory/10">
               <span className="text-xs font-semibold uppercase tracking-[0.12em] text-ivory">
