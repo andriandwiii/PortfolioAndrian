@@ -30,8 +30,20 @@ export default function PortfolioImage({
   const [failed, setFailed] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const [wipeDone, setWipeDone] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(() =>
+    typeof window !== "undefined" && Boolean(window.matchMedia?.("(min-width: 1024px)").matches)
+  );
   const imgRef = useRef<HTMLImageElement>(null);
   const prefersReduced = useReducedMotion();
+
+  useEffect(() => {
+    const mq = window.matchMedia?.("(min-width: 1024px)");
+    if (!mq) return;
+    const sync = () => setIsDesktop(mq.matches);
+    sync();
+    mq.addEventListener?.("change", sync);
+    return () => mq.removeEventListener?.("change", sync);
+  }, []);
 
   useEffect(() => {
     setFailed(false);
@@ -90,7 +102,7 @@ export default function PortfolioImage({
       }
       className={`relative block overflow-hidden bg-slateelev ${wrapperClassName}`}
     >
-      {/* Skeleton loading surface (stays on top until loaded; unclipped <img> beneath always fetches properly) */}
+      {/* Skeleton loading surface until media completes */}
       <AnimatePresence>
         {!loaded && (
           <motion.span
@@ -109,7 +121,7 @@ export default function PortfolioImage({
         )}
       </AnimatePresence>
 
-      {/* Lightweight GPU wipe curtain + flat Cobalt edge sweeping smoothly upon load */}
+      {/* Directional wipe curtain: 0.6s + Cobalt edge glow on desktop; lightweight 0.5s flat beam on mobile */}
       <AnimatePresence>
         {loaded && !wipeDone && !prefersReduced && (
           <motion.span
@@ -118,26 +130,39 @@ export default function PortfolioImage({
             initial={wipeDirection === "up" ? { y: "0%" } : { x: "0%" }}
             animate={wipeDirection === "up" ? { y: "-105%" } : { x: "105%" }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.5, ease: EASE_OUT_EXPO }}
+            transition={{ duration: isDesktop ? 0.6 : 0.5, ease: EASE_OUT_EXPO }}
             className="pointer-events-none absolute inset-0 z-20 bg-slateelev"
           >
             <span
               className={
                 wipeDirection === "up"
-                  ? "absolute inset-x-0 bottom-0 h-[2px] bg-ember"
-                  : "absolute inset-y-0 left-0 w-[2px] bg-ember"
+                  ? "absolute inset-x-0 bottom-0 h-[2px] bg-ember lg:shadow-[0_0_12px_rgb(var(--c-ember)/0.55)]"
+                  : "absolute inset-y-0 left-0 w-[2px] bg-ember lg:shadow-[0_0_12px_rgb(var(--c-ember)/0.55)]"
               }
             />
           </motion.span>
         )}
       </AnimatePresence>
 
-      {/* Unclipped image container avoids GPU scale texture reallocation on mobile */}
+      {/* Desktop uses scale settle (1.04 -> 1); mobile uses GPU-cheap opacity fade */}
       <motion.span
         key={`frame-${src}`}
-        initial={prefersReduced ? false : { opacity: 0.85 }}
-        animate={{ opacity: loaded ? 1 : 0.85 }}
-        transition={{ duration: prefersReduced ? 0 : 0.35, ease: "easeOut" }}
+        initial={
+          prefersReduced
+            ? false
+            : isDesktop
+              ? { scale: 1.04 }
+              : { opacity: 0.85 }
+        }
+        animate={
+          isDesktop
+            ? { scale: loaded ? 1 : 1.04, opacity: 1 }
+            : { opacity: loaded ? 1 : 0.85 }
+        }
+        transition={{
+          duration: prefersReduced ? 0 : isDesktop ? 0.6 : 0.35,
+          ease: isDesktop ? EASE_OUT_EXPO : "easeOut",
+        }}
         className={`block ${wrapperClassName.includes("h-full") ? "w-full h-full" : "w-full"}`}
       >
         <img
