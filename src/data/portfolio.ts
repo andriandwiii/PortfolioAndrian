@@ -543,7 +543,7 @@ Tujuan perancangan ini adalah merombak struktur visual, navigasi, dan pola inter
 Menggunakan CSS variables RGB dinamis pada \`tailwind.config.js\` dan \`ThemeContext\` dengan default putih bersih (\`#FFFFFF\`) beraksen Cobalt Blue (\`#2563EB\`), serta mode gelap opsional (\`#090D16\`) yang tersimpan di \`localStorage\`.
 
 **2. Floating Pill Navbar (Desktop) & 5-Slot Bottom Tab Bar (Mobile)**
-Navigasi kapsul terpusat di desktop mengecil menjadi deretan ikon saat halaman di-scroll dan melebar ketika di-hover, sedangkan di mobile menggunakan *bottom tab bar* 5 slot simetris (\`Profil · Karya | ADS | Kronik · Kontak\`) yang menumpuk ke tengah menjadi logo \`ADS\` saat scroll beserta pil utilitas cepat (\`Tema\`, \`ID/EN\`, \`CV\`).
+Navigasi kapsul terpusat di desktop mengecil menjadi deretan ikon saat halaman di-scroll dan melebar ketika di-hover, sedangkan di mobile menggunakan *bottom tab bar* 5 slot simetris (\`Profil · Karya | ADS | Kronik · Kontak\`) yang menumpuk ke tengah menjadi logo \`ADS\` saat scroll beserta hub pop-up untuk \`Fitur\`, \`Kredensial\`, dan \`CV\`.
 
 **3. Panggung Proyek Terpisah & Matriks Kapabilitas**
 Menampilkan karya pilihan secara interaktif dengan metrik terukur dan studi kasus slide-over, serta tab narasi profil dan matriks kapabilitas teknik terstruktur di halaman fitur.
@@ -784,7 +784,7 @@ The goal of this build was to replace those blockers with direct keyboard, touch
 Powered by dynamic RGB CSS variables inside \`tailwind.config.js\` and \`ThemeContext\`, defaulting to crisp pure white (\`#FFFFFF\`) with Cobalt Blue accents (\`#2563EB\`) and an accessible dark toggle (\`#090D16\`) persisted in \`localStorage\`.
 
 **2. Floating Pill Navbar (Desktop) & 5-Slot Bottom Tab Bar (Mobile)**
-A centered frosted pill masthead on desktop contracts to icon-only landmarks on scroll and expands on hover, paired on mobile with a 5-slot floating bottom tab bar (\`Profile · Work | ADS | Journey · Contact\`) whose tabs converge symmetrically into the center \`ADS\` emblem on scroll with a quick-utility pill for \`Theme\`, \`ID/EN\`, and \`CV\`.
+A centered frosted pill masthead on desktop contracts to icon-only landmarks on scroll and expands on hover, paired on mobile with a 5-slot floating bottom tab bar (\`Profile · Work | ADS | Journey · Contact\`) whose tabs converge symmetrically into the center \`ADS\` emblem on scroll with a quick-access hub for \`Features\`, \`Credentials\`, and \`CV\`.
 
 **3. Split-Stage Project Showcase & Capabilities Matrix**
 Interactive master-detail stage with category filters and case study slide-over reader, paired with chapter-based engineering narratives and filterable stack modules.

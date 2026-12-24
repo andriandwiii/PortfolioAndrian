@@ -55,7 +55,9 @@ export default function Masthead({ onOpenResume }: MastheadProps) {
   // Mobile Bottom Bar strictly uses 5 balanced slots: 2 Left + Center ADS + 2 Right
   const bottomLeftItems = [navItems[0], navItems[1]]; // Profil, Karya
   const bottomRightItems = [navItems[3], navItems[5]]; // Kronik, Kontak
+  const secondaryHubItems = [navItems[2], navItems[4]]; // Fitur, Kredensial
   const activeNavLabel = navItems.find((n) => n.id === activeSection)?.label ?? t("navIntro");
+  const isSecondaryActive = activeSection === "about" || activeSection === "credentials";
 
   useEffect(() => {
     let rafId = 0;
@@ -406,43 +408,68 @@ export default function Masthead({ onOpenResume }: MastheadProps) {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 8, scale: 0.94 }}
               transition={{ duration: 0.22, ease: EASE_OUT_EXPO }}
-              className="pointer-events-auto mb-2.5 inline-flex items-center gap-2 rounded-full bg-void/95 lg:backdrop-blur-xl border border-ivory/15 px-3 py-1.5 shadow-lg"
+              className="pointer-events-auto mb-2.5 w-full max-w-[304px] rounded-2xl bg-void/95 lg:backdrop-blur-xl border border-ivory/15 p-2.5 shadow-lg"
             >
-              <span className="pl-1 pr-1.5 text-[11px] font-semibold text-emberdeep whitespace-nowrap">
-                {activeNavLabel}
-              </span>
-              <span className="w-px h-4 bg-ivory/15 shrink-0" aria-hidden="true" />
+              {/* Quick Destination Row for Fitur & Kredensial */}
+              <div className="grid grid-cols-2 gap-1.5 pb-2 mb-2 border-b border-ivory/10">
+                {secondaryHubItems.map((item) => {
+                  const isActive = activeSection === item.id;
+                  return (
+                    <a
+                      key={item.id}
+                      href={item.href}
+                      onClick={handleMobileNavSelect}
+                      aria-current={isActive ? "location" : undefined}
+                      className={`min-h-[44px] px-3 rounded-xl border text-xs font-medium flex items-center justify-center gap-2 transition-colors ${
+                        isActive
+                          ? "border-ember bg-ember text-white font-semibold"
+                          : "border-ivory/12 bg-slatebase text-ivory hover:border-ember/40"
+                      }`}
+                    >
+                      {item.icon}
+                      <span>{item.label}</span>
+                    </a>
+                  );
+                })}
+              </div>
 
-              <div className="flex items-center gap-1 shrink-0">
-                <button
-                  type="button"
-                  onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-                  aria-label={theme === "dark" ? t("themeLight") : t("themeDark")}
-                  className="w-11 h-11 rounded-full border border-ivory/10 bg-slatebase flex items-center justify-center text-ivory"
-                >
-                  {theme === "dark" ? <SunIcon className="w-3.5 h-3.5" /> : <MoonIcon className="w-3.5 h-3.5" />}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setLanguage(language === "id" ? "en" : "id")}
-                  aria-label={language === "id" ? "Ganti bahasa ke English" : "Switch language to Indonesian"}
-                  className="min-w-[44px] h-11 px-2 rounded-full border border-ivory/10 bg-slatebase font-mono text-[11px] font-bold text-ivory"
-                >
-                  {language.toUpperCase()}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMobileHubOpen(false);
-                    setMobileExpanded(false);
-                    onOpenResume();
-                  }}
-                  aria-label={t("viewResume")}
-                  className="h-11 px-3.5 rounded-full bg-ember text-white text-[11px] font-semibold inline-flex items-center gap-1.5"
-                >
-                  <FileTextIcon className="w-3.5 h-3.5" />
-                  <span>CV</span>
-                </button>
+              {/* Compact Status & Utility Row */}
+              <div className="flex items-center justify-between gap-1.5">
+                <span className="px-2 text-[11px] font-semibold text-emberdeep truncate">
+                  {activeNavLabel}
+                </span>
+
+                <div className="flex items-center gap-1 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+                    aria-label={theme === "dark" ? t("themeLight") : t("themeDark")}
+                    className="w-11 h-11 rounded-xl border border-ivory/10 bg-slatebase flex items-center justify-center text-ivory"
+                  >
+                    {theme === "dark" ? <SunIcon className="w-3.5 h-3.5" /> : <MoonIcon className="w-3.5 h-3.5" />}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setLanguage(language === "id" ? "en" : "id")}
+                    aria-label={language === "id" ? "Ganti bahasa ke English" : "Switch language to Indonesian"}
+                    className="min-w-[44px] h-11 px-2 rounded-xl border border-ivory/10 bg-slatebase font-mono text-[11px] font-bold text-ivory"
+                  >
+                    {language.toUpperCase()}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileHubOpen(false);
+                      setMobileExpanded(false);
+                      onOpenResume();
+                    }}
+                    aria-label={t("viewResume")}
+                    className="h-11 px-3 rounded-xl bg-ember text-white text-[11px] font-semibold inline-flex items-center gap-1.5"
+                  >
+                    <FileTextIcon className="w-3.5 h-3.5" />
+                    <span>CV</span>
+                  </button>
+                </div>
               </div>
             </motion.div>
           )}
@@ -516,11 +543,11 @@ export default function Masthead({ onOpenResume }: MastheadProps) {
                     ? "Buka menu navigasi dan fitur cepat"
                     : "Expand navigation and quick menu"
                 : language === "id"
-                  ? "Buka menu cepat tema, bahasa, dan CV"
-                  : "Toggle theme, language & CV menu"
+                  ? "Buka menu cepat Fitur, Kredensial, dan CV"
+                  : "Toggle Features, Credentials & CV menu"
             }
             className={`relative z-10 w-11 h-11 rounded-full bg-ember hover:bg-emberdeep text-white font-mono font-bold text-xs flex items-center justify-center shrink-0 shadow-[0_6px_16px_-4px_rgb(37_99_235/0.55)] transition-all ${
-              showMobileHub
+              isSecondaryActive || showMobileHub
                 ? "ring-2 ring-ember/40 ring-offset-2 ring-offset-void"
                 : ""
             }`}
