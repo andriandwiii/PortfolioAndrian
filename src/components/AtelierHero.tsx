@@ -279,12 +279,12 @@ export default function AtelierHero({ onOpenResume, onOpenCaseStudy }: AtelierHe
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.22, ease: EASE_OUT_EXPO }}
-              className="rounded-2xl border border-ivory/12 bg-slatebase p-4 sm:p-5"
+              className="rounded-2xl border border-ivory/12 bg-slatebase p-3.5 sm:p-5"
             >
               <div
                 role="tablist"
                 aria-label={language === "id" ? "Fokus keahlian" : "Engineering disciplines"}
-                className="flex flex-wrap items-center gap-1.5 border-b border-ivory/10 pb-3 mb-3.5"
+                className="grid grid-cols-3 items-center gap-1 p-1 rounded-xl bg-void border border-ivory/10 mb-3.5 sm:flex sm:flex-wrap sm:items-center sm:gap-1.5 sm:p-0 sm:rounded-none sm:bg-transparent sm:border-0 sm:border-b sm:border-ivory/10 sm:pb-3"
               >
                 {disciplines.map((item, idx) => {
                   const selected = idx === focusIndex;
@@ -298,7 +298,7 @@ export default function AtelierHero({ onOpenResume, onOpenCaseStudy }: AtelierHe
                       aria-controls={`hero-panel-${item.key}`}
                       onClick={() => setFocusIndex(idx)}
                       whileTap={{ scale: 0.97 }}
-                      className={`relative px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors ${
+                      className={`relative min-h-[42px] sm:min-h-0 flex items-center justify-center px-1.5 sm:px-3.5 py-2 rounded-lg text-[11px] sm:text-xs font-semibold leading-tight tracking-[-0.015em] sm:tracking-normal text-center transition-colors ${
                         selected ? "text-white" : "text-ash hover:text-ivory"
                       }`}
                     >

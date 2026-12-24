@@ -8,6 +8,7 @@ import {
   CheckIcon,
   CopyIcon,
   GitHubIcon,
+  InstagramIcon,
   LinkedInIcon,
   MailIcon,
   MoonIcon,
@@ -74,6 +75,12 @@ export default function FooterBar() {
       href: socialLinks.linkedin,
       label: "LinkedIn (Andrian Dwi Saputra)",
       icon: <LinkedInIcon className="w-[18px] h-[18px]" />,
+    },
+    {
+      name: "Instagram",
+      href: socialLinks.instagram,
+      label: "Instagram (@andriandwiiii)",
+      icon: <InstagramIcon className="w-[18px] h-[18px]" />,
     },
     {
       name: "Email",

@@ -4,6 +4,7 @@ import { useLanguage } from "../context/LanguageContext";
 import { useTheme } from "../context/ThemeContext";
 import {
   AwardIcon,
+  BrandLogoIcon,
   ClockIcon,
   CpuIcon,
   FileTextIcon,
@@ -189,8 +190,8 @@ export default function Masthead({ onOpenResume }: MastheadProps) {
             aria-label={language === "id" ? "Beranda Porto Andrian" : "Porto Andrian Home"}
             className="flex items-center rounded-full p-1 hover:bg-slatebase transition-colors shrink-0"
           >
-            <span className="w-8 h-8 rounded-full bg-ember text-white font-mono font-bold text-xs flex items-center justify-center tracking-tight shrink-0">
-              ADS
+            <span className="w-8 h-8 rounded-full bg-ember text-white flex items-center justify-center shrink-0">
+              <BrandLogoIcon className="w-[22px] h-[22px]" />
             </span>
             <span
               className={`font-display font-bold text-sm tracking-tight text-ivory whitespace-nowrap overflow-hidden transition-all duration-300 ease-out ${
@@ -355,8 +356,8 @@ export default function Masthead({ onOpenResume }: MastheadProps) {
         {/* Mobile Non-Sticky Clean Top Brand & Utility Header */}
         <div className="lg:hidden w-full max-w-xl py-2.5 flex items-center justify-between gap-2">
           <a href="#intro" className="flex items-center gap-2 min-w-0 min-h-[44px]">
-            <span className="w-9 h-9 rounded-full bg-ember text-white font-mono font-bold text-xs flex items-center justify-center shrink-0">
-              ADS
+            <span className="w-9 h-9 rounded-full bg-ember text-white flex items-center justify-center shrink-0">
+              <BrandLogoIcon className="w-6 h-6" />
             </span>
             <span className="font-display font-bold text-sm text-ivory truncate">
               Porto <span className="text-emberdeep">Andrian</span>
@@ -408,7 +409,7 @@ export default function Masthead({ onOpenResume }: MastheadProps) {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 8, scale: 0.94 }}
               transition={{ duration: 0.22, ease: EASE_OUT_EXPO }}
-              className="pointer-events-auto mb-2.5 w-full max-w-[304px] rounded-2xl bg-void/95 lg:backdrop-blur-xl border border-ivory/15 p-2.5 shadow-lg"
+              className="pointer-events-auto mb-2.5 w-full max-w-[314px] rounded-2xl bg-void lg:backdrop-blur-xl border border-ivory/15 p-2.5 shadow-lg"
             >
               {/* Quick Destination Row for Fitur & Kredensial */}
               <div className="grid grid-cols-2 gap-1.5 pb-2 mb-2 border-b border-ivory/10">
@@ -480,8 +481,8 @@ export default function Masthead({ onOpenResume }: MastheadProps) {
           aria-label={language === "id" ? "Navigasi Tab Bawah" : "Mobile Bottom Tab Bar"}
           data-mobile-nav="true"
           data-compact={mobileCompact ? "true" : "false"}
-          className={`pointer-events-auto flex items-center justify-center rounded-full bg-void/95 border border-ivory/15 shadow-lg transition-[padding,gap] duration-300 ease-out ${
-            mobileCompact ? "p-1.5 gap-0" : "px-2 py-1.5 gap-1"
+          className={`pointer-events-auto flex items-center justify-center rounded-full bg-void border border-ivory/15 shadow-lg transition-[padding,gap] duration-300 ease-out ${
+            mobileCompact ? "p-1.5 gap-0" : "px-3.5 py-2 gap-2.5"
           }`}
         >
           {/* Left 2 Primary Tabs Converging Inward */}
@@ -490,11 +491,11 @@ export default function Masthead({ onOpenResume }: MastheadProps) {
             animate={{
               width: mobileCompact ? 0 : "auto",
               opacity: mobileCompact ? 0 : 1,
-              x: mobileCompact ? 16 : 0,
+              x: mobileCompact ? 20 : 0,
               scale: mobileCompact ? 0.65 : 1,
             }}
             transition={{ duration: 0.32, ease: EASE_OUT_EXPO }}
-            className="flex items-center gap-1 overflow-hidden shrink-0"
+            className="flex items-center gap-2 overflow-hidden shrink-0"
           >
             {bottomLeftItems.map((item) => {
               const isActive = activeSection === item.id;
@@ -508,7 +509,7 @@ export default function Masthead({ onOpenResume }: MastheadProps) {
                   aria-hidden={mobileCompact}
                   aria-current={isActive ? "location" : undefined}
                   onClick={handleMobileNavSelect}
-                  className={`relative w-[46px] h-[44px] rounded-full flex items-center justify-center shrink-0 transition-colors ${
+                  className={`relative w-[50px] h-[44px] rounded-full flex items-center justify-center shrink-0 transition-colors ${
                     isActive ? "text-white" : "text-ash hover:text-ivory"
                   }`}
                 >
@@ -516,7 +517,7 @@ export default function Masthead({ onOpenResume }: MastheadProps) {
                     <motion.span
                       layoutId="mobile-bottom-active-pill"
                       transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                      className="absolute inset-0.5 rounded-full bg-ember"
+                      className="absolute inset-0 rounded-full bg-ember"
                     />
                   )}
                   <span className="relative z-10 flex items-center justify-center">{item.icon}</span>
@@ -546,13 +547,13 @@ export default function Masthead({ onOpenResume }: MastheadProps) {
                   ? "Buka menu cepat Fitur, Kredensial, dan CV"
                   : "Toggle Features, Credentials & CV menu"
             }
-            className={`relative z-10 w-11 h-11 rounded-full bg-ember hover:bg-emberdeep text-white font-mono font-bold text-xs flex items-center justify-center shrink-0 shadow-[0_6px_16px_-4px_rgb(37_99_235/0.55)] transition-all ${
+            className={`relative z-10 w-11 h-11 rounded-full bg-ember hover:bg-emberdeep text-white flex items-center justify-center shrink-0 shadow-[0_6px_16px_-4px_rgb(37_99_235/0.55)] transition-all ${
               isSecondaryActive || showMobileHub
                 ? "ring-2 ring-ember/40 ring-offset-2 ring-offset-void"
                 : ""
             }`}
           >
-            ADS
+            <BrandLogoIcon className="w-7 h-7" />
           </motion.button>
 
           {/* Right 2 Primary Tabs Converging Inward */}
@@ -561,11 +562,11 @@ export default function Masthead({ onOpenResume }: MastheadProps) {
             animate={{
               width: mobileCompact ? 0 : "auto",
               opacity: mobileCompact ? 0 : 1,
-              x: mobileCompact ? -16 : 0,
+              x: mobileCompact ? -20 : 0,
               scale: mobileCompact ? 0.65 : 1,
             }}
             transition={{ duration: 0.32, ease: EASE_OUT_EXPO }}
-            className="flex items-center gap-1 overflow-hidden shrink-0"
+            className="flex items-center gap-2 overflow-hidden shrink-0"
           >
             {bottomRightItems.map((item) => {
               const isActive = activeSection === item.id;
@@ -579,7 +580,7 @@ export default function Masthead({ onOpenResume }: MastheadProps) {
                   aria-hidden={mobileCompact}
                   aria-current={isActive ? "location" : undefined}
                   onClick={handleMobileNavSelect}
-                  className={`relative w-[46px] h-[44px] rounded-full flex items-center justify-center shrink-0 transition-colors ${
+                  className={`relative w-[50px] h-[44px] rounded-full flex items-center justify-center shrink-0 transition-colors ${
                     isActive ? "text-white" : "text-ash hover:text-ivory"
                   }`}
                 >
@@ -587,7 +588,7 @@ export default function Masthead({ onOpenResume }: MastheadProps) {
                     <motion.span
                       layoutId="mobile-bottom-active-pill"
                       transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                      className="absolute inset-0.5 rounded-full bg-ember"
+                      className="absolute inset-0 rounded-full bg-ember"
                     />
                   )}
                   <span className="relative z-10 flex items-center justify-center">{item.icon}</span>

@@ -103,6 +103,7 @@ export interface StackGroup {
 export const socialLinks = {
   linkedin: "https://www.linkedin.com/in/andrian-dwi-0250a3407/",
   github: "https://github.com/andriandwiii",
+  instagram: "https://www.instagram.com/andriandwiiii/",
   email: "andriands025@gmail.com",
 };
 
