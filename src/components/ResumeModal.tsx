@@ -16,9 +16,9 @@ export default function ResumeModal({ open, onClose }: ResumeModalProps) {
   const dialogRef = useRef<HTMLDivElement>(null);
   const isId = language === "id";
   const pdfFileName = isId
-    ? "Andrian Dwi Saputra · Full-Stack ID.pdf"
-    : "Andrian Dwi Saputra · Full-Stack.pdf";
-  const pdfHref = encodeURI(`/cv/${pdfFileName}`);
+    ? "CV_AndrianDwiSaputra_Full-Stack_ID.pdf"
+    : "CV_AndrianDwiSaputra_Full-Stack_EN.pdf";
+  const pdfHref = `/cv/${pdfFileName}`;
 
   useDialogA11y({
     open,
