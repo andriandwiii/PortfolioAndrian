@@ -11,52 +11,50 @@
     padding: 0;
   }
 
-  /* Daylight Archival Paper Theme (Light Mode) */
+  /* Alabaster & Cobalt Atelier (Default Light Mode — Pure White Dominant) */
   :root {
-    --c-void: 243 239 231;              /* #F3EFE7 */
-    --c-slatebase: 234 228 216;         /* #EAE4D8 */
-    --c-slateelev: 224 216 200;         /* #E0D8C8 */
-    --c-ivory: 18 19 22;                /* #121316 */
-    --c-ash: 89 86 78;                  /* #59564E */
-    --c-paper: 20 22 26;                /* #14161A */
-    --c-paperlight: 28 31 37;           /* #1C1F25 */
-    --c-contrastink: 243 239 231;       /* #F3EFE7 */
-    --c-contrastash: 181 177 168;       /* #B5B1A8 */
-    --c-contrastember: 255 110 71;      /* #FF6E47 */
-    --c-contrastember-ink: 20 22 26;    /* #14161A */
-    --c-ember: 168 40 6;                /* #A82806 */
-    --c-volt: 63 107 0;                 /* #3F6B00 */
+    --c-void: 255 255 255;              /* #FFFFFF Pure White Canvas */
+    --c-slatebase: 248 250 252;         /* #F8FAFC Soft Alabaster Surface */
+    --c-slateelev: 241 245 249;         /* #F1F5F9 Elevated Subtle Surface */
+    --c-ivory: 15 23 42;                /* #0F172A Deep Slate Ink */
+    --c-ash: 71 85 105;                 /* #475569 Muted Slate (7.5:1 on white) */
+    --c-paper: 239 246 255;             /* #EFF6FF Soft Ice Blue Highlight */
+    --c-paperlight: 255 255 255;        /* #FFFFFF Clean Elevated Card */
+    --c-contrastink: 15 23 42;          /* #0F172A Dark Ink on Light Paper */
+    --c-contrastash: 71 85 105;         /* #475569 Muted Contrast */
+    --c-contrastember: 29 78 216;       /* #1D4ED8 Cobalt Deep Accent (6.7:1) */
+    --c-contrastember-ink: 255 255 255; /* #FFFFFF White on Cobalt */
+    --c-ember: 37 99 235;               /* #2563EB Primary Cobalt Blue (5.17:1) */
+    --c-ember-deep: 29 78 216;          /* #1D4ED8 Cobalt Hover / Active */
+    --c-volt: 4 120 87;                 /* #047857 Verified Emerald (5.4:1) */
     --c-sheet-bg: 255 255 255;          /* #FFFFFF */
     --c-sheet-surface: 245 245 244;     /* #F5F5F4 */
     --c-sheet-ink: 0 0 0;               /* #000000 */
     --c-sheet-muted: 51 51 51;          /* #333333 */
     --c-sheet-accent: 0 0 0;            /* #000000 */
-    --grid-line: rgba(18, 19, 22, 0.055);
-    --grid-contrast: rgba(243, 239, 231, 0.055);
   }
 
-  /* Obsidian Technical Atelier Theme (Dark Mode) */
+  /* Midnight Cobalt Mode (Optional Dark Mode Toggle) */
   html.dark {
-    --c-void: 11 12 14;                 /* #0B0C0E */
-    --c-slatebase: 19 21 25;            /* #131519 */
-    --c-slateelev: 26 29 35;            /* #1A1D23 */
-    --c-ivory: 243 239 231;             /* #F3EFE7 */
-    --c-ash: 156 152 143;               /* #9C988F */
-    --c-paper: 234 229 220;             /* #EAE5DC */
-    --c-paperlight: 244 241 234;        /* #F4F1EA */
-    --c-contrastink: 17 18 20;          /* #111214 */
-    --c-contrastash: 79 77 71;          /* #4F4D47 */
-    --c-contrastember: 168 40 6;        /* #A82806 */
-    --c-contrastember-ink: 244 241 234; /* #F4F1EA */
-    --c-ember: 255 77 28;               /* #FF4D1C */
-    --c-volt: 210 250 56;               /* #D2FA38 */
-    --grid-line: rgba(243, 239, 231, 0.045);
-    --grid-contrast: rgba(17, 18, 20, 0.055);
+    --c-void: 9 13 22;                  /* #090D16 Deep Ink */
+    --c-slatebase: 15 23 42;            /* #0F172A Elevated Navy-Slate */
+    --c-slateelev: 23 33 54;            /* #172136 Hover Panel */
+    --c-ivory: 248 250 252;             /* #F8FAFC Crisp Light Text */
+    --c-ash: 148 163 184;               /* #94A3B8 Soft Slate (7.3:1 on #090D16) */
+    --c-paper: 15 23 42;                /* #0F172A Dark Band Surface */
+    --c-paperlight: 19 28 48;           /* #131C30 Card Surface */
+    --c-contrastink: 248 250 252;       /* #F8FAFC */
+    --c-contrastash: 148 163 184;       /* #94A3B8 */
+    --c-contrastember: 37 99 235;       /* #2563EB Cobalt Fill on Dark */
+    --c-contrastember-ink: 255 255 255; /* #FFFFFF White on Cobalt */
+    --c-ember: 37 99 235;               /* #2563EB Primary Cobalt Button Fill */
+    --c-ember-deep: 96 165 250;         /* #60A5FA Accessible Blue Text on Dark */
+    --c-volt: 52 211 153;               /* #34D399 Verified Emerald on Dark */
   }
 
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 68px;
+    scroll-padding-top: 96px;
     -webkit-text-size-adjust: 100%;
     background-color: rgb(var(--c-void));
     color: rgb(var(--c-ivory));
@@ -68,12 +66,11 @@
     -moz-osx-font-smoothing: grayscale;
     background-color: rgb(var(--c-void));
     color: rgb(var(--c-ivory));
-    line-height: 1.6;
+    line-height: 1.65;
     overflow-x: hidden;
     transition: background-color 0.25s ease, color 0.25s ease;
   }
 
-  /* Custom slim technical scrollbar */
   ::-webkit-scrollbar {
     width: 6px;
     height: 6px;
@@ -82,8 +79,8 @@
     background: rgb(var(--c-void));
   }
   ::-webkit-scrollbar-thumb {
-    background: rgb(var(--c-ivory) / 0.22);
-    border-radius: 3px;
+    background: rgb(var(--c-ivory) / 0.18);
+    border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
     background: rgb(var(--c-ember));
@@ -96,7 +93,7 @@
 
   ::selection {
     background: rgb(var(--c-ember));
-    color: rgb(var(--c-void));
+    color: #ffffff;
   }
 
   img,
@@ -127,22 +124,93 @@
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
     }
+    .skeleton-shimmer {
+      animation: none !important;
+      background-image: none !important;
+    }
   }
 }
 
-/* Architectural hairline grid backdrops */
-.bg-atelier-grid {
-  background-image:
-    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-  background-size: 64px 64px;
+@keyframes skeleton-sweep {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
 }
 
-.bg-paper-grid {
+.skeleton-shimmer {
+  background-color: rgb(var(--c-slateelev));
+  background-image: linear-gradient(
+    110deg,
+    rgb(var(--c-slateelev)) 20%,
+    rgb(var(--c-void)) 38%,
+    rgb(var(--c-ember) / 0.14) 48%,
+    rgb(var(--c-slateelev)) 65%
+  );
+  background-size: 250% 100%;
+  animation: skeleton-sweep 1.45s linear infinite;
+}
+
+/* Purpose-driven editorial surface textures (R-07) */
+.bg-texture-noise {
+  position: relative;
+}
+
+.bg-texture-noise::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+html.dark .bg-texture-noise::before {
+  opacity: 0.045;
+}
+
+.bg-texture-grid {
   background-image:
-    linear-gradient(to right, var(--grid-contrast) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-contrast) 1px, transparent 1px);
-  background-size: 48px 48px;
+    linear-gradient(to right, rgb(var(--c-ivory) / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(var(--c-ivory) / 0.045) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+html.dark .bg-texture-grid {
+  background-image:
+    linear-gradient(to right, rgb(var(--c-ivory) / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(var(--c-ivory) / 0.06) 1px, transparent 1px);
+}
+
+.bg-texture-dots {
+  background-image: radial-gradient(rgb(var(--c-ivory) / 0.11) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+html.dark .bg-texture-dots {
+  background-image: radial-gradient(rgb(var(--c-ivory) / 0.14) 1px, transparent 1px);
+}
+
+/* Cobalt Blue feature block background paired with architectural blueprint lines */
+.bg-cobalt-blueprint {
+  background-color: #1D4ED8;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.065) 1px, transparent 1px),
+    linear-gradient(145deg, #1E3A8A 0%, #1D4ED8 100%);
+  background-size: 32px 32px, 32px 32px, 100% 100%;
+}
+
+html.dark .bg-cobalt-blueprint {
+  background-color: #153388;
+  background-image:
+    linear-gradient(to right, rgba(191, 219, 254, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(191, 219, 254, 0.07) 1px, transparent 1px),
+    linear-gradient(145deg, #0F2357 0%, #17347A 60%, #1D4ED8 100%);
+  background-size: 32px 32px, 32px 32px, 100% 100%;
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -161,24 +229,20 @@
 
 @media print {
   html,
-  body,
-  #root,
-  #root > div {
+  body {
     background: #ffffff !important;
-    color: #111214 !important;
-    min-height: 0 !important;
+    color: #000000 !important;
     height: auto !important;
     overflow: visible !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    display: block !important;
   }
 
   .no-print {
     display: none !important;
   }
 
-  body.printing-resume #root > div > *:not(.print-resume-portal) {
+  body.printing-resume main,
+  body.printing-resume footer,
+  body.printing-resume header {
     display: none !important;
   }
 
@@ -186,15 +250,12 @@
     position: static !important;
     inset: auto !important;
     display: block !important;
-    width: 100% !important;
-    height: auto !important;
     padding: 0 !important;
     margin: 0 !important;
-    overflow: visible !important;
     background: transparent !important;
   }
 
-  .print-only-sheet {
+  body.printing-resume .print-only-sheet {
     position: static !important;
     display: block !important;
     width: 100% !important;
@@ -202,21 +263,19 @@
     max-height: none !important;
     height: auto !important;
     overflow: visible !important;
-    box-shadow: none !important;
     border: none !important;
-    transform: none !important;
+    box-shadow: none !important;
     background: #ffffff !important;
-    color: #111214 !important;
-    padding: 0 !important;
-    margin: 0 !important;
+    color: #000000 !important;
+    transform: none !important;
   }
 
-  .print-only-scroll {
+  body.printing-resume .print-only-scroll {
     overflow: visible !important;
-    height: auto !important;
     max-height: none !important;
+    height: auto !important;
     padding: 0 !important;
-    font-family: "Times New Roman", Times, Georgia, serif !important;
+    margin: 0 !important;
   }
 
   .ats-entry {

@@ -22,6 +22,8 @@ interface CaseStudyDrawerProps {
   onInspectImage: (img: { src: string; caption: string }) => void;
 }
 
+const EASE_OUT_EXPO = [0.22, 1, 0.36, 1] as const;
+
 function renderInline(text: string) {
   const tokenRegex = /(\*\*[^*]+?\*\*|\*[^*]+?\*|`[^`]+?`)/g;
   const parts = text.split(tokenRegex);
@@ -49,7 +51,7 @@ function renderInline(text: string) {
       return (
         <code
           key={index}
-          className="px-1.5 py-0.5 bg-ivory/10 font-mono text-[13px] text-ember font-semibold"
+          className="px-1.5 py-0.5 rounded-md bg-slateelev font-mono text-[13px] text-emberdeep font-semibold"
         >
           {part.slice(1, -1)}
         </code>
@@ -84,7 +86,7 @@ function renderContent(text: string) {
       const content = trimmed.startsWith("•") ? trimmed.slice(1).trim() : trimmed.slice(2).trim();
       return (
         <div key={i} className="flex gap-3 mb-2.5 items-start">
-          <span className="mt-2.5 w-1.5 h-1.5 bg-ember shrink-0" />
+          <span className="mt-2.5 w-1.5 h-1.5 rounded-full bg-ember shrink-0" />
           <p className="text-[15px] leading-7 text-ivory/90 flex-1">{renderInline(content)}</p>
         </div>
       );
@@ -162,7 +164,7 @@ export default function CaseStudyDrawer({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/75 backdrop-blur-sm"
+            className="fixed inset-0 bg-slate-950/60 backdrop-blur-sm"
           />
 
           <motion.aside
@@ -174,15 +176,15 @@ export default function CaseStudyDrawer({
             initial={{ x: "100%" }}
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
-            transition={{ duration: 0.38, ease: [0.16, 1, 0.3, 1] }}
-            className="relative z-10 w-full max-w-5xl h-[100dvh] bg-void text-ivory border-l-0 sm:border-l-2 border-ivory/25 flex flex-col focus:outline-none"
+            transition={{ duration: 0.36, ease: EASE_OUT_EXPO }}
+            className="relative z-10 w-full max-w-5xl h-[100dvh] bg-void text-ivory border-l border-ivory/15 shadow-2xl flex flex-col focus:outline-none"
           >
-            <div className="shrink-0 flex items-center justify-between gap-3 px-4 sm:px-8 py-3.5 sm:py-4 border-b border-ivory/15 bg-slatebase">
-              <div className="flex items-center gap-2.5 sm:gap-3 font-mono text-xs min-w-0">
-                <span className="px-2 py-0.5 bg-ember text-void font-bold shrink-0">
+            <div className="shrink-0 flex items-center justify-between gap-3 px-4 sm:px-8 py-3.5 sm:py-4 border-b border-ivory/12 bg-slatebase">
+              <div className="flex items-center gap-2.5 font-mono text-xs min-w-0">
+                <span className="px-2.5 py-0.5 rounded-md bg-ember text-white font-semibold shrink-0">
                   {projectMeta.code}
                 </span>
-                <span className="uppercase tracking-[0.14em] text-ash font-semibold truncate">
+                <span className="uppercase tracking-[0.12em] text-ash font-semibold truncate">
                   {t("caseStudyLabel")}
                 </span>
               </div>
@@ -191,7 +193,7 @@ export default function CaseStudyDrawer({
                 type="button"
                 onClick={onClose}
                 aria-label={t("caseStudyBack")}
-                className="shrink-0 inline-flex items-center gap-1.5 sm:gap-2 px-3 py-1.5 border border-ivory/25 hover:border-ember hover:bg-ember hover:text-void font-mono text-xs font-bold transition-colors"
+                className="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg border border-ivory/15 hover:border-ember hover:bg-ember hover:text-white text-xs font-semibold transition-colors"
               >
                 <span className="hidden sm:inline">{t("caseStudyBack")}</span>
                 <CloseIcon className="w-4 h-4" />
@@ -204,7 +206,7 @@ export default function CaseStudyDrawer({
                   key={sec.key}
                   type="button"
                   onClick={() => scrollToSection(sec.key)}
-                  className="shrink-0 px-2.5 py-1.5 border border-ivory/15 bg-void font-mono text-[11px] text-ivory hover:border-ember hover:text-ember transition-colors"
+                  className="shrink-0 px-2.5 py-1.5 rounded-lg border border-ivory/12 bg-void text-xs text-ivory hover:border-ember hover:text-emberdeep transition-colors"
                 >
                   {sec.label}
                 </button>
@@ -213,7 +215,7 @@ export default function CaseStudyDrawer({
                 <button
                   type="button"
                   onClick={() => scrollToSection("docs")}
-                  className="shrink-0 px-2.5 py-1.5 border border-ivory/15 bg-void font-mono text-[11px] text-ivory hover:border-ember hover:text-ember transition-colors"
+                  className="shrink-0 px-2.5 py-1.5 rounded-lg border border-ivory/12 bg-void text-xs text-ivory hover:border-ember hover:text-emberdeep transition-colors"
                 >
                   {t("caseStudyDocs")}
                 </button>
@@ -222,29 +224,27 @@ export default function CaseStudyDrawer({
 
             <div ref={scrollContainerRef} className="flex-1 overflow-y-auto">
               <div className="grid grid-cols-1 lg:grid-cols-12 min-h-full">
-                <div className="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-ivory/12 bg-slatebase/70 p-4 sm:p-8 lg:sticky lg:top-0 lg:self-start">
-                  <p className="font-mono text-[11px] uppercase tracking-widest text-ember font-bold mb-1.5 sm:mb-2">
+                <div className="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-ivory/10 bg-slatebase/60 p-5 sm:p-8 lg:sticky lg:top-0 lg:self-start">
+                  <p className="font-mono text-xs text-emberdeep font-semibold mb-1.5">
                     {projectMeta.category} · {projectMeta.period}
                   </p>
-                  <p className="font-mono text-xs text-ash mb-4 sm:mb-6">{projectMeta.org}</p>
+                  <p className="text-xs text-ash mb-5">{projectMeta.org}</p>
 
-                  <div className="grid grid-cols-3 gap-2 lg:grid-cols-1 lg:gap-0 lg:space-y-2.5 mb-4 sm:mb-6 pb-4 sm:pb-6 border-b border-ivory/12">
+                  <div className="grid grid-cols-3 gap-2 lg:grid-cols-1 lg:gap-2.5 mb-6 pb-6 border-b border-ivory/10">
                     {projectMeta.metrics.map((m) => (
                       <div
                         key={m.label}
-                        className="flex flex-col lg:flex-row lg:items-center justify-between bg-void border border-ivory/10 px-2.5 py-2 sm:px-3"
+                        className="flex flex-col lg:flex-row lg:items-center justify-between rounded-xl bg-paperlight border border-ivory/10 px-3 py-2.5"
                       >
-                        <span className="font-mono text-[9px] sm:text-[11px] text-ash leading-tight">
-                          {m.label}
-                        </span>
-                        <span className="font-display font-bold text-xs sm:text-sm text-volt mt-0.5 lg:mt-0">
+                        <span className="text-[11px] text-ash leading-tight">{m.label}</span>
+                        <span className="font-display font-bold text-xs sm:text-sm text-emberdeep mt-0.5 lg:mt-0">
                           {m.value}
                         </span>
                       </div>
                     ))}
                   </div>
 
-                  <p className="hidden lg:block font-mono text-[10px] uppercase tracking-[0.16em] text-ash mb-3">
+                  <p className="hidden lg:block text-[11px] font-semibold uppercase tracking-wider text-ash mb-3">
                     {language === "id" ? "Daftar Bagian" : "Contents"}
                   </p>
                   <nav
@@ -256,7 +256,7 @@ export default function CaseStudyDrawer({
                         key={sec.key}
                         type="button"
                         onClick={() => scrollToSection(sec.key)}
-                        className="text-left px-3 py-2 font-mono text-xs border border-transparent hover:border-ivory/15 hover:bg-void text-ivory hover:text-ember transition-colors"
+                        className="text-left px-3 py-2 rounded-lg text-xs font-medium border border-transparent hover:border-ivory/12 hover:bg-paperlight text-ivory hover:text-emberdeep transition-colors"
                       >
                         {sec.label}
                       </button>
@@ -265,20 +265,20 @@ export default function CaseStudyDrawer({
                       <button
                         type="button"
                         onClick={() => scrollToSection("docs")}
-                        className="text-left px-3 py-2 font-mono text-xs border border-transparent hover:border-ivory/15 hover:bg-void text-ivory hover:text-ember transition-colors"
+                        className="text-left px-3 py-2 rounded-lg text-xs font-medium border border-transparent hover:border-ivory/12 hover:bg-paperlight text-ivory hover:text-emberdeep transition-colors"
                       >
                         {t("caseStudyDocs")}
                       </button>
                     )}
                   </nav>
 
-                  <div className="flex flex-wrap gap-2 lg:pt-4 lg:border-t lg:border-ivory/12">
+                  <div className="flex flex-wrap gap-2 lg:pt-4 lg:border-t lg:border-ivory/10">
                     {projectMeta.siteUrl && (
                       <a
                         href={projectMeta.siteUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3 py-2 bg-ivory hover:bg-ember text-void font-mono text-xs font-bold transition-colors"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-ember hover:bg-emberdeep text-white text-xs font-semibold transition-colors"
                       >
                         <GlobeIcon className="w-3.5 h-3.5" />
                         <span>Live Site</span>
@@ -290,7 +290,7 @@ export default function CaseStudyDrawer({
                         href={projectMeta.githubUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3 py-2 border border-ivory/25 hover:border-ember font-mono text-xs font-semibold text-ivory hover:text-ember transition-colors"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-ivory/15 hover:border-ember/50 text-xs font-semibold text-ivory hover:text-emberdeep transition-colors"
                       >
                         {projectMeta.githubUrl.includes("figma.com") ? (
                           <FigmaIcon className="w-3.5 h-3.5" />
@@ -306,18 +306,18 @@ export default function CaseStudyDrawer({
                   </div>
                 </div>
 
-                <div className="lg:col-span-8 p-4 sm:p-10 lg:p-12">
+                <div className="lg:col-span-8 p-5 sm:p-10 lg:p-12">
                   <h2 id="case-study-title" className="font-display font-extrabold text-2xl sm:text-4xl tracking-[-0.03em] text-ivory leading-tight mb-3">
                     {study.title}
                   </h2>
-                  <p className="font-serif italic text-lg sm:text-2xl text-ash mb-8 sm:mb-10 pb-6 sm:pb-8 border-b border-ivory/15">
+                  <p className="font-serif italic text-lg sm:text-2xl text-ash mb-8 pb-6 border-b border-ivory/12">
                     {study.subtitle}
                   </p>
 
                   <div className="space-y-12">
                     {sectionLabels.map(({ key, label }) => (
                       <section id={`cs-sec-${key}`} key={key} className="scroll-mt-6">
-                        <p className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-ember mb-4">
+                        <p className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-emberdeep mb-4">
                           {label}
                         </p>
                         <div>
@@ -328,34 +328,35 @@ export default function CaseStudyDrawer({
                   </div>
 
                   {study.documentation && study.documentation.length > 0 && (
-                    <section id="cs-sec-docs" className="mt-14 pt-10 border-t border-ivory/15">
-                      <p className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-ember mb-6">
+                    <section id="cs-sec-docs" className="mt-14 pt-10 border-t border-ivory/12">
+                      <p className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-emberdeep mb-6">
                         {t("caseStudyDocs")}
                       </p>
                       <div className="grid grid-cols-1 gap-6">
                         {study.documentation.map((doc, idx) => (
                           <figure
                             key={idx}
-                            className="border border-ivory/15 bg-slatebase overflow-hidden group"
+                            className="rounded-2xl border border-ivory/12 bg-slatebase overflow-hidden group"
                           >
                             <button
                               type="button"
                               onClick={() =>
                                 onInspectImage({ src: doc.image, caption: doc.caption })
                               }
-                              className="relative w-full block overflow-hidden bg-void text-left"
+                              className="relative w-full block overflow-hidden bg-paperlight text-left"
                             >
                               <PortfolioImage
                                 src={doc.image}
                                 alt={doc.caption}
-                                className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                                wrapperClassName="w-full"
+                                className="w-full h-auto object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
                               />
-                              <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 bg-void/95 border border-ivory/20 text-ivory font-mono text-[11px]">
+                              <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-void/95 border border-ivory/15 text-ivory text-xs font-medium shadow-sm">
                                 <ZoomInIcon className="w-3.5 h-3.5" />
                                 <span>Zoom</span>
                               </span>
                             </button>
-                            <figcaption className="px-4 py-3 font-mono text-xs text-ash border-t border-ivory/10">
+                            <figcaption className="px-4 py-3 text-xs text-ash border-t border-ivory/10">
                               {doc.caption}
                             </figcaption>
                           </figure>
@@ -365,17 +366,17 @@ export default function CaseStudyDrawer({
                   )}
 
                   {prevProject && nextProject && (
-                    <div className="mt-16 pt-8 border-t border-ivory/15 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div className="mt-16 pt-8 border-t border-ivory/12 grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <button
                         type="button"
                         onClick={() => onSelectProject(prevProject.id)}
-                        className="p-4 border border-ivory/15 hover:border-ember bg-slatebase text-left transition-colors group"
+                        className="p-4 rounded-xl border border-ivory/12 hover:border-ember/50 bg-slatebase text-left transition-colors group"
                       >
-                        <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest text-ash">
+                        <span className="inline-flex items-center gap-1.5 text-xs text-ash">
                           <ArrowLeftIcon className="w-3 h-3" />
                           {t("caseStudyPrev")}
                         </span>
-                        <p className="font-display font-bold text-base text-ivory group-hover:text-ember mt-1">
+                        <p className="font-display font-bold text-base text-ivory group-hover:text-emberdeep mt-1">
                           {prevProject.title}
                         </p>
                       </button>
@@ -383,13 +384,13 @@ export default function CaseStudyDrawer({
                       <button
                         type="button"
                         onClick={() => onSelectProject(nextProject.id)}
-                        className="p-4 border border-ivory/15 hover:border-ember bg-slatebase text-right transition-colors group"
+                        className="p-4 rounded-xl border border-ivory/12 hover:border-ember/50 bg-slatebase text-right transition-colors group"
                       >
-                        <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest text-ash">
+                        <span className="inline-flex items-center gap-1.5 text-xs text-ash">
                           {t("caseStudyNext")}
                           <ArrowRightIcon className="w-3 h-3" />
                         </span>
-                        <p className="font-display font-bold text-base text-ivory group-hover:text-ember mt-1">
+                        <p className="font-display font-bold text-base text-ivory group-hover:text-emberdeep mt-1">
                           {nextProject.title}
                         </p>
                       </button>

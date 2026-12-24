@@ -3,6 +3,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useLanguage } from "../context/LanguageContext";
 import { stackGroups } from "../data/portfolio";
 
+const EASE_OUT_EXPO = [0.22, 1, 0.36, 1] as const;
+
 export default function EngineeringBento() {
   const { language, t } = useLanguage();
   const [storyTab, setStoryTab] = useState(0);
@@ -15,8 +17,8 @@ export default function EngineeringBento() {
       body: t("aboutStory1"),
       highlight:
         language === "id"
-          ? "Fondasi akademis kuat di Teknik Informatika dengan fokus langsung pada sistem produksi."
-          : "Strong Informatics Engineering academic foundation focused directly on production-grade software.",
+          ? "Fondasi D3 Teknik Informatika UNS dengan fokus arsitektur aplikasi produksi."
+          : "Informatics Engineering foundation focused directly on production software.",
     },
     {
       label: t("aboutTab2"),
@@ -24,8 +26,8 @@ export default function EngineeringBento() {
       body: t("aboutStory2"),
       highlight:
         language === "id"
-          ? "Menjembatani frontend Next.js / React Native dengan API Express.js, FastAPI, & MySQL terindeks."
-          : "Bridging Next.js / React Native UIs with Express.js, FastAPI services, and indexed MySQL databases.",
+          ? "Menjembatani antarmuka Next.js & React Native dengan API Express.js, FastAPI, dan MySQL terindeks."
+          : "Bridging Next.js and React Native UIs with Express.js, FastAPI, and indexed MySQL databases.",
     },
     {
       label: t("aboutTab3"),
@@ -33,8 +35,8 @@ export default function EngineeringBento() {
       body: t("aboutStory3"),
       highlight:
         language === "id"
-          ? "Tervalidasi lewat pendanaan startup SEMESTA UNS dan uji lapangan IoT + Computer Vision."
-          : "Validated through SEMESTA UNS startup funding and field-tested IoT + Computer Vision deployment.",
+          ? "Tervalidasi lewat pendanaan SEMESTA UNS (30 UMKM) serta uji sistem IoT ESP32 dan YOLOv11s."
+          : "Validated via SEMESTA UNS startup funding (30 SMEs) alongside ESP32 IoT and YOLOv11s systems.",
     },
     {
       label: t("aboutTab4"),
@@ -42,8 +44,8 @@ export default function EngineeringBento() {
       body: t("aboutStory4"),
       highlight:
         language === "id"
-          ? "Kolaboratif dengan Git, adaptif terhadap teknologi baru, dan berorientasi pada solusi terukur."
-          : "Collaborative Git workflows, fast technology onboarding, and impact-oriented engineering.",
+          ? "Version control Git terstruktur, pengujian UAT bersama pengguna akhir, dan kolaborasi tim."
+          : "Structured Git workflows, end-user UAT validation, and cross-functional teamwork.",
     },
   ];
 
@@ -53,43 +55,56 @@ export default function EngineeringBento() {
   return (
     <section
       id="about"
-      className="w-full py-14 sm:py-20 md:py-28 bg-void border-b border-ivory/10"
+      className="w-full py-16 sm:py-24 bg-slatebase bg-texture-dots bg-texture-noise border-b border-ivory/10 transition-colors duration-300"
     >
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-8">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 sm:mb-12 md:mb-16">
+      <div className="relative z-10 max-w-[1320px] mx-auto px-4 sm:px-8">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.5, ease: EASE_OUT_EXPO }}
+          className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-14"
+        >
           <div>
-            <p className="font-mono text-xs uppercase tracking-[0.16em] text-ember font-semibold mb-3">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-emberdeep mb-2.5">
               {t("aboutEyebrow")}
             </p>
-            <h2 className="font-display font-bold text-3xl sm:text-5xl tracking-[-0.03em] text-ivory leading-[1.06] max-w-3xl">
+            <h2 className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl tracking-[-0.03em] text-ivory leading-[1.1] max-w-3xl">
               {t("aboutTitlePre")}{" "}
-              <span className="font-serif italic font-normal text-paper">
+              <span className="font-serif italic font-normal text-emberdeep">
                 {t("aboutTitleAccent")}
               </span>
             </h2>
           </div>
 
-          <div className="font-mono text-xs text-ash border border-ivory/15 bg-slatebase px-4 py-2.5 self-start lg:self-auto">
-            STACK: <span className="text-ivory">FULL-STACK · IOT · AI</span>
+          <div className="rounded-xl border border-ivory/12 bg-paperlight px-4 py-2.5 font-mono text-xs text-ash self-start lg:self-auto">
+            STACK: <span className="text-ivory font-semibold">Full-Stack · IoT · AI</span>
           </div>
-        </div>
+        </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-5 border border-ivory/15 bg-slatebase flex flex-col justify-between p-4 sm:p-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+          {/* Left: Cobalt Blue Anchor Card — Interactive Engineering Narrative & Quick Facts */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.55, ease: EASE_OUT_EXPO }}
+            className="lg:col-span-5 rounded-2xl border border-[#1E3A8A]/40 bg-cobalt-blueprint text-white p-5 sm:p-8 flex flex-col justify-between shadow-[0_18px_42px_-18px_rgb(29_78_216/0.45)]"
+          >
             <div>
-              <div className="flex items-center justify-between border-b border-ivory/10 pb-4 mb-6">
-                <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-ash">
-                  ENGINEER PROFILE
-                </span>
-                <span className="font-mono text-[11px] text-volt font-semibold">
-                  CHAPTER {currentStory.code} / 04
+              <div className="flex items-center justify-between gap-3 border-b border-white/20 pb-4 mb-6">
+                <h3 className="font-display font-bold text-xl text-white">
+                  {language === "id" ? "Ringkasan Pendekatan" : "Engineering Narrative"}
+                </h3>
+                <span className="font-mono text-xs font-semibold text-blue-50">
+                  {currentStory.code} / 04
                 </span>
               </div>
 
               <div
                 role="tablist"
                 aria-label={language === "id" ? "Bab profil" : "Profile chapters"}
-                className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 bg-void p-1 border border-ivory/10 mb-6"
+                className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 bg-[#0F276D]/55 p-1 rounded-xl border border-white/20 mb-6"
               >
                 {storyChapters.map((chap, idx) => {
                   const active = idx === storyTab;
@@ -102,13 +117,20 @@ export default function EngineeringBento() {
                       aria-selected={active}
                       aria-controls={`story-panel-${chap.code}`}
                       onClick={() => setStoryTab(idx)}
-                      className={`py-2 px-2 font-mono text-[11px] transition-colors text-center ${
+                      className={`relative py-2 px-2 min-h-[40px] rounded-lg text-xs font-medium transition-colors text-center ${
                         active
-                          ? "bg-ember text-void font-bold"
-                          : "text-ash hover:text-ivory"
+                          ? "text-[#1E40AF] font-semibold"
+                          : "text-blue-100 hover:text-white"
                       }`}
                     >
-                      {chap.label}
+                      {active && (
+                        <motion.span
+                          layoutId="story-tab-pill"
+                          transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                          className="absolute inset-0 rounded-lg bg-white shadow-sm"
+                        />
+                      )}
+                      <span className="relative z-10">{chap.label}</span>
                     </button>
                   );
                 })}
@@ -120,17 +142,17 @@ export default function EngineeringBento() {
                   id={`story-panel-${currentStory.code}`}
                   role="tabpanel"
                   aria-labelledby={`story-tab-${currentStory.code}`}
-                  initial={{ opacity: 0, y: 10 }}
+                  initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.22 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.22, ease: EASE_OUT_EXPO }}
                   className="space-y-5"
                 >
-                  <p className="text-base sm:text-[17px] leading-[1.75] text-ivory">
+                  <p className="text-sm sm:text-[15px] leading-[1.8] text-white">
                     {currentStory.body}
                   </p>
-                  <div className="border-l-2 border-ember pl-4 py-1.5 bg-void/60">
-                    <p className="font-mono text-xs text-ivory leading-relaxed">
+                  <div className="rounded-xl border-l-4 border-l-white bg-[#0F276D]/55 px-4 py-3.5">
+                    <p className="text-xs font-medium text-blue-50 leading-relaxed">
                       {currentStory.highlight}
                     </p>
                   </div>
@@ -138,49 +160,56 @@ export default function EngineeringBento() {
               </AnimatePresence>
             </div>
 
-            <div className="mt-8 pt-6 border-t border-ivory/10 grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div className="mt-8 pt-6 border-t border-white/20 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3 gap-4">
               <div>
-                <p className="font-mono text-[10px] uppercase tracking-widest text-ash">
+                <p className="text-[11px] font-medium uppercase tracking-wider text-blue-100">
                   {language === "id" ? "Domisili" : "Base"}
                 </p>
-                <p className="text-sm font-semibold text-ivory mt-1">
-                  Madiun, Jawa Timur, ID
+                <p className="text-xs sm:text-sm font-semibold text-white mt-1">
+                  Madiun, Jawa Timur
                 </p>
               </div>
               <div>
-                <p className="font-mono text-[10px] uppercase tracking-widest text-ash">
+                <p className="text-[11px] font-medium uppercase tracking-wider text-blue-100">
                   {language === "id" ? "Almamater" : "Alma Mater"}
                 </p>
-                <p className="text-sm font-semibold text-ivory mt-1">
+                <p className="text-xs sm:text-sm font-semibold text-white mt-1">
                   UNS · Teknik Informatika
                 </p>
               </div>
               <div>
-                <p className="font-mono text-[10px] uppercase tracking-widest text-ash">
-                  {language === "id" ? "Kepemimpinan" : "Leadership"}
+                <p className="text-[11px] font-medium uppercase tracking-wider text-blue-100">
+                  {language === "id" ? "Organisasi" : "Leadership"}
                 </p>
-                <p className="text-sm font-semibold text-ivory mt-1">
+                <p className="text-xs sm:text-sm font-semibold text-white mt-1">
                   HIMA UNS · MYTHIC 1.0
                 </p>
               </div>
             </div>
-          </div>
+          </motion.div>
 
-          <div className="lg:col-span-7 border border-ivory/15 bg-slatebase p-4 sm:p-8 flex flex-col justify-between">
+          {/* Right: Capabilities & Tech Stack Matrix */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.55, delay: 0.08, ease: EASE_OUT_EXPO }}
+            className="lg:col-span-7 rounded-2xl border border-ivory/10 bg-paperlight p-5 sm:p-8 flex flex-col justify-between shadow-[0_12px_36px_-18px_rgb(15_23_42/0.08)]"
+          >
             <div>
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 border-b border-ivory/10 pb-4 mb-5 sm:mb-6">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-ivory/10 pb-4 mb-6">
                 <h3 className="font-display font-bold text-xl text-ivory">
                   {t("aboutStackTitle")}
                 </h3>
-                <span className="font-mono text-[11px] text-ash">
-                  {currentStack.items.length} MODULES
+                <span className="font-mono text-xs text-ash">
+                  {currentStack.items.length} Modules
                 </span>
               </div>
 
               <div
                 role="tablist"
                 aria-label={language === "id" ? "Kategori keahlian" : "Skill categories"}
-                className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 mb-5 sm:mb-6"
+                className="flex flex-wrap gap-2 mb-5"
               >
                 {stackGroups.map((group) => {
                   const isActive = group.id === activeStackId;
@@ -193,19 +222,28 @@ export default function EngineeringBento() {
                       aria-selected={isActive}
                       aria-controls={`stack-panel-${group.id}`}
                       onClick={() => setActiveStackId(group.id)}
-                      className={`relative px-3 sm:px-3.5 py-2.5 sm:py-2 font-mono text-[11px] sm:text-xs border transition-colors text-center ${
+                      className={`relative px-3.5 py-2 min-h-[44px] rounded-xl text-xs font-medium border transition-colors ${
                         isActive
-                          ? "border-ivory bg-ivory text-void font-bold"
-                          : "border-ivory/15 bg-void text-ash hover:text-ivory hover:border-ivory/35"
+                          ? "border-ember text-white font-semibold"
+                          : "border-ivory/12 bg-slatebase text-ash hover:text-ivory hover:border-ivory/25"
                       }`}
                     >
-                      {group.label[language]}
+                      {isActive && (
+                        <motion.span
+                          layoutId="stack-tab-pill"
+                          transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                          className="absolute inset-0 rounded-xl bg-ember"
+                        />
+                      )}
+                      <span className="relative z-10">{group.label[language]}</span>
                     </button>
                   );
                 })}
               </div>
 
-              <p className="text-sm text-ash mb-5 sm:mb-6">{currentStack.description[language]}</p>
+              <p className="text-sm text-ash mb-6 leading-relaxed">
+                {currentStack.description[language]}
+              </p>
 
               <AnimatePresence mode="wait">
                 <motion.div
@@ -216,39 +254,35 @@ export default function EngineeringBento() {
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
-                  transition={{ duration: 0.2 }}
-                  className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3"
+                  transition={{ duration: 0.22, ease: EASE_OUT_EXPO }}
+                  className="grid grid-cols-1 sm:grid-cols-2 gap-3"
                 >
                   {currentStack.items.map((item, idx) => (
-                    <div
+                    <motion.div
                       key={item.name}
-                      className="group border border-ivory/10 hover:border-ember/60 bg-void/70 p-3.5 sm:p-4 flex items-center justify-between gap-3 transition-colors"
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.24, delay: idx * 0.035, ease: EASE_OUT_EXPO }}
+                      whileHover={{ y: -2 }}
+                      className="group rounded-xl border border-ivory/10 hover:border-ember/40 bg-slatebase p-4 flex items-center justify-between gap-3 transition-colors duration-200 hover:shadow-[0_8px_24px_-14px_rgb(37_99_235/0.25)]"
                     >
-                      <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-                        <span className="font-mono text-[11px] text-ember font-semibold shrink-0">
+                      <div className="flex items-center gap-3 min-w-0">
+                        <span className="font-mono text-xs text-emberdeep font-semibold shrink-0">
                           0{idx + 1}
                         </span>
-                        <span className="font-display font-bold text-sm sm:text-base text-ivory group-hover:text-ember transition-colors truncate">
+                        <span className="font-display font-bold text-sm sm:text-base text-ivory group-hover:text-emberdeep transition-colors truncate">
                           {item.name}
                         </span>
                       </div>
-                      <span className="font-mono text-[10px] sm:text-[11px] text-ash text-right shrink-0">
-                        {item.role}
-                      </span>
-                    </div>
+                      <span className="text-xs text-ash text-right shrink-0">{item.role}</span>
+                    </motion.div>
                   ))}
                 </motion.div>
               </AnimatePresence>
             </div>
-
-            <div className="mt-8 pt-5 border-t border-ivory/10 flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] text-ash">
-              <span>WORKFLOW: GIT COLLABORATIVE · AGILE · CLEAN CODE</span>
-              <span className="text-volt font-semibold">RBAC · RESTFUL · ASGI</span>
-            </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>
   );
 }
-

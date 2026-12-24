@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 
-export type Theme = "dark" | "light";
+export type Theme = "light" | "dark";
 
 interface ThemeContextProps {
   theme: Theme;
@@ -8,22 +8,19 @@ interface ThemeContextProps {
   toggleTheme: () => void;
 }
 
-const STORAGE_KEY = "portfolio-v2-theme";
+const STORAGE_KEY = "portfolio-theme-alabaster";
 
 const ThemeContext = createContext<ThemeContextProps | undefined>(undefined);
 
 function getInitialTheme(): Theme {
-  if (typeof window === "undefined") return "dark";
+  if (typeof window === "undefined") return "light";
   try {
     const saved = window.localStorage.getItem(STORAGE_KEY);
-    if (saved === "light" || saved === "dark") return saved;
-    if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) {
-      return "light";
-    }
+    if (saved === "dark" || saved === "light") return saved;
   } catch {
     // Ignore storage access errors
   }
-  return "dark";
+  return "light";
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
@@ -31,8 +28,8 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const root = document.documentElement;
-    root.classList.toggle("dark", theme === "dark");
     root.classList.toggle("light", theme === "light");
+    root.classList.toggle("dark", theme === "dark");
     root.style.colorScheme = theme;
 
     try {
@@ -43,12 +40,12 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute("content", theme === "dark" ? "#0B0C0E" : "#F3EFE7");
+      metaTheme.setAttribute("content", theme === "dark" ? "#090D16" : "#FFFFFF");
     }
   }, [theme]);
 
   const toggleTheme = () => {
-    setTheme((prev) => (prev === "dark" ? "light" : "dark"));
+    setTheme((prev) => (prev === "light" ? "dark" : "light"));
   };
 
   return (
@@ -65,4 +62,3 @@ export function useTheme() {
   }
   return context;
 }
-

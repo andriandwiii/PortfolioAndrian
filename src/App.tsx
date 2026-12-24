@@ -9,6 +9,7 @@ import EngineeringBento from "./components/EngineeringBento";
 import JourneyChronicle from "./components/JourneyChronicle";
 import CredentialsVault from "./components/CredentialsVault";
 import ContactStudio from "./components/ContactStudio";
+import FooterBar from "./components/FooterBar";
 import CaseStudyDrawer from "./components/CaseStudyDrawer";
 import ResumeModal from "./components/ResumeModal";
 import ImageLightbox from "./components/ImageLightbox";
@@ -26,10 +27,7 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-void text-ivory transition-colors duration-300">
-        <Masthead
-          onOpenResume={() => setResumeOpen(true)}
-          onOpenCaseStudy={setActiveCaseStudy}
-        />
+        <Masthead onOpenResume={() => setResumeOpen(true)} />
 
         <main>
           <AtelierHero
@@ -47,9 +45,11 @@ export default function App() {
           <JourneyChronicle onInspectImage={setLightboxImage} />
 
           <CredentialsVault onInspectImage={setLightboxImage} />
+
+          <ContactStudio onOpenResume={() => setResumeOpen(true)} />
         </main>
 
-        <ContactStudio />
+        <FooterBar />
 
         <CaseStudyDrawer
           projectId={activeCaseStudy}
@@ -66,26 +66,28 @@ export default function App() {
           position="bottom-right"
           toastOptions={{
             style: {
-              background: isDark ? "#131519" : "#EAE4D8",
-              color: isDark ? "#F3EFE7" : "#121316",
-              borderRadius: "0px",
+              background: isDark ? "#0F172A" : "#FFFFFF",
+              color: isDark ? "#F8FAFC" : "#0F172A",
+              borderRadius: "12px",
               border: isDark
-                ? "1px solid rgba(243, 239, 231, 0.22)"
-                : "1px solid rgba(18, 19, 22, 0.22)",
-              fontFamily: "'JetBrains Mono', monospace",
-              fontSize: "12px",
+                ? "1px solid rgba(248, 250, 252, 0.16)"
+                : "1px solid rgba(15, 23, 42, 0.12)",
+              boxShadow: "0 10px 30px -10px rgba(15, 23, 42, 0.16)",
+              fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
+              fontSize: "13px",
+              fontWeight: 500,
               padding: "12px 16px",
             },
             success: {
               iconTheme: {
-                primary: isDark ? "#D2FA38" : "#3F6B00",
-                secondary: isDark ? "#0B0C0E" : "#F3EFE7",
+                primary: isDark ? "#34D399" : "#047857",
+                secondary: "#FFFFFF",
               },
             },
             error: {
               iconTheme: {
-                primary: isDark ? "#FF4D1C" : "#A82806",
-                secondary: isDark ? "#0B0C0E" : "#F3EFE7",
+                primary: "#DC2626",
+                secondary: "#FFFFFF",
               },
             },
           }}

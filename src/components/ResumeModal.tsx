@@ -50,7 +50,7 @@ export default function ResumeModal({ open, onClose }: ResumeModalProps) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 10 }}
             transition={{ duration: 0.2 }}
-            className="print-only-sheet relative z-10 w-full max-w-[820px] max-h-[92dvh] bg-sheetbg text-sheetink border-2 border-ivory/30 flex flex-col overflow-hidden focus:outline-none"
+            className="print-only-sheet relative z-10 w-full max-w-[820px] max-h-[92dvh] rounded-2xl bg-sheetbg text-sheetink border border-ivory/20 shadow-2xl flex flex-col overflow-hidden focus:outline-none"
           >
             <div className="no-print shrink-0 flex items-center justify-between gap-2 sm:gap-4 px-4 sm:px-5 py-3 bg-slatebase text-ivory border-b border-ivory/15">
               <span className="font-mono text-[11px] sm:text-xs font-bold uppercase tracking-widest text-ash truncate">
@@ -60,7 +60,7 @@ export default function ResumeModal({ open, onClose }: ResumeModalProps) {
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 bg-ember hover:bg-ivory text-void font-mono text-[11px] sm:text-xs font-bold transition-colors"
+                  className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 rounded-lg bg-ember hover:bg-emberdeep text-white text-xs font-semibold transition-colors"
                 >
                   <PrinterIcon className="w-3.5 h-3.5" />
                   <span>{isId ? "Cetak / PDF (ATS)" : "Print / PDF (ATS)"}</span>
@@ -69,7 +69,7 @@ export default function ResumeModal({ open, onClose }: ResumeModalProps) {
                   type="button"
                   onClick={onClose}
                   aria-label={isId ? "Tutup CV" : "Close resume"}
-                  className="p-1.5 border border-ivory/25 hover:border-ember hover:text-ember transition-colors"
+                  className="p-1.5 rounded-lg border border-ivory/20 hover:border-ember hover:text-emberdeep transition-colors"
                 >
                   <CloseIcon className="w-4 h-4" />
                 </button>

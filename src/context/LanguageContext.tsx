@@ -11,27 +11,27 @@ interface LanguageContextProps {
 const translations = {
   id: {
     // Masthead & Command
-    statusAvailable: "TERSEDIA UNTUK KOLABORASI",
-    navIntro: "01 · Profil",
-    navWork: "02 · Karya",
-    navAbout: "03 · Kapabilitas",
-    navJourney: "04 · Kronik",
-    navCredentials: "05 · Kredensial",
-    navContact: "06 · Kontak",
+    statusAvailable: "Tersedia untuk kolaborasi",
+    navIntro: "Profil",
+    navWork: "Karya",
+    navAbout: "Fitur",
+    navJourney: "Kronik",
+    navCredentials: "Kredensial",
+    navContact: "Kontak",
     cmdTrigger: "Navigasi",
     viewResume: "Lihat CV",
     themeLight: "Mode Terang",
     themeDark: "Mode Gelap",
 
     // Hero
-    heroCoord: "MADIUN, ID · 7.6298° S, 111.5239° E",
-    heroBadge: "LULUSAN CUM LAUDE D3 TEKNIK INFORMATIKA UNS · IPK 3,72",
+    heroCoord: "Madiun, Jawa Timur",
+    heroBadge: "Lulusan Cum Laude D3 Teknik Informatika UNS · IPK 3,72",
     heroHeadlinePre: "Merancang",
     heroHeadlineAccent: "Sistem Skalabel",
     heroHeadlineMid: "& Antarmuka",
-    heroHeadlineAccent2: "Cerdas.",
+    heroHeadlineAccent2: "Presisi.",
     heroSub:
-      "Saya Andrian Dwi Saputra, A.Md.Kom., Full-Stack, Mobile, IoT & AI Software Engineer yang membangun layanan backend terstruktur, basis data relasional, serta aplikasi web dan mobile.",
+      "Saya Andrian Dwi Saputra, Full-Stack Web, Mobile, IoT & AI Engineer yang membangun layanan backend terstruktur, basis data relasional, serta aplikasi yang nyaman digunakan.",
     heroCtaWork: "Jelajahi Karya Pilihan",
     heroCtaResume: "Buka CV Interaktif",
     focusTab1: "Full-Stack Web",
@@ -45,7 +45,7 @@ const translations = {
       "Merancang aplikasi mobile React Native dan design system Figma berbasis usability testing nyata.",
 
     // Selected Works
-    workEyebrow: "02 // ARSIP KARYA PILIHAN",
+    workEyebrow: "Karya Pilihan",
     workTitlePre: "Proyek yang dibangun untuk",
     workTitleAccent: "dampak terukur.",
     workAll: "Semua",
@@ -54,26 +54,26 @@ const translations = {
     workOpenStudy: "Baca Studi Kasus",
     workSelectHint: "Pilih proyek di daftar untuk inspeksi detail & metrik.",
 
-    // About & Engineering Bento
-    aboutEyebrow: "03 // DOSSIER & KAPABILITAS",
+    // About & Features
+    aboutEyebrow: "Fitur & Kapabilitas",
     aboutTitlePre: "Mengubah kompleksitas sistem menjadi",
     aboutTitleAccent: "produk siap pakai.",
-    aboutTab1: "01 · Profil",
-    aboutTab2: "02 · Pengalaman",
-    aboutTab3: "03 · Inovasi",
-    aboutTab4: "04 · Kolaborasi",
+    aboutTab1: "Profil",
+    aboutTab2: "Pengalaman",
+    aboutTab3: "Inovasi",
+    aboutTab4: "Kolaborasi",
     aboutStory1:
-      "Lulusan D3 Teknik Informatika Universitas Sebelas Maret (UNS) dengan IPK 3,72/4,00 yang berfokus pada pengembangan perangkat lunak (Fullstack Web & Mobile Development). Memiliki keahlian dalam membangun aplikasi menggunakan React Native, Next.js, dan Tailwind CSS, serta merancang arsitektur backend dan basis data relasional dengan Node.js (Express.js) dan MySQL.",
+      "Lulusan D3 Teknik Informatika Universitas Sebelas Maret (UNS) dengan IPK 3,72/4,00 yang berfokus pada pengembangan perangkat lunak Full-Stack Web & Mobile Development menggunakan React, Next.js, React Native, Tailwind CSS, Node.js (Express.js), dan MySQL.",
     aboutStory2:
-      "Berpengalaman menangani siklus pengembangan sistem secara menyeluruh mulai dari perancangan, pengembangan, deployment, hingga maintenance melalui peran sebagai Fullstack Developer Intern di PT Garapan Indonesia Sukses serta PT Marstech Global dalam membangun sistem informasi akademik (SIAKAD) sekolah.",
+      "Berpengalaman menangani siklus pengembangan sistem secara menyeluruh mulai dari analisis kebutuhan, perancangan ERD, implementasi API, pengujian, deployment, hingga maintenance melalui magang industri di PT Marstech Global (SIAKAD) dan PT Garapan Indonesia Sukses.",
     aboutStory3:
-      "Selain pengalaman industri, saya aktif mengembangkan RINTISKU.ID, platform ERP untuk UMKM yang lolos pendanaan Sebelas Maret Startup Academy (SEMESTA UNS). Saya juga berpengalaman merancang sistem terintegrasi melalui proyek akhir 'Growsafe', yang menggabungkan Mobile App, IoT, dan AI (YOLO) untuk menciptakan solusi inovatif dan aplikatif.",
+      "Mengembangkan RINTISKU.ID, platform ERP untuk 30 pengguna aktif UMKM yang lolos pendanaan Sebelas Maret Startup Academy (SEMESTA UNS), serta merancang sistem IoT + AI GrowSafe untuk Tugas Akhir dengan integrasi ESP32, FastAPI, dan YOLOv11s.",
     aboutStory4:
-      "Terbiasa bekerja dalam lingkungan tim yang kolaboratif dengan pengelolaan version control menggunakan Git, adaptif terhadap teknologi baru, serta berorientasi pada penyediaan solusi digital yang efisien dan terukur bagi kebutuhan perusahaan.",
+      "Terbiasa berkolaborasi dalam tim pengembangan menggunakan Git, melakukan pengujian fungsional bersama mitra sekolah maupun UMKM, serta mengasah kerja sama tim melalui Himpunan Mahasiswa PSDKU UNS.",
     aboutStackTitle: "Matriks Teknologi & Keahlian",
 
     // Journey Chronicle
-    journeyEyebrow: "04 // KRONIK PERJALANAN",
+    journeyEyebrow: "Kronik Perjalanan",
     journeyTitlePre: "Magang industri, akademik,",
     journeyTitleAccent: "& kepemimpinan.",
     filterAll: "Semua Jejak",
@@ -84,21 +84,21 @@ const translations = {
     journeyEvidence: "Dokumentasi Visual (Klik untuk memperbesar)",
 
     // Credentials Vault
-    credEyebrow: "05 // BRANKAS KREDENSIAL",
-    credTitlePre: "Sertifikasi terverifikasi",
-    credTitleAccent: "& kompetensi profesi.",
+    credEyebrow: "Kredensial & Sertifikasi",
+    credTitlePre: "Kompetensi terverifikasi",
+    credTitleAccent: "& lisensi profesi.",
     credSub:
-      "Rekam jejak pencapaian, sertifikasi keahlian, dan pelatihan resmi dari BNSP, Meta, serta University of Glasgow yang memvalidasi kompetensi profesional.",
+      "Sertifikasi resmi dari BNSP, Meta, University of Glasgow, dan penghargaan kerja praktek PT Marstech Global.",
     credInspect: "Inspeksi Kompetensi",
     credVerify: "Verifikasi Kredensial",
     credViewCert: "Lihat Sertifikat",
 
     // Contact Studio
-    contactEyebrow: "06 // KOLABORASI & KONTAK",
+    contactEyebrow: "Kolaborasi & Kontak",
     contactTitlePre: "Mari bangun sistem yang",
     contactTitleAccent: "tangguh bersama.",
     contactSub:
-      "Terbuka untuk peluang Full-Stack Software Engineer, Mobile Developer, maupun kolaborasi proyek sistem web, IoT, dan integrasi AI.",
+      "Terbuka untuk peluang Full-Stack Software Engineer, Mobile Developer, maupun kolaborasi proyek web, IoT, dan integrasi AI.",
     copyEmail: "Salin Email",
     emailCopied: "Alamat email disalin ke clipboard!",
     formName: "Nama Anda",
@@ -108,52 +108,52 @@ const translations = {
     formHint: "Membuka draf email siap kirim ke andriands025@gmail.com",
     localTime: "Waktu Lokal · Madiun (WIB)",
     backToTop: "Kembali ke Atas",
-    rights: "Dirancang & dibangun dari nol.",
+    rights: "Dirancang & dibangun oleh Andrian Dwi Saputra.",
 
     // Case Study Reader
     caseStudyLabel: "STUDI KASUS TEKNIS",
     caseStudyBack: "Tutup Studi Kasus",
     caseStudyPrev: "Proyek Sebelumnya",
     caseStudyNext: "Proyek Berikutnya",
-    caseStudyDocs: "05 · Dokumentasi Visual",
+    caseStudyDocs: "Dokumentasi Visual",
   },
   en: {
     // Masthead & Command
-    statusAvailable: "AVAILABLE FOR OPPORTUNITIES",
-    navIntro: "01 · Intro",
-    navWork: "02 · Work",
-    navAbout: "03 · Capabilities",
-    navJourney: "04 · Chronicle",
-    navCredentials: "05 · Credentials",
-    navContact: "06 · Contact",
+    statusAvailable: "Available for opportunities",
+    navIntro: "Profile",
+    navWork: "Work",
+    navAbout: "Features",
+    navJourney: "Journey",
+    navCredentials: "Credentials",
+    navContact: "Contact",
     cmdTrigger: "Quick Jump",
     viewResume: "View CV",
     themeLight: "Light Mode",
     themeDark: "Dark Mode",
 
     // Hero
-    heroCoord: "MADIUN, ID · 7.6298° S, 111.5239° E",
-    heroBadge: "CUM LAUDE INFORMATICS GRADUATE UNS · 3.72 GPA",
+    heroCoord: "Madiun, East Java",
+    heroBadge: "Cum Laude Informatics Graduate UNS · 3.72 GPA",
     heroHeadlinePre: "Engineering",
     heroHeadlineAccent: "Scalable Systems",
-    heroHeadlineMid: "& Intelligent",
+    heroHeadlineMid: "& Precise",
     heroHeadlineAccent2: "Interfaces.",
     heroSub:
-      "I'm Andrian Dwi Saputra, A.Md.Kom., a Full-Stack, Mobile, IoT & AI Software Engineer building reliable backend APIs, normalized databases, and web/mobile applications.",
+      "I'm Andrian Dwi Saputra, a Full-Stack Web, Mobile, IoT & AI Engineer building structured backend services, normalized databases, and refined web/mobile apps.",
     heroCtaWork: "Explore Selected Work",
     heroCtaResume: "Open Interactive CV",
     focusTab1: "Full-Stack Web",
     focusTab2: "IoT & AI Vision",
     focusTab3: "Mobile & UI/UX",
     focusDesc1:
-      "Built production-grade ERP (Rintisku.id) & Academic Information Systems with Next.js, Express.js, MySQL, and multi-role RBAC.",
+      "Built production ERP (Rintisku.id) & Academic Systems using Next.js, Express.js, MySQL, and multi-role RBAC.",
     focusDesc2:
-      "Bridging ESP32 hardware sensors, async FastAPI services, and YOLOv11s vision models achieving 0.9765 R² accuracy.",
+      "Connecting ESP32 hardware telemetry, async FastAPI services, and YOLOv11s vision models achieving 0.9765 R².",
     focusDesc3:
-      "Crafting React Native cross-platform apps and Figma design systems validated directly with real users.",
+      "Crafting React Native cross-platform interfaces and Figma design systems validated with real users.",
 
     // Selected Works
-    workEyebrow: "02 // SELECTED ARCHIVE",
+    workEyebrow: "Selected Work",
     workTitlePre: "Projects engineered for",
     workTitleAccent: "measurable impact.",
     workAll: "All",
@@ -162,27 +162,27 @@ const translations = {
     workOpenStudy: "Open Case Study",
     workSelectHint: "Select an index entry to inspect architecture & metrics.",
 
-    // About & Engineering Bento
-    aboutEyebrow: "03 // ENGINEERING DOSSIER",
+    // About & Features
+    aboutEyebrow: "Features & Capabilities",
     aboutTitlePre: "Turning systemic complexity into",
     aboutTitleAccent: "resilient software.",
-    aboutTab1: "01 · Profile",
-    aboutTab2: "02 · Experience",
-    aboutTab3: "03 · Innovation",
-    aboutTab4: "04 · Collaboration",
+    aboutTab1: "Profile",
+    aboutTab2: "Experience",
+    aboutTab3: "Innovation",
+    aboutTab4: "Collaboration",
     aboutStory1:
-      "An Informatics Engineering Diploma graduate from Universitas Sebelas Maret (UNS) with a 3.72/4.00 GPA, focused on software development (Fullstack Web & Mobile Development). Skilled in building applications using React Native, Next.js, and Tailwind CSS, as well as designing backend architecture and relational databases with Node.js (Express.js) and MySQL.",
+      "Cum Laude Diploma 3 Informatics Engineering graduate from Universitas Sebelas Maret (UNS) with a 3.72/4.00 GPA focused on Full-Stack Web & Mobile Development with React, Next.js, React Native, Tailwind CSS, Node.js (Express.js), and MySQL.",
     aboutStory2:
-      "Experienced in handling the full system development lifecycle (from design, development, deployment, to maintenance) through roles as a Fullstack Developer Intern at PT Garapan Indonesia Sukses and PT Marstech Global, building school academic information systems (SIAKAD).",
+      "Experienced across the complete software lifecycle including requirements analysis, ERD design, RESTful API implementation, testing, deployment, and maintenance at PT Marstech Global (SIAKAD) and PT Garapan Indonesia Sukses.",
     aboutStory3:
-      "Beyond industry experience, I actively develop RINTISKU.ID, an ERP platform for SMEs that secured funding from the Sebelas Maret Startup Academy (SEMESTA UNS). I am also experienced in designing integrated systems through my final project 'Growsafe', which combines a Mobile App, IoT, and AI (YOLO) to create innovative and applicable solutions.",
+      "Built RINTISKU.ID, an SME ERP serving 30 active users funded by Sebelas Maret Startup Academy (SEMESTA UNS), and engineered GrowSafe as a Diploma final project uniting Mobile, IoT ESP32, FastAPI, and YOLOv11s.",
     aboutStory4:
-      "Accustomed to working in collaborative team environments with version control management using Git, adaptive to new technologies, and oriented toward providing efficient and measurable digital solutions for company needs.",
+      "Accustomed to collaborative Git workflows, end-user acceptance testing alongside schools and SMEs, and teamwork built through Himpunan Mahasiswa PSDKU UNS.",
     aboutStackTitle: "Capabilities & Stack Matrix",
 
     // Journey Chronicle
-    journeyEyebrow: "04 // CAREER CHRONICLE",
-    journeyTitlePre: "Industry internships, education,",
+    journeyEyebrow: "Career Chronicle",
+    journeyTitlePre: "Industry internships, academics,",
     journeyTitleAccent: "& campus leadership.",
     filterAll: "All Entries",
     filterWork: "Internships",
@@ -192,21 +192,21 @@ const translations = {
     journeyEvidence: "Visual Evidence (Click to inspect)",
 
     // Credentials Vault
-    credEyebrow: "05 // CREDENTIALS VAULT",
+    credEyebrow: "Credentials Vault",
     credTitlePre: "Verified licenses",
     credTitleAccent: "& professional training.",
     credSub:
-      "A verified track record of skill certifications and professional training from BNSP, Meta, and the University of Glasgow.",
+      "Official certifications from BNSP, Meta, University of Glasgow, and internship appreciation from PT Marstech Global.",
     credInspect: "Inspect Competencies",
     credVerify: "Verify Online",
     credViewCert: "View Certificate",
 
     // Contact Studio
-    contactEyebrow: "06 // COLLABORATION STUDIO",
+    contactEyebrow: "Contact & Collaboration",
     contactTitlePre: "Let's engineer something",
     contactTitleAccent: "built to last.",
     contactSub:
-      "Open to Full-Stack Software Engineer roles, Mobile Developer opportunities, and web, IoT, or AI-integrated product collaborations.",
+      "Open to Full-Stack Software Engineer roles, Mobile Developer opportunities, and web, IoT, or AI-integrated collaborations.",
     copyEmail: "Copy Email",
     emailCopied: "Email address copied to clipboard!",
     formName: "Your Name",
@@ -216,14 +216,14 @@ const translations = {
     formHint: "Opens a pre-filled draft to andriands025@gmail.com",
     localTime: "Local Time · Madiun (UTC+7)",
     backToTop: "Back to Top",
-    rights: "Designed & engineered from scratch.",
+    rights: "Designed & engineered by Andrian Dwi Saputra.",
 
     // Case Study Reader
     caseStudyLabel: "ENGINEERING CASE STUDY",
     caseStudyBack: "Close Reader",
     caseStudyPrev: "Previous Project",
     caseStudyNext: "Next Project",
-    caseStudyDocs: "05 · Visual Evidence",
+    caseStudyDocs: "Visual Evidence",
   },
 };
 

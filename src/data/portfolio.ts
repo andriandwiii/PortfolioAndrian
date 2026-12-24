@@ -204,13 +204,13 @@ export const projectsData: Record<Language, ProjectItem[]> = {
       role: "Frontend Architect & Designer",
       period: "2026",
       category: "Web Development",
-      tagline: "Arsitektur Editorial Dual-Theme & Dossier Interaktif",
+      tagline: "Arsitektur Alabaster White, Floating Navbar & Dossier Interaktif",
       highlight:
-        "Website portofolio pribadi dengan tema ganda (Dark Obsidian & Light Archival Paper), navigasi Command Palette (⌘K), pembaca studi kasus bertab, dan CV cetak interaktif.",
+        "Website portofolio pribadi dengan tema dominan putih (Alabaster White & Cobalt Blue) beserta mode gelap opsional, navbar floating pill shrink-on-scroll, dan CV ATS interaktif.",
       metrics: [
-        { label: "Tema Visual", value: "Dark & Light" },
+        { label: "Tema Visual", value: "Light & Dark" },
         { label: "Bahasa", value: "ID / EN" },
-        { label: "Navigasi Cepat", value: "⌘K Palette" },
+        { label: "Navigasi", value: "Floating Pill" },
       ],
       tags: ["React", "TypeScript", "Tailwind CSS", "Framer Motion"],
       hasCaseStudy: true,
@@ -313,13 +313,13 @@ export const projectsData: Record<Language, ProjectItem[]> = {
       role: "Frontend Architect & Designer",
       period: "2026",
       category: "Web Development",
-      tagline: "Dual-Theme Editorial Architecture & Dossier System",
+      tagline: "Alabaster White Architecture, Shrink-on-Scroll Nav & Interactive Dossier",
       highlight:
-        "Personal engineering portfolio built around Dark Obsidian & Light Archival Paper themes, featuring instant ⌘K command navigation, split-stage showcase, drawer reader, and printable CV.",
+        "Personal engineering portfolio built with a predominantly white Alabaster & Cobalt Blue system plus an optional dark theme, shrink-on-scroll floating pill navigation, and printable ATS CV.",
       metrics: [
-        { label: "Visual Modes", value: "Dark & Light" },
+        { label: "Visual Modes", value: "Light & Dark" },
         { label: "Localization", value: "ID / EN" },
-        { label: "Quick Jump", value: "⌘K Palette" },
+        { label: "Navigation", value: "Floating Pill" },
       ],
       tags: ["React", "TypeScript", "Tailwind CSS", "Framer Motion"],
       hasCaseStudy: true,
@@ -531,22 +531,22 @@ Menjalankan 3 siklus perbaikan berdasarkan masukan pengujian, mencakup penataan 
 
     portfolio: {
       title: "Personal Portfolio: Arsitektur Editorial & Dual-Theme System",
-      subtitle: "Rancang Ulang UI/UX dengan Swiss Grid, Command Palette & Mode Terang/Gelap",
+      subtitle: "Rancang Ulang UI/UX dengan Floating Pill Navbar & Mode Terang/Gelap",
       sections: {
         problem: `Portofolio sebelumnya memiliki keterbatasan UX seperti scroll-locking pada hero yang memperlambat akses konten, pola akordeon berulang di banyak bagian, dan interaksi proyek yang hanya bekerja saat hover desktop.
 
 Tujuan perancangan ini adalah merombak struktur visual, navigasi, dan pola interaksi agar informasi proyek dan kompetensi dapat diakses cepat di perangkat mobile maupun desktop.`,
 
-        solution: `Seluruh arsitektur UI/UX dibangun ulang dari awal dengan pendekatan **Obsidian & Archival Paper**:
+        solution: `Seluruh arsitektur UI/UX dirancang dengan pendekatan **Alabaster & Cobalt Atelier**:
 
-**1. Sistem Tema Ganda (Mode Gelap & Mode Terang)**
-Menggunakan CSS variables RGB dinamis pada \`tailwind.config.js\` dan \`ThemeContext\` sehingga pengunjung dapat beralih antara *Obsidian Dark* (\`#0B0C0E\`) dan *Daylight Archival Paper* (\`#F3EFE7\`) dengan persistensi \`localStorage\`.
+**1. Tema Dominan Putih & Mode Gelap Opsional**
+Menggunakan CSS variables RGB dinamis pada \`tailwind.config.js\` dan \`ThemeContext\` dengan default putih bersih (\`#FFFFFF\`) beraksen Cobalt Blue (\`#2563EB\`), serta mode gelap opsional (\`#090D16\`) yang tersimpan di \`localStorage\`.
 
-**2. Navigasi Langsung & Command Palette (⌘K)**
-Menggantikan hero pengunci scroll dengan tata letak Swiss Split-Hero, ditemani Masthead persisten dengan indikator progres scroll dan Command Palette (\`Ctrl+K\` / \`⌘K\`).
+**2. Floating Pill Navbar (Desktop) & 5-Slot Bottom Tab Bar (Mobile)**
+Navigasi kapsul terpusat di desktop mengecil menjadi deretan ikon saat halaman di-scroll dan melebar ketika di-hover, sedangkan di mobile menggunakan *bottom tab bar* 5 slot simetris (\`Profil · Karya | ADS | Kronik · Kontak\`) yang menumpuk ke tengah menjadi logo \`ADS\` saat scroll beserta hub pop-up untuk \`Fitur\`, \`Kredensial\`, dan \`CV\`.
 
-**3. Panggung Proyek Terpisah (Split-Stage Showcase)**
-Menghilangkan kartu tersembunyi berbasis hover. Pengunjung dapat memfilter kategori dan langsung memeriksa pratinjau, metrik utama, tautan sumber, serta tombol studi kasus di semua ukuran layar.
+**3. Panggung Proyek Terpisah & Matriks Kapabilitas**
+Menampilkan karya pilihan secara interaktif dengan metrik terukur dan studi kasus slide-over, serta tab narasi profil dan matriks kapabilitas teknik terstruktur di halaman fitur.
 
 **4. Kronik Perjalanan & Brankas Kredensial**
 Menyatukan Magang Industri, Pendidikan, dan Organisasi ke dalam tampilan Master-Detail Chronicle dengan galeri lightbox, serta menyusun sertifikasi dalam kisi kredensial yang dapat diperiksa detail kompetensinya.`,
@@ -564,7 +564,7 @@ Alih-alih mengandalkan file PDF eksternal, dibangun komponen **Interactive Resum
 Memastikan proyek lolos pemeriksaan tipe ketat \`tsc --noEmit\` dan \`vite build\`, menguji seluruh pasangan warna Dark/Light menggunakan \`contrast-check.py\`, serta memverifikasi \`prefers-reduced-motion\`, focus trap dialog, dan sinkronisasi atribut \`lang\`.
 
 **Fase 2: Pengujian Responsif & Alur Interaksi**
-Menguji perpindahan tema terang/gelap, ganti bahasa ID/EN, Command Palette (\`⌘K\`), filter proyek, drawer studi kasus, modal kredensial, lightbox gambar, dan validasi form kontak di viewport mobile hingga desktop.
+Menguji perpindahan tema terang/gelap, ganti bahasa ID/EN, navigasi floating pill shrink-on-scroll, filter proyek, drawer studi kasus, modal kredensial, lightbox gambar, dan validasi form kontak di viewport mobile hingga desktop.
 
 **Fase 3: Integritas Media, Dimensi & Kebersihan Kode**
 Memastikan seluruh media proyek dan dokumentasi memiliki dimensi eksplisit \`width\`/\`height\` untuk mencegah pergeseran layout serta fallback bila gagal dimuat.`,
@@ -772,22 +772,22 @@ Performed 3 design iterations based on feedback, including CTA order adjustments
 
     portfolio: {
       title: "Personal Portfolio: Editorial Architecture & Dual-Theme System",
-      subtitle: "UI/UX Architecture with Swiss Grid, Command Palette & Light/Dark Modes",
+      subtitle: "UI/UX Architecture with Floating Pill Nav & Light/Dark Modes",
       sections: {
         problem: `The previous portfolio relied on scroll-locking on hero entry, repeated accordion lists across sections, and desktop hover reveals that hid project context on touchscreens.
 
 The goal of this build was to replace those blockers with direct keyboard, touch, and mouse navigation while keeping project architecture, credentials, and metrics readable across screens.`,
 
-        solution: `Built around an **Obsidian & Archival Paper** design language:
+        solution: `Built around an **Alabaster & Cobalt Atelier** design language:
 
-**1. Dual-Theme System (Dark Obsidian & Daylight Archival Paper)**
-Powered by dynamic RGB CSS variables inside \`tailwind.config.js\` and \`ThemeContext\`, allowing instant switching between *Obsidian Dark* (\`#0B0C0E\`) and *Daylight Archival Paper* (\`#F3EFE7\`) with \`localStorage\` persistence.
+**1. Pure White Dominant Theme & Optional Dark Mode**
+Powered by dynamic RGB CSS variables inside \`tailwind.config.js\` and \`ThemeContext\`, defaulting to crisp pure white (\`#FFFFFF\`) with Cobalt Blue accents (\`#2563EB\`) and an accessible dark toggle (\`#090D16\`) persisted in \`localStorage\`.
 
-**2. Unblocked Navigation & Command Palette (⌘K)**
-Replaces scroll-trapping animations with a viewport-fitted Swiss split hero, a persistent top utility masthead with scroll progress indicator, and keyboard-first \`Ctrl+K\` / \`⌘K\` quick jumping.
+**2. Floating Pill Navbar (Desktop) & 5-Slot Bottom Tab Bar (Mobile)**
+A centered frosted pill masthead on desktop contracts to icon-only landmarks on scroll and expands on hover, paired on mobile with a 5-slot floating bottom tab bar (\`Profile · Work | ADS | Journey · Contact\`) whose tabs converge symmetrically into the center \`ADS\` emblem on scroll with a quick-access hub for \`Features\`, \`Credentials\`, and \`CV\`.
 
-**3. Split-Stage Project Showcase**
-Replaces hover-masked cards with a tactile master-detail stage where visitors filter categories and inspect mockups, verified metrics, source links, and case studies across screen sizes.
+**3. Split-Stage Project Showcase & Capabilities Matrix**
+Interactive master-detail stage with category filters and case study slide-over reader, paired with chapter-based engineering narratives and filterable stack modules.
 
 **4. Unified Chronicle & Credentials Vault**
 Consolidates work internships, education, and campus leadership into one filterable Master-Detail Chronicle with image lightbox inspection, paired with a dedicated Credentials Vault.`,
@@ -805,7 +805,7 @@ Avoiding fragile external PDF links by building an in-app **Interactive Resume S
 Verified zero TypeScript errors via \`tsc --noEmit\` and production bundling via \`vite build\`, tested Dark/Light contrast pairs with \`contrast-check.py\`, and checked \`prefers-reduced-motion\`, ARIA dialog focus traps, and dynamic \`<html lang>\` synchronization.
 
 **Phase 2: Interactive & Responsive Check**
-Tested theme toggling, ID/EN localization switching, Command Palette (\`⌘K\`), category filters, case study drawer navigation, credentials modal inspection, lightbox zoom, and inline contact form validation across viewports.
+Tested theme toggling, ID/EN localization switching, shrink-on-scroll pill navbar, category filters, case study drawer navigation, credentials modal inspection, lightbox zoom, and inline contact form validation across viewports.
 
 **Phase 3: Media Integrity & Dimension Stability**
 Verified all visual assets declare explicit \`width\`/\`height\` dimensions to prevent layout shift and include error fallback states.`,

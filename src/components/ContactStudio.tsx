@@ -1,64 +1,66 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import toast from "react-hot-toast";
-import { useTheme } from "../context/ThemeContext";
 import { useLanguage } from "../context/LanguageContext";
 import { socialLinks } from "../data/portfolio";
-import {
-  CheckIcon,
-  CopyIcon,
-  GitHubIcon,
-  LinkedInIcon,
-  MailIcon,
-  MoonIcon,
-  SunIcon,
-} from "./Icons";
+import { FileTextIcon, MailIcon } from "./Icons";
 
-export default function ContactStudio() {
+interface ContactStudioProps {
+  onOpenResume: () => void;
+}
+
+const EASE_OUT_EXPO = [0.22, 1, 0.36, 1] as const;
+
+export default function ContactStudio({ onOpenResume }: ContactStudioProps) {
   const { language, t } = useLanguage();
-  const { theme, toggleTheme } = useTheme();
-  const [copied, setCopied] = useState(false);
   const [senderName, setSenderName] = useState("");
-  const [topic, setTopic] = useState("Full-Stack Web");
+  const [topicIndex, setTopicIndex] = useState(0);
   const [message, setMessage] = useState("");
   const [errors, setErrors] = useState<{ name?: string; message?: string }>({});
-  const [wibTime, setWibTime] = useState("");
 
   const topics =
     language === "id"
       ? ["Full-Stack Web", "Mobile App", "IoT & AI", "Peluang Kerja / Magang"]
       : ["Full-Stack Web", "Mobile App", "IoT & AI", "Full-Time / Contract"];
 
-  useEffect(() => {
-    const updateClock = () => {
-      try {
-        const now = new Date();
-        const formatted = new Intl.DateTimeFormat("en-GB", {
-          timeZone: "Asia/Jakarta",
-          hour: "2-digit",
-          minute: "2-digit",
-          second: "2-digit",
-          hour12: false,
-        }).format(now);
-        setWibTime(formatted);
-      } catch {
-        setWibTime("--:--:--");
-      }
-    };
-    updateClock();
-    const timer = setInterval(updateClock, 1000);
-    return () => clearInterval(timer);
-  }, []);
+  const focusScopes =
+    language === "id"
+      ? [
+          {
+            code: "01",
+            title: "Aplikasi Web & ERP",
+            detail: "Next.js, Express.js, MySQL, dan autentikasi RBAC.",
+          },
+          {
+            code: "02",
+            title: "Aplikasi Mobile Lintas Platform",
+            detail: "React Native beserta sistem komponen Figma.",
+          },
+          {
+            code: "03",
+            title: "Telemetri IoT & Visi AI",
+            detail: "Integrasi ESP32, FastAPI asinkron, dan deteksi YOLOv11s.",
+          },
+        ]
+      : [
+          {
+            code: "01",
+            title: "Web Platforms & ERP",
+            detail: "Next.js, Express.js, MySQL, and multi-role RBAC.",
+          },
+          {
+            code: "02",
+            title: "Cross-Platform Mobile",
+            detail: "React Native paired with Figma component systems.",
+          },
+          {
+            code: "03",
+            title: "IoT Telemetry & AI Vision",
+            detail: "ESP32 hardware sensors, async FastAPI, and YOLOv11s.",
+          },
+        ];
 
-  const handleCopyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(socialLinks.email);
-      setCopied(true);
-      toast.success(t("emailCopied"));
-      setTimeout(() => setCopied(false), 2400);
-    } catch {
-      toast.error(socialLinks.email);
-    }
-  };
+  const activeTopic = topics[topicIndex] ?? topics[0];
 
   const handleComposeSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -83,9 +85,11 @@ export default function ContactStudio() {
     }
     setErrors({});
 
-    const subject = encodeURIComponent(`[Portfolio · ${topic}] Inquiry from ${senderName.trim()}`);
+    const subject = encodeURIComponent(
+      `[Portfolio · ${activeTopic}] Inquiry from ${senderName.trim()}`
+    );
     const body = encodeURIComponent(
-      `Halo Andrian,\n\nNama: ${senderName.trim()}\nTopik: ${topic}\n\nPesan:\n${message.trim()}\n`
+      `Halo Andrian,\n\nNama: ${senderName.trim()}\nTopik: ${activeTopic}\n\nPesan:\n${message.trim()}\n`
     );
 
     window.location.href = `mailto:${socialLinks.email}?subject=${subject}&body=${body}`;
@@ -96,121 +100,99 @@ export default function ContactStudio() {
     );
   };
 
-  const socialCards = [
-    {
-      name: "LinkedIn",
-      handle: "andrian-dwi-0250a3407",
-      href: socialLinks.linkedin,
-      icon: <LinkedInIcon className="w-4 h-4" />,
-    },
-    {
-      name: "GitHub",
-      handle: "@andriandwiii",
-      href: socialLinks.github,
-      icon: <GitHubIcon className="w-4 h-4" />,
-    },
-    {
-      name: "Email",
-      handle: socialLinks.email,
-      href: `mailto:${socialLinks.email}`,
-      icon: <MailIcon className="w-4 h-4" />,
-    },
-  ];
-
   return (
-    <footer
+    <section
       id="contact"
-      className="no-print w-full pt-14 sm:pt-20 md:pt-28 pb-8 sm:pb-10 bg-void bg-atelier-grid text-ivory"
+      className="w-full pt-16 pb-14 sm:pt-20 sm:pb-16 bg-cobalt-blueprint bg-texture-noise text-white transition-colors duration-300"
     >
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 pb-12 sm:pb-16 border-b border-ivory/15">
-          <div className="lg:col-span-6 flex flex-col justify-between">
+      <div className="relative z-10 max-w-[1320px] mx-auto px-4 sm:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          {/* Left Column: Collaboration Intro, Service Scope & Quick CV Action on Deep Cobalt Canvas */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.5, ease: EASE_OUT_EXPO }}
+            className="lg:col-span-5 flex flex-col"
+          >
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-blue-50 mb-2.5">
+              {t("contactEyebrow")}
+            </p>
+            <h2 className="font-display font-bold text-3xl sm:text-4xl lg:text-[42px] tracking-[-0.03em] text-white leading-[1.1] mb-4">
+              {t("contactTitlePre")}{" "}
+              <span className="font-serif italic font-normal text-blue-100">
+                {t("contactTitleAccent")}
+              </span>
+            </h2>
+            <p className="text-sm sm:text-base text-blue-50 leading-relaxed mb-6">
+              {t("contactSub")}
+            </p>
+
+            {/* Availability & Engineering Scope Summary inside Sapphire Surface */}
+            <div className="rounded-2xl bg-[#0F276D]/55 border border-white/20 p-5 sm:p-6 mb-6">
+              <div className="flex flex-wrap items-center gap-2 pb-4 mb-4 border-b border-white/20 text-xs">
+                <span className="w-2 h-2 rounded-full bg-emerald-300 shrink-0" aria-hidden="true" />
+                <span className="font-semibold text-white">{t("statusAvailable")}</span>
+                <span className="text-blue-200/70" aria-hidden="true">/</span>
+                <span className="text-blue-50">{t("heroCoord")}</span>
+              </div>
+
+              <ul className="space-y-3.5">
+                {focusScopes.map((item, idx) => (
+                  <motion.li
+                    key={item.code}
+                    initial={{ opacity: 0, x: -10 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true, amount: "some" }}
+                    transition={{ duration: 0.35, delay: 0.06 + idx * 0.06, ease: EASE_OUT_EXPO }}
+                    className="flex items-start gap-3 hover:translate-x-1 transition-transform duration-200"
+                  >
+                    <span className="font-mono text-[11px] font-semibold text-blue-100 pt-0.5 shrink-0">
+                      {item.code}
+                    </span>
+                    <div>
+                      <p className="text-xs sm:text-[13px] font-semibold text-white leading-snug">
+                        {item.title}
+                      </p>
+                      <p className="text-xs text-blue-50/90 leading-relaxed mt-0.5">{item.detail}</p>
+                    </div>
+                  </motion.li>
+                ))}
+              </ul>
+            </div>
+
             <div>
-              <p className="font-mono text-xs uppercase tracking-[0.16em] text-ember font-semibold mb-3">
-                {t("contactEyebrow")}
-              </p>
-              <h2 className="font-display font-extrabold text-3xl sm:text-5xl tracking-[-0.03em] leading-[1.05] text-ivory mb-5">
-                {t("contactTitlePre")}{" "}
-                <span className="font-serif italic font-normal text-ember">
-                  {t("contactTitleAccent")}
-                </span>
-              </h2>
-              <p className="text-base text-ash leading-relaxed max-w-xl mb-8">
-                {t("contactSub")}
-              </p>
+              <motion.button
+                type="button"
+                onClick={onOpenResume}
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.97 }}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-xl bg-white hover:bg-blue-50 text-[#1E40AF] text-xs sm:text-sm font-semibold shadow-sm transition-colors"
+              >
+                <FileTextIcon className="w-4 h-4 text-[#1E40AF]" />
+                <span>{t("heroCtaResume")}</span>
+              </motion.button>
+            </div>
+          </motion.div>
 
-              <div className="border border-ivory/20 bg-slatebase p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10">
-                <div>
-                  <p className="font-mono text-[10px] uppercase tracking-widest text-ash">
-                    DIRECT DISPATCH
-                  </p>
-                  <p className="font-mono text-sm sm:text-base text-ivory font-semibold mt-0.5">
-                    {socialLinks.email}
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={handleCopyEmail}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-ember hover:bg-ivory text-void font-mono text-xs font-bold uppercase tracking-wider transition-colors shrink-0"
-                >
-                  {copied ? (
-                    <>
-                      <CheckIcon className="w-3.5 h-3.5" />
-                      <span>COPIED</span>
-                    </>
-                  ) : (
-                    <>
-                      <CopyIcon className="w-3.5 h-3.5" />
-                      <span>{t("copyEmail")}</span>
-                    </>
-                  )}
-                </button>
-              </div>
+          {/* Right Column: Elevated Quick Brief Composer Card */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.5, delay: 0.06, ease: EASE_OUT_EXPO }}
+            className="lg:col-span-7 rounded-2xl bg-paperlight text-ivory border border-white/25 shadow-[0_24px_60px_-20px_rgb(15_23_42/0.45)] p-5 sm:p-8"
+          >
+            <div className="flex items-center justify-between gap-4 pb-4 mb-5 border-b border-ivory/10">
+              <span className="text-xs font-semibold uppercase tracking-[0.12em] text-ivory">
+                QUICK BRIEF COMPOSER
+              </span>
+              <span className="font-mono text-[11px] font-medium text-ash">MAILTO DRAFT</span>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-              {socialCards.map((item) => (
-                <a
-                  key={item.name}
-                  href={item.href}
-                  target={item.href.startsWith("mailto:") ? undefined : "_blank"}
-                  rel={item.href.startsWith("mailto:") ? undefined : "noreferrer"}
-                  className="group border border-ivory/15 hover:border-ember bg-slatebase/70 p-3.5 flex items-center justify-between gap-2 transition-colors"
-                >
-                  <div className="min-w-0">
-                    <p className="font-display font-bold text-sm text-ivory group-hover:text-ember transition-colors">
-                      {item.name}
-                    </p>
-                    <p className="font-mono text-[10px] text-ash truncate mt-0.5">
-                      {item.handle}
-                    </p>
-                  </div>
-                  <span className="text-ash group-hover:text-ember transition-colors shrink-0">
-                    {item.icon}
-                  </span>
-                </a>
-              ))}
-            </div>
-          </div>
-
-          <div className="lg:col-span-6">
-            <form
-              noValidate
-              onSubmit={handleComposeSubmit}
-              className="border border-ivory/15 bg-slatebase p-4 sm:p-8 space-y-5"
-            >
-              <div className="flex items-center justify-between pb-4 border-b border-ivory/10">
-                <span className="font-mono text-xs uppercase tracking-[0.16em] text-ivory font-semibold">
-                  QUICK BRIEF COMPOSER
-                </span>
-                <span className="font-mono text-[10px] text-ash uppercase">MAILTO DRAFT</span>
-              </div>
-
+            <form noValidate onSubmit={handleComposeSubmit} className="space-y-4">
               <div>
-                <label
-                  htmlFor="contact-name"
-                  className="block font-mono text-[11px] uppercase tracking-wider text-ash mb-2"
-                >
+                <label htmlFor="contact-name" className="block text-xs font-semibold text-ash mb-1.5">
                   {t("formName")}
                 </label>
                 <input
@@ -227,48 +209,63 @@ export default function ContactStudio() {
                     }
                   }}
                   placeholder={language === "id" ? "Contoh: Budi Santoso" : "e.g. Alex Morgan"}
-                  className={`w-full px-4 py-3 bg-void border focus:border-ember text-sm text-ivory placeholder:text-ash focus:outline-none transition-colors ${
-                    errors.name ? "border-ember" : "border-ivory/20"
+                  className={`w-full px-4 py-3 rounded-xl bg-slatebase border focus:border-ember text-sm text-ivory placeholder:text-ash focus:outline-none transition-colors ${
+                    errors.name ? "border-red-600" : "border-ivory/15"
                   }`}
                 />
-                {errors.name && (
-                  <p id="contact-name-error" role="alert" className="font-mono text-xs text-ember font-semibold mt-1.5">
-                    {errors.name}
-                  </p>
-                )}
+                <AnimatePresence>
+                  {errors.name && (
+                    <motion.p
+                      id="contact-name-error"
+                      role="alert"
+                      initial={{ opacity: 0, y: -4 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -4 }}
+                      transition={{ duration: 0.18 }}
+                      className="text-xs text-red-600 dark:text-red-400 font-semibold mt-1.5"
+                    >
+                      {errors.name}
+                    </motion.p>
+                  )}
+                </AnimatePresence>
               </div>
 
               <div>
-                <span id="contact-topic-label" className="block font-mono text-[11px] uppercase tracking-wider text-ash mb-2">
+                <span id="contact-topic-label" className="block text-xs font-semibold text-ash mb-1.5">
                   {t("formTopic")}
                 </span>
                 <div role="group" aria-labelledby="contact-topic-label" className="flex flex-wrap gap-2">
-                  {topics.map((item) => {
-                    const active = topic === item;
+                  {topics.map((item, idx) => {
+                    const active = topicIndex === idx;
                     return (
-                      <button
+                      <motion.button
                         key={item}
                         type="button"
                         aria-pressed={active}
-                        onClick={() => setTopic(item)}
-                        className={`px-3 py-1.5 font-mono text-xs border transition-colors ${
+                        onClick={() => setTopicIndex(idx)}
+                        whileTap={{ scale: 0.96 }}
+                        className={`relative px-3.5 py-2.5 min-h-[44px] rounded-xl text-xs font-medium border transition-colors ${
                           active
-                            ? "border-ember bg-ember text-void font-bold"
-                            : "border-ivory/15 bg-void text-ash hover:text-ivory"
+                            ? "border-ember text-white font-semibold"
+                            : "border-ivory/15 bg-slatebase text-ash hover:text-ivory"
                         }`}
                       >
-                        {item}
-                      </button>
+                        {active && (
+                          <motion.span
+                            layoutId="contact-topic-pill"
+                            transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                            className="absolute inset-0 rounded-xl bg-ember"
+                          />
+                        )}
+                        <span className="relative z-10">{item}</span>
+                      </motion.button>
                     );
                   })}
                 </div>
               </div>
 
               <div>
-                <label
-                  htmlFor="contact-msg"
-                  className="block font-mono text-[11px] uppercase tracking-wider text-ash mb-2"
-                >
+                <label htmlFor="contact-msg" className="block text-xs font-semibold text-ash mb-1.5">
                   {t("formMessage")}
                 </label>
                 <textarea
@@ -289,67 +286,43 @@ export default function ContactStudio() {
                       ? "Ceritakan proyek, peran, atau kebutuhan sistem Anda..."
                       : "Tell me about your project, role, or engineering needs..."
                   }
-                  className={`w-full px-4 py-3 bg-void border focus:border-ember text-sm text-ivory placeholder:text-ash focus:outline-none resize-none transition-colors ${
-                    errors.message ? "border-ember" : "border-ivory/20"
+                  className={`w-full px-4 py-3 rounded-xl bg-slatebase border focus:border-ember text-sm text-ivory placeholder:text-ash focus:outline-none resize-none transition-colors ${
+                    errors.message ? "border-red-600" : "border-ivory/15"
                   }`}
                 />
-                {errors.message && (
-                  <p id="contact-msg-error" role="alert" className="font-mono text-xs text-ember font-semibold mt-1.5">
-                    {errors.message}
-                  </p>
-                )}
+                <AnimatePresence>
+                  {errors.message && (
+                    <motion.p
+                      id="contact-msg-error"
+                      role="alert"
+                      initial={{ opacity: 0, y: -4 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -4 }}
+                      transition={{ duration: 0.18 }}
+                      className="text-xs text-red-600 dark:text-red-400 font-semibold mt-1.5"
+                    >
+                      {errors.message}
+                    </motion.p>
+                  )}
+                </AnimatePresence>
               </div>
 
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
-                <span className="font-mono text-[11px] text-ash">{t("formHint")}</span>
-                <button
+                <span className="text-xs text-ash">{t("formHint")}</span>
+                <motion.button
                   type="submit"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 bg-ivory hover:bg-ember text-void font-mono text-xs font-bold uppercase tracking-wider transition-colors shrink-0"
+                  whileHover={{ y: -2 }}
+                  whileTap={{ scale: 0.97 }}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[44px] rounded-xl bg-ember hover:bg-emberdeep text-white text-xs font-semibold transition-colors shrink-0"
                 >
                   <MailIcon className="w-4 h-4" />
                   <span>{t("formSend")}</span>
-                </button>
+                </motion.button>
               </div>
             </form>
-          </div>
-        </div>
-
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-ash text-center sm:text-left">
-          <p>
-            © {new Date().getFullYear()} Andrian Dwi Saputra, A.Md.Kom. · {t("rights")}
-          </p>
-
-          <div className="flex flex-wrap items-center justify-center sm:justify-end gap-2.5 sm:gap-5">
-            <span>
-              {t("localTime")}: <strong className="text-ivory tabular-nums">{wibTime}</strong>
-            </span>
-            <button
-              type="button"
-              onClick={toggleTheme}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-ivory/15 hover:border-ember text-ivory hover:text-ember transition-colors"
-            >
-              {theme === "dark" ? (
-                <>
-                  <SunIcon className="w-3.5 h-3.5" />
-                  <span>{t("themeLight")}</span>
-                </>
-              ) : (
-                <>
-                  <MoonIcon className="w-3.5 h-3.5" />
-                  <span>{t("themeDark")}</span>
-                </>
-              )}
-            </button>
-            <a
-              href="#intro"
-              className="px-3 py-1.5 border border-ivory/15 hover:border-ember text-ivory hover:text-ember transition-colors"
-            >
-              ↑ {t("backToTop")}
-            </a>
-          </div>
+          </motion.div>
         </div>
       </div>
-    </footer>
+    </section>
   );
 }
-
