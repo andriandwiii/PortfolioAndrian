@@ -33,6 +33,17 @@
     <script>
       (function () {
         try {
+          if ("scrollRestoration" in window.history) {
+            window.history.scrollRestoration = "manual";
+          }
+          if (window.location.hash) {
+            window.history.replaceState(
+              null,
+              "",
+              window.location.pathname + window.location.search
+            );
+          }
+          window.scrollTo(0, 0);
           var saved = localStorage.getItem("portfolio-theme-alabaster");
           var theme = saved === "dark" || saved === "light" ? saved : "light";
           var root = document.documentElement;

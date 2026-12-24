@@ -10,6 +10,13 @@ interface LanguageContextProps {
 
 const translations = {
   id: {
+    // Intro Overlay
+    introEyebrow: "SELAMAT DATANG",
+    introLoading: "MEMUAT PORTOFOLIO",
+    introSkip: "Lewati Intro",
+    introRole: "Andrian Dwi Saputra · Software Engineer",
+    introHint: "Ketuk ikon stack untuk inspeksi",
+
     // Masthead & Command
     statusAvailable: "Tersedia untuk kolaborasi",
     navIntro: "Profil",
@@ -118,6 +125,13 @@ const translations = {
     caseStudyDocs: "Dokumentasi Visual",
   },
   en: {
+    // Intro Overlay
+    introEyebrow: "WELCOME TO MY",
+    introLoading: "LOADING PORTFOLIO",
+    introSkip: "Skip Intro",
+    introRole: "Andrian Dwi Saputra · Software Engineer",
+    introHint: "Tap stack tiles to inspect",
+
     // Masthead & Command
     statusAvailable: "Available for opportunities",
     navIntro: "Profile",

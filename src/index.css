@@ -246,7 +246,7 @@ html.dark .bg-cobalt-blueprint {
 
   body.printing-resume main,
   body.printing-resume footer,
-  body.printing-resume header {
+  body.printing-resume header:not(.ats-resume-header) {
     display: none !important;
   }
 

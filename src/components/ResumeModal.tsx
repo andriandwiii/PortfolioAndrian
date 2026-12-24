@@ -1,9 +1,10 @@
 import { useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import toast from "react-hot-toast";
 import { useLanguage } from "../context/LanguageContext";
 import { useDialogA11y } from "../hooks/useDialogA11y";
 import { socialLinks } from "../data/portfolio";
-import { CloseIcon, PrinterIcon } from "./Icons";
+import { CloseIcon, DownloadIcon } from "./Icons";
 
 interface ResumeModalProps {
   open: boolean;
@@ -14,6 +15,10 @@ export default function ResumeModal({ open, onClose }: ResumeModalProps) {
   const { language } = useLanguage();
   const dialogRef = useRef<HTMLDivElement>(null);
   const isId = language === "id";
+  const pdfFileName = isId
+    ? "Andrian Dwi Saputra · Full-Stack ID.pdf"
+    : "Andrian Dwi Saputra · Full-Stack.pdf";
+  const pdfHref = encodeURI(`/cv/${pdfFileName}`);
 
   useDialogA11y({
     open,
@@ -57,19 +62,25 @@ export default function ResumeModal({ open, onClose }: ResumeModalProps) {
                 ATS CV · ANDRIAN DWI SAPUTRA
               </span>
               <div className="flex items-center gap-2 shrink-0">
-                <button
-                  type="button"
-                  onClick={() => window.print()}
-                  className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 rounded-lg bg-ember hover:bg-emberdeep text-white text-xs font-semibold transition-colors"
+                <a
+                  href={pdfHref}
+                  download={pdfFileName}
+                  data-resume-download="true"
+                  onClick={() =>
+                    toast.success(
+                      isId ? "Mengunduh CV ATS (PDF)..." : "Downloading ATS CV (PDF)..."
+                    )
+                  }
+                  className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 min-h-[38px] rounded-lg bg-ember hover:bg-emberdeep text-white text-xs font-semibold transition-colors"
                 >
-                  <PrinterIcon className="w-3.5 h-3.5" />
-                  <span>{isId ? "Cetak / PDF (ATS)" : "Print / PDF (ATS)"}</span>
-                </button>
+                  <DownloadIcon className="w-3.5 h-3.5" />
+                  <span>{isId ? "Unduh CV (PDF)" : "Download CV (PDF)"}</span>
+                </a>
                 <button
                   type="button"
                   onClick={onClose}
                   aria-label={isId ? "Tutup CV" : "Close resume"}
-                  className="p-1.5 rounded-lg border border-ivory/20 hover:border-ember hover:text-emberdeep transition-colors"
+                  className="p-1.5 min-h-[38px] min-w-[38px] inline-flex items-center justify-center rounded-lg border border-ivory/20 hover:border-ember hover:text-emberdeep transition-colors"
                 >
                   <CloseIcon className="w-4 h-4" />
                 </button>
@@ -78,17 +89,17 @@ export default function ResumeModal({ open, onClose }: ResumeModalProps) {
 
             <div
               style={{ fontFamily: "'Times New Roman', Times, Georgia, serif" }}
-              className="print-only-scroll flex-1 overflow-y-auto px-6 py-6 sm:px-11 sm:py-9 text-[15px] print:text-[10.5pt] leading-[1.55] print:leading-[1.35] text-sheetink space-y-4 print:space-y-2.5 antialiased"
+              className="print-only-scroll flex-1 overflow-y-auto px-6 py-6 sm:px-11 sm:py-9 text-[15px] print:text-[10pt] leading-[1.55] print:leading-[1.32] text-sheetink space-y-4 print:space-y-2 antialiased"
             >
               {/* ATS Header */}
-              <header className="border-b-2 border-sheetink pb-2.5 text-center">
+              <header className="ats-resume-header border-b-2 border-sheetink pb-2.5 print:pb-2 text-center">
                 <h2
                   id="resume-modal-title"
-                  className="text-[26px] sm:text-[32px] print:text-[22pt] font-bold tracking-[0.02em] text-sheetink leading-tight"
+                  className="text-[26px] sm:text-[32px] print:text-[21pt] font-bold tracking-[0.02em] text-sheetink leading-tight"
                 >
                   ANDRIAN DWI SAPUTRA
                 </h2>
-                <p className="text-[13px] print:text-[9.5pt] text-sheetmuted mt-1 leading-snug">
+                <p className="text-[13px] print:text-[9pt] text-sheetmuted mt-1 print:mt-0.5 leading-snug">
                   Madiun, Jawa Timur, Indonesia | {socialLinks.email} | github.com/andriandwiii | linkedin.com/in/andrian-dwi-0250a3407
                 </p>
               </header>

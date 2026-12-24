@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { MotionConfig } from "framer-motion";
+import { AnimatePresence, MotionConfig } from "framer-motion";
 import { Toaster } from "react-hot-toast";
 import { useTheme } from "./context/ThemeContext";
+import AtelierIntro from "./components/AtelierIntro";
 import Masthead from "./components/Masthead";
 import AtelierHero from "./components/AtelierHero";
 import SelectedWorks from "./components/SelectedWorks";
@@ -16,6 +17,7 @@ import ImageLightbox from "./components/ImageLightbox";
 
 export default function App() {
   const { theme } = useTheme();
+  const [introDone, setIntroDone] = useState(false);
   const [activeCaseStudy, setActiveCaseStudy] = useState<string | null>(null);
   const [resumeOpen, setResumeOpen] = useState(false);
   const [lightboxImage, setLightboxImage] = useState<{ src: string; caption: string } | null>(
@@ -27,6 +29,10 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-void text-ivory transition-colors duration-300">
+        <AnimatePresence>
+          {!introDone && <AtelierIntro onComplete={() => setIntroDone(true)} />}
+        </AnimatePresence>
+
         <Masthead onOpenResume={() => setResumeOpen(true)} />
 
         <main>

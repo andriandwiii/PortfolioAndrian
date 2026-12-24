@@ -32,6 +32,24 @@ export default function Masthead({ onOpenResume }: MastheadProps) {
   const [mobileExpanded, setMobileExpanded] = useState(false);
   const [mobileHubOpen, setMobileHubOpen] = useState(false);
   const mobileDockRef = useRef<HTMLDivElement>(null);
+  const lastInputTabRef = useRef(false);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Tab") {
+        lastInputTabRef.current = true;
+      }
+    };
+    const onPointerDown = () => {
+      lastInputTabRef.current = false;
+    };
+    window.addEventListener("keydown", onKeyDown, true);
+    window.addEventListener("pointerdown", onPointerDown, true);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown, true);
+      window.removeEventListener("pointerdown", onPointerDown, true);
+    };
+  }, []);
 
   const { scrollYProgress } = useScroll();
   const readingProgress = useSpring(scrollYProgress, {
@@ -171,7 +189,15 @@ export default function Masthead({ onOpenResume }: MastheadProps) {
           layout
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
-          onFocusCapture={() => setIsFocused(true)}
+          onFocusCapture={(e) => {
+            if (
+              lastInputTabRef.current &&
+              e.target instanceof HTMLElement &&
+              e.target.matches(":focus-visible")
+            ) {
+              setIsFocused(true);
+            }
+          }}
           onBlurCapture={(e) => {
             if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
               setIsFocused(false);
@@ -334,7 +360,11 @@ export default function Masthead({ onOpenResume }: MastheadProps) {
 
             <button
               type="button"
-              onClick={onOpenResume}
+              onClick={() => {
+                setIsHovered(false);
+                setIsFocused(false);
+                onOpenResume();
+              }}
               aria-label={t("viewResume")}
               title={t("viewResume")}
               className={`inline-flex items-center justify-center rounded-full bg-ember hover:bg-emberdeep text-white text-xs font-semibold transition-all duration-300 shrink-0 ${
@@ -385,7 +415,11 @@ export default function Masthead({ onOpenResume }: MastheadProps) {
 
             <button
               type="button"
-              onClick={onOpenResume}
+              onClick={() => {
+                setIsHovered(false);
+                setIsFocused(false);
+                onOpenResume();
+              }}
               aria-label={t("viewResume")}
               className="h-11 px-3.5 rounded-full bg-ember hover:bg-emberdeep text-white text-xs font-semibold inline-flex items-center gap-1.5 shadow-sm transition-colors"
             >
