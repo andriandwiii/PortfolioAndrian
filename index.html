@@ -27,6 +27,7 @@
     />
     <meta property="twitter:image" content="/img/profile.webp" />
 
+    <meta name="color-scheme" content="light" />
     <meta name="theme-color" content="#FFFFFF" />
     <title>Andrian Dwi Saputra · Full-Stack &amp; AI Engineer</title>
 
@@ -50,6 +51,14 @@
           root.classList.toggle("dark", theme === "dark");
           root.classList.toggle("light", theme === "light");
           root.style.colorScheme = theme;
+          var colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
+          if (colorSchemeMeta) {
+            colorSchemeMeta.setAttribute("content", theme);
+          }
+          var themeColorMeta = document.querySelector('meta[name="theme-color"]');
+          if (themeColorMeta) {
+            themeColorMeta.setAttribute("content", theme === "dark" ? "#090D16" : "#FFFFFF");
+          }
         } catch (e) {}
       })();
     </script>

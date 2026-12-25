@@ -355,7 +355,7 @@ export default function CaseStudyDrawer({
         <PresenceOverlay
           key="case-study-overlay"
           className="no-print fixed inset-0 z-[200] flex justify-end"
-          backdropClassName="fixed inset-0 bg-slate-950/70 lg:backdrop-blur-sm"
+          backdropClassName="fixed inset-0 bg-void lg:bg-slate-950/70 lg:backdrop-blur-sm"
           backdropTransitionDuration={0.25}
           onDismiss={onClose}
         >
@@ -370,7 +370,7 @@ export default function CaseStudyDrawer({
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ duration: 0.36, ease: EASE_OUT_EXPO }}
-            className="relative z-10 w-full max-w-5xl h-[100dvh] bg-void text-ivory border-l border-ivory/15 shadow-2xl flex flex-col focus:outline-none"
+            className="relative z-10 w-full max-w-5xl h-full bg-void text-ivory border-l border-ivory/15 shadow-2xl flex flex-col focus:outline-none"
           >
             <div className="shrink-0 flex items-center justify-between gap-3 px-4 sm:px-8 py-3 sm:py-3.5 border-b border-ivory/12 bg-slatebase">
               <div className="flex items-center gap-2.5 font-mono text-xs min-w-0">

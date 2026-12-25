@@ -38,9 +38,15 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       // Ignore storage access errors
     }
 
+    const metaColorScheme = document.querySelector('meta[name="color-scheme"]');
+    if (metaColorScheme) {
+      metaColorScheme.setAttribute("content", theme);
+    }
+
+    const themeColor = theme === "dark" ? "#090D16" : "#FFFFFF";
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute("content", theme === "dark" ? "#090D16" : "#FFFFFF");
+      metaTheme.setAttribute("content", themeColor);
     }
   }, [theme]);
 

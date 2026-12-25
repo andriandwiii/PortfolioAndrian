@@ -183,7 +183,7 @@ export default function Masthead({ onOpenResume }: MastheadProps) {
       />
 
       {/* Desktop: Fixed Centered Floating Pill · Mobile: Static Non-Sticky Top Brand & Utility Bar */}
-      <header className="no-print relative lg:fixed lg:top-4 lg:inset-x-0 z-50 flex flex-col items-center px-4 sm:px-6 border-b border-ivory/10 lg:border-b-0 bg-void/95 lg:bg-transparent lg:pointer-events-none">
+      <header className="no-print relative lg:fixed lg:top-4 lg:inset-x-0 z-50 flex flex-col items-center px-4 sm:px-6 border-b border-ivory/10 lg:border-b-0 bg-void lg:bg-transparent lg:pointer-events-none">
         {/* Desktop Floating Pill Navbar (Shrink on Scroll + Expand on Hover/Focus) */}
         <motion.div
           layout
