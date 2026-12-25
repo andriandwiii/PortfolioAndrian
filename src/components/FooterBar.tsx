@@ -91,13 +91,13 @@ export default function FooterBar() {
   ];
 
   return (
-    <footer className="no-print w-full bg-slatebase bg-texture-dots bg-texture-noise pt-8 sm:pt-12 pb-28 lg:pb-14 px-4 sm:px-8 border-t border-ivory/10">
+    <footer className="no-print w-full bg-slatebase bg-texture-dots bg-texture-noise pt-8 sm:pt-12 pb-28 lg:pb-14 px-4 sm:px-8 border-t border-ivory/10 overflow-x-clip">
       <div className="relative z-10 max-w-[1320px] mx-auto">
         <motion.div
-          initial={{ opacity: 0, y: 24, scale: 0.985 }}
-          whileInView={{ opacity: 1, y: 0, scale: 1 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.6, ease: EASE_OUT_EXPO }}
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: "some" }}
+          transition={{ duration: 0.5, ease: EASE_OUT_EXPO }}
           className="rounded-[28px] bg-paperlight border border-ivory/10 shadow-md lg:shadow-[0_20px_50px_-20px_rgb(15_23_42/0.12)] px-6 py-7 sm:px-10 sm:py-9"
         >
           {/* Top Row: Brand Wordmark, Glide Nav Links, Rounded Square Social Tiles */}

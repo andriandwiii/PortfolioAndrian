@@ -4,12 +4,15 @@ import toast from "react-hot-toast";
 import { useLanguage } from "../context/LanguageContext";
 import { socialLinks } from "../data/portfolio";
 import { FileTextIcon, MailIcon } from "./Icons";
+import {
+  EASE_OUT_EXPO,
+  KineticHeadline,
+  SectionWatermark,
+} from "./ScrollMotion";
 
 interface ContactStudioProps {
   onOpenResume: () => void;
 }
-
-const EASE_OUT_EXPO = [0.22, 1, 0.36, 1] as const;
 
 export default function ContactStudio({ onOpenResume }: ContactStudioProps) {
   const { language, t } = useLanguage();
@@ -103,27 +106,28 @@ export default function ContactStudio({ onOpenResume }: ContactStudioProps) {
   return (
     <section
       id="contact"
-      className="w-full pt-16 pb-14 sm:pt-20 sm:pb-16 bg-cobalt-blueprint bg-texture-noise text-white transition-colors duration-300"
+      className="relative w-full pt-16 pb-14 sm:pt-20 sm:pb-16 bg-cobalt-blueprint bg-texture-noise text-white transition-colors duration-300 overflow-x-clip"
     >
+      <SectionWatermark indexLabel="05" invert />
       <div className="relative z-10 max-w-[1320px] mx-auto px-4 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          {/* Left Column: Collaboration Intro, Service Scope & Quick CV Action on Deep Cobalt Canvas */}
+          {/* Left Column: Collaboration Intro & Service Scope arriving calmly from Left */}
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.5, ease: EASE_OUT_EXPO }}
+            initial={{ opacity: 0, x: -22 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: "some" }}
+            transition={{ duration: 0.48, ease: EASE_OUT_EXPO }}
             className="lg:col-span-5 flex flex-col"
           >
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-blue-50 mb-2.5">
               {t("contactEyebrow")}
             </p>
-            <h2 className="font-display font-bold text-3xl sm:text-4xl lg:text-[42px] tracking-[-0.03em] text-white leading-[1.1] mb-4">
-              {t("contactTitlePre")}{" "}
-              <span className="font-serif italic font-normal text-blue-100">
-                {t("contactTitleAccent")}
-              </span>
-            </h2>
+            <KineticHeadline
+              prefix={t("contactTitlePre")}
+              accent={t("contactTitleAccent")}
+              className="font-display font-bold text-3xl sm:text-4xl lg:text-[42px] tracking-[-0.03em] text-white leading-[1.1] mb-4"
+              accentClassName="font-serif italic font-normal text-blue-100"
+            />
             <p className="text-sm sm:text-base text-blue-50 leading-relaxed mb-6">
               {t("contactSub")}
             </p>
@@ -175,12 +179,12 @@ export default function ContactStudio({ onOpenResume }: ContactStudioProps) {
             </div>
           </motion.div>
 
-          {/* Right Column: Elevated Quick Brief Composer Card */}
+          {/* Right Column: Elevated Quick Brief Composer Card arriving calmly from Right */}
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.5, delay: 0.06, ease: EASE_OUT_EXPO }}
+            initial={{ opacity: 0, x: 22 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: "some" }}
+            transition={{ duration: 0.48, delay: 0.06, ease: EASE_OUT_EXPO }}
             className="lg:col-span-7 rounded-2xl bg-paperlight text-ivory border border-white/25 shadow-lg lg:shadow-[0_24px_60px_-20px_rgb(15_23_42/0.45)] p-5 sm:p-8"
           >
             <div className="flex items-center justify-between gap-4 pb-4 mb-5 border-b border-ivory/10">

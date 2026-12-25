@@ -10,14 +10,13 @@ import {
 import { useLanguage } from "../context/LanguageContext";
 import { socialLinks } from "../data/portfolio";
 import { ArrowRightIcon, ArrowUpRightIcon, FileTextIcon, GitHubIcon, LinkedInIcon } from "./Icons";
+import { EASE_OUT_EXPO, useDesktopScrollMotion } from "./ScrollMotion";
 import PortfolioImage from "./PortfolioImage";
 
 interface AtelierHeroProps {
   onOpenResume: () => void;
   onOpenCaseStudy: (id: string) => void;
 }
-
-const EASE_OUT_EXPO = [0.22, 1, 0.36, 1] as const;
 
 function AnimatedKpiValue({
   target,
@@ -69,23 +68,14 @@ export default function AtelierHero({ onOpenResume, onOpenCaseStudy }: AtelierHe
   const { language, t } = useLanguage();
   const [focusIndex, setFocusIndex] = useState(0);
   const sectionRef = useRef<HTMLElement>(null);
-  const prefersReduced = useReducedMotion();
-  const [isDesktop, setIsDesktop] = useState(false);
-
-  useEffect(() => {
-    const mq = window.matchMedia?.("(min-width: 1024px)");
-    if (!mq) return;
-    const sync = () => setIsDesktop(mq.matches);
-    sync();
-    mq.addEventListener?.("change", sync);
-    return () => mq.removeEventListener?.("change", sync);
-  }, []);
+  const { enableParallax } = useDesktopScrollMotion();
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start start", "end start"],
   });
-  const portraitParallaxY = useTransform(scrollYProgress, [0, 1], [0, -18]);
+  const gridParallaxY = useTransform(scrollYProgress, [0, 1], [0, 28]);
+  const portraitScale = useTransform(scrollYProgress, [0, 1], [1, 1.04]);
 
   const disciplines = [
     {
@@ -135,9 +125,10 @@ export default function AtelierHero({ onOpenResume, onOpenCaseStudy }: AtelierHe
       className="relative w-full pt-6 pb-14 sm:pt-10 sm:pb-20 lg:pt-32 lg:pb-24 bg-void bg-texture-noise border-b border-ivory/10 overflow-hidden"
     >
       {/* Subtle architectural coordinate grid + soft radial focal halo */}
-      <div
+      <motion.div
         aria-hidden="true"
         style={{
+          y: enableParallax ? gridParallaxY : 0,
           maskImage:
             "radial-gradient(ellipse 85% 75% at 50% 35%, rgba(0, 0, 0, 1) 30%, transparent 96%)",
           WebkitMaskImage:
@@ -351,7 +342,6 @@ export default function AtelierHero({ onOpenResume, onOpenCaseStudy }: AtelierHe
           </div>
 
           <motion.div
-            style={isDesktop && !prefersReduced ? { y: portraitParallaxY } : undefined}
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.58, delay: 0.12, ease: EASE_OUT_EXPO }}
@@ -359,13 +349,18 @@ export default function AtelierHero({ onOpenResume, onOpenCaseStudy }: AtelierHe
           >
             <div className="rounded-3xl border border-ivory/12 bg-slatebase p-3 shadow-sm lg:shadow-[0_18px_45px_-18px_rgb(15_23_42/0.12)]">
               <div className="relative aspect-[4/4.3] rounded-2xl overflow-hidden bg-slateelev group">
-                <PortfolioImage
-                  src="/img/profile.webp"
-                  alt="Andrian Dwi Saputra"
-                  priority
-                  wipeDirection="up"
-                  className="w-full h-full object-cover object-top transition-transform duration-700 ease-out lg:group-hover:scale-[1.03]"
-                />
+                <motion.div
+                  style={enableParallax ? { scale: portraitScale } : undefined}
+                  className="w-full h-full will-change-transform"
+                >
+                  <PortfolioImage
+                    src="/img/profile.webp"
+                    alt="Andrian Dwi Saputra"
+                    priority
+                    wipeDirection="up"
+                    className="w-full h-full object-cover object-top transition-transform duration-700 ease-out lg:group-hover:scale-[1.03]"
+                  />
+                </motion.div>
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/15 to-transparent pointer-events-none" />
 
                 <motion.div

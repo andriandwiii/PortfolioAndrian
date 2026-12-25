@@ -2,8 +2,11 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useLanguage } from "../context/LanguageContext";
 import { stackGroups } from "../data/portfolio";
-
-const EASE_OUT_EXPO = [0.22, 1, 0.36, 1] as const;
+import {
+  EASE_OUT_EXPO,
+  KineticHeadline,
+  SectionWatermark,
+} from "./ScrollMotion";
 
 export default function EngineeringBento() {
   const { language, t } = useLanguage();
@@ -55,40 +58,45 @@ export default function EngineeringBento() {
   return (
     <section
       id="about"
-      className="w-full py-16 sm:py-24 bg-slatebase bg-texture-dots bg-texture-noise border-b border-ivory/10 transition-colors duration-300"
+      className="relative w-full py-16 sm:py-24 bg-slatebase bg-texture-dots bg-texture-noise border-b border-ivory/10 transition-colors duration-300 overflow-x-clip"
     >
+      <SectionWatermark indexLabel="02" />
       <div className="relative z-10 max-w-[1320px] mx-auto px-4 sm:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.5, ease: EASE_OUT_EXPO }}
-          className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-14"
-        >
-          <div>
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-14">
+          <motion.div
+            initial={{ opacity: 0, x: -18 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: "some" }}
+            transition={{ duration: 0.45, ease: EASE_OUT_EXPO }}
+          >
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-emberdeep mb-2.5">
               {t("aboutEyebrow")}
             </p>
-            <h2 className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl tracking-[-0.03em] text-ivory leading-[1.1] max-w-3xl">
-              {t("aboutTitlePre")}{" "}
-              <span className="font-serif italic font-normal text-emberdeep">
-                {t("aboutTitleAccent")}
-              </span>
-            </h2>
-          </div>
+            <KineticHeadline
+              prefix={t("aboutTitlePre")}
+              accent={t("aboutTitleAccent")}
+              className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl tracking-[-0.03em] text-ivory leading-[1.1] max-w-3xl"
+            />
+          </motion.div>
 
-          <div className="rounded-xl border border-ivory/12 bg-paperlight px-4 py-2.5 font-mono text-xs text-ash self-start lg:self-auto">
+          <motion.div
+            initial={{ opacity: 0, x: 18 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: "some" }}
+            transition={{ duration: 0.45, delay: 0.05, ease: EASE_OUT_EXPO }}
+            className="rounded-xl border border-ivory/12 bg-paperlight px-4 py-2.5 font-mono text-xs text-ash self-start lg:self-auto"
+          >
             STACK: <span className="text-ivory font-semibold">Full-Stack · IoT · AI</span>
-          </div>
-        </motion.div>
+          </motion.div>
+        </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
-          {/* Left: Cobalt Blue Anchor Card — Interactive Engineering Narrative & Quick Facts */}
+          {/* Left: Cobalt Blue Anchor Card — Calm slide from Left */}
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.55, ease: EASE_OUT_EXPO }}
+            initial={{ opacity: 0, x: -22 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: "some" }}
+            transition={{ duration: 0.5, ease: EASE_OUT_EXPO }}
             className="lg:col-span-5 rounded-2xl border border-[#1E3A8A]/40 bg-cobalt-blueprint text-white p-5 sm:p-8 flex flex-col justify-between shadow-md lg:shadow-[0_18px_42px_-18px_rgb(29_78_216/0.45)]"
           >
             <div>
@@ -188,12 +196,12 @@ export default function EngineeringBento() {
             </div>
           </motion.div>
 
-          {/* Right: Capabilities & Tech Stack Matrix */}
+          {/* Right: Capabilities & Tech Stack Matrix — Calm slide from Right */}
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.55, delay: 0.08, ease: EASE_OUT_EXPO }}
+            initial={{ opacity: 0, x: 22 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: "some" }}
+            transition={{ duration: 0.5, delay: 0.06, ease: EASE_OUT_EXPO }}
             className="lg:col-span-7 rounded-2xl border border-ivory/10 bg-paperlight p-5 sm:p-8 flex flex-col justify-between shadow-sm lg:shadow-[0_12px_36px_-18px_rgb(15_23_42/0.08)]"
           >
             <div>

@@ -1,8 +1,14 @@
-import { useState, useMemo, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useState, useMemo, useEffect, useRef } from "react";
+import { motion, AnimatePresence, useScroll } from "framer-motion";
 import { useLanguage } from "../context/LanguageContext";
 import { chronicleData, type ChronicleItem } from "../data/portfolio";
 import { ZoomInIcon } from "./Icons";
+import {
+  EASE_OUT_EXPO,
+  KineticHeadline,
+  SectionWatermark,
+  useDesktopScrollMotion,
+} from "./ScrollMotion";
 import PortfolioImage from "./PortfolioImage";
 
 interface JourneyChronicleProps {
@@ -11,11 +17,15 @@ interface JourneyChronicleProps {
 
 type TrackFilter = "all" | "work" | "education" | "organization";
 
-const EASE_OUT_EXPO = [0.22, 1, 0.36, 1] as const;
-
 export default function JourneyChronicle({ onInspectImage }: JourneyChronicleProps) {
   const { language, t } = useLanguage();
   const entries = chronicleData[language];
+  const sectionRef = useRef<HTMLElement>(null);
+  const { enableParallax } = useDesktopScrollMotion();
+  const { scrollYProgress: spineProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start 0.8", "end 0.55"],
+  });
 
   const [trackFilter, setTrackFilter] = useState<TrackFilter>("all");
   const [selectedId, setSelectedId] = useState<string>(entries[0].id);
@@ -57,32 +67,36 @@ export default function JourneyChronicle({ onInspectImage }: JourneyChroniclePro
 
   return (
     <section
+      ref={sectionRef}
       id="chronicle"
-      className="w-full py-16 sm:py-24 bg-slatebase bg-texture-dots bg-texture-noise border-b border-ivory/10"
+      className="relative w-full py-16 sm:py-24 bg-slatebase bg-texture-dots bg-texture-noise border-b border-ivory/10 overflow-x-clip"
     >
+      <SectionWatermark indexLabel="03" />
       <div className="relative z-10 max-w-[1320px] mx-auto px-4 sm:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.5, ease: EASE_OUT_EXPO }}
-          className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12"
-        >
-          <div>
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12">
+          <motion.div
+            initial={{ opacity: 0, x: -18 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: "some" }}
+            transition={{ duration: 0.45, ease: EASE_OUT_EXPO }}
+          >
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-emberdeep mb-2.5">
               {t("journeyEyebrow")}
             </p>
-            <h2 className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl tracking-[-0.03em] text-ivory leading-[1.1] max-w-2xl">
-              {t("journeyTitlePre")}{" "}
-              <span className="font-serif italic font-normal text-emberdeep">
-                {t("journeyTitleAccent")}
-              </span>
-            </h2>
-          </div>
+            <KineticHeadline
+              prefix={t("journeyTitlePre")}
+              accent={t("journeyTitleAccent")}
+              className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl tracking-[-0.03em] text-ivory leading-[1.1] max-w-2xl"
+            />
+          </motion.div>
 
-          <div
+          <motion.div
             role="group"
             aria-label={language === "id" ? "Filter kategori kronik" : "Chronicle category filter"}
+            initial={{ opacity: 0, x: 18 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: "some" }}
+            transition={{ duration: 0.45, delay: 0.05, ease: EASE_OUT_EXPO }}
             className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2"
           >
             {filterOptions.map((opt) => {
@@ -110,8 +124,8 @@ export default function JourneyChronicle({ onInspectImage }: JourneyChroniclePro
                 </button>
               );
             })}
-          </div>
-        </motion.div>
+          </motion.div>
+        </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
           <div className="lg:hidden flex items-center justify-between text-xs text-ash -mb-3">
@@ -127,6 +141,13 @@ export default function JourneyChronicle({ onInspectImage }: JourneyChroniclePro
               aria-hidden="true"
               className="hidden lg:block absolute left-1.5 top-4 bottom-4 w-px bg-ivory/15"
             />
+            {enableParallax && (
+              <motion.span
+                aria-hidden="true"
+                style={{ scaleY: spineProgress, transformOrigin: "top" }}
+                className="hidden lg:block absolute left-[5px] top-4 bottom-4 w-[3px] rounded-full bg-gradient-to-b from-ember via-ember to-ember/25 will-change-transform"
+              />
+            )}
             {filteredEntries.map((item, idx) => {
               const isSelected = activeItem.id === item.id;
               return (
@@ -143,10 +164,10 @@ export default function JourneyChronicle({ onInspectImage }: JourneyChroniclePro
                     type="button"
                     aria-pressed={isSelected}
                     onClick={() => setSelectedId(item.id)}
-                    initial={{ opacity: 0, x: -10 }}
+                    initial={{ opacity: 0, x: -18 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true, amount: "some" }}
-                    transition={{ duration: 0.35, delay: Math.min(idx * 0.04, 0.16), ease: EASE_OUT_EXPO }}
+                    transition={{ duration: 0.4, delay: Math.min(idx * 0.045, 0.18), ease: EASE_OUT_EXPO }}
                     whileTap={{ scale: 0.99 }}
                     className={`snap-start text-left min-w-[230px] max-w-[250px] lg:max-w-none lg:min-w-0 w-auto lg:w-full p-4 rounded-2xl border transition-all duration-200 flex flex-col justify-between gap-2 ${
                       isSelected
@@ -179,7 +200,13 @@ export default function JourneyChronicle({ onInspectImage }: JourneyChroniclePro
             })}
           </div>
 
-          <div className="lg:col-span-7">
+          <motion.div
+            initial={{ opacity: 0, x: 22 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: "some" }}
+            transition={{ duration: 0.48, delay: 0.06, ease: EASE_OUT_EXPO }}
+            className="lg:col-span-7"
+          >
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeItem.id}
@@ -273,7 +300,7 @@ export default function JourneyChronicle({ onInspectImage }: JourneyChroniclePro
                 )}
               </motion.div>
             </AnimatePresence>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

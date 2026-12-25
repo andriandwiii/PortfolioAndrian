@@ -10,14 +10,17 @@ import {
   GlobeIcon,
   ZoomInIcon,
 } from "./Icons";
+import {
+  EASE_OUT_EXPO,
+  KineticHeadline,
+  SectionWatermark,
+} from "./ScrollMotion";
 import PortfolioImage from "./PortfolioImage";
 
 interface SelectedWorksProps {
   onOpenCaseStudy: (id: string) => void;
   onInspectImage: (img: { src: string; caption: string }) => void;
 }
-
-const EASE_OUT_EXPO = [0.22, 1, 0.36, 1] as const;
 
 export default function SelectedWorks({ onOpenCaseStudy, onInspectImage }: SelectedWorksProps) {
   const { language, t } = useLanguage();
@@ -138,31 +141,34 @@ export default function SelectedWorks({ onOpenCaseStudy, onInspectImage }: Selec
   return (
     <section
       id="work"
-      className="w-full py-16 sm:py-24 bg-void bg-texture-noise border-b border-ivory/10"
+      className="relative w-full py-16 sm:py-24 bg-void bg-texture-noise border-b border-ivory/10 overflow-x-clip"
     >
+      <SectionWatermark indexLabel="01" />
       <div className="relative z-10 max-w-[1320px] mx-auto px-4 sm:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.5, ease: EASE_OUT_EXPO }}
-          className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12"
-        >
-          <div>
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12">
+          <motion.div
+            initial={{ opacity: 0, x: -18 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: "some" }}
+            transition={{ duration: 0.45, ease: EASE_OUT_EXPO }}
+          >
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-emberdeep mb-2.5">
               {t("workEyebrow")}
             </p>
-            <h2 className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl tracking-[-0.03em] text-ivory leading-[1.1] max-w-2xl">
-              {t("workTitlePre")}{" "}
-              <span className="font-serif italic font-normal text-emberdeep">
-                {t("workTitleAccent")}
-              </span>
-            </h2>
-          </div>
+            <KineticHeadline
+              prefix={t("workTitlePre")}
+              accent={t("workTitleAccent")}
+              className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl tracking-[-0.03em] text-ivory leading-[1.1] max-w-2xl"
+            />
+          </motion.div>
 
-          <div
+          <motion.div
             role="group"
             aria-label={language === "id" ? "Filter kategori proyek" : "Project category filter"}
+            initial={{ opacity: 0, x: 18 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: "some" }}
+            transition={{ duration: 0.45, delay: 0.05, ease: EASE_OUT_EXPO }}
             className="flex gap-2 overflow-x-auto pb-1 -mx-4 px-4 sm:mx-0 sm:px-0 sm:pb-0 sm:flex-wrap no-scrollbar"
           >
             {categories.map((cat) => {
@@ -197,8 +203,8 @@ export default function SelectedWorks({ onOpenCaseStudy, onInspectImage }: Selec
                 </button>
               );
             })}
-          </div>
-        </motion.div>
+          </motion.div>
+        </div>
 
         {/* Desktop Split-Stage Project Inspector */}
         <div className="hidden lg:grid lg:grid-cols-12 gap-8 items-start">
@@ -213,10 +219,10 @@ export default function SelectedWorks({ onOpenCaseStudy, onInspectImage }: Selec
                   aria-pressed={isSelected}
                   onClick={() => setSelectedProjectId(project.id)}
                   onMouseEnter={() => setSelectedProjectId(project.id)}
-                  initial={{ opacity: 0, x: -12 }}
+                  initial={{ opacity: 0, x: -20 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true, amount: "some" }}
-                  transition={{ duration: 0.35, delay: idx * 0.04, ease: EASE_OUT_EXPO }}
+                  transition={{ duration: 0.42, delay: idx * 0.045, ease: EASE_OUT_EXPO }}
                   whileTap={{ scale: 0.99 }}
                   className={`relative group text-left w-full p-5 rounded-2xl border transition-colors duration-200 flex items-start justify-between gap-4 overflow-hidden ${
                     isSelected
@@ -266,7 +272,13 @@ export default function SelectedWorks({ onOpenCaseStudy, onInspectImage }: Selec
             })}
           </div>
 
-          <div className="lg:col-span-7 sticky top-24">
+          <motion.div
+            initial={{ opacity: 0, x: 22 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: "some" }}
+            transition={{ duration: 0.48, delay: 0.06, ease: EASE_OUT_EXPO }}
+            className="lg:col-span-7 sticky top-24"
+          >
             <AnimatePresence mode="wait">
               <motion.article
                 key={activeProject.id}
@@ -348,7 +360,7 @@ export default function SelectedWorks({ onOpenCaseStudy, onInspectImage }: Selec
                 {renderActionButtons(activeProject)}
               </motion.article>
             </AnimatePresence>
-          </div>
+          </motion.div>
         </div>
 
         {/* Mobile / Tablet Project Cards */}
@@ -359,7 +371,7 @@ export default function SelectedWorks({ onOpenCaseStudy, onInspectImage }: Selec
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: "some" }}
-              transition={{ duration: 0.4, delay: Math.min(idx * 0.05, 0.2), ease: EASE_OUT_EXPO }}
+              transition={{ duration: 0.42, delay: Math.min(idx * 0.05, 0.2), ease: EASE_OUT_EXPO }}
               whileTap={{ scale: 0.99 }}
               className="rounded-2xl border border-ivory/12 bg-slatebase p-4 sm:p-5 flex flex-col justify-between"
             >
