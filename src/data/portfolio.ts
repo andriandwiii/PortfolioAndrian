@@ -205,9 +205,9 @@ export const projectsData: Record<Language, ProjectItem[]> = {
       role: "Frontend Architect & Designer",
       period: "2026",
       category: "Web Development",
-      tagline: "Arsitektur Alabaster White, Floating Navbar & Dossier Interaktif",
+      tagline: "Arsitektur Alabaster & Cobalt, Intro Interaktif & Unduh CV ATS",
       highlight:
-        "Website portofolio pribadi dengan tema dominan putih (Alabaster White & Cobalt Blue) beserta mode gelap opsional, navbar floating pill shrink-on-scroll, dan CV ATS interaktif.",
+        "Portofolio software engineering dengan intro huruf menyatu, tema dominan putih (Alabaster & Cobalt Blue) beserta mode gelap opsional, floating pill nav desktop, bottom bar 5 slot mobile (logo A.), dan unduh PDF CV ATS 1-klik.",
       metrics: [
         { label: "Tema Visual", value: "Light & Dark" },
         { label: "Bahasa", value: "ID / EN" },
@@ -314,9 +314,9 @@ export const projectsData: Record<Language, ProjectItem[]> = {
       role: "Frontend Architect & Designer",
       period: "2026",
       category: "Web Development",
-      tagline: "Alabaster White Architecture, Shrink-on-Scroll Nav & Interactive Dossier",
+      tagline: "Alabaster & Cobalt Architecture, Interactive Intro & 1-Click ATS CV",
       highlight:
-        "Personal engineering portfolio built with a predominantly white Alabaster & Cobalt Blue system plus an optional dark theme, shrink-on-scroll floating pill navigation, and printable ATS CV.",
+        "Software engineering portfolio featuring a kinetic scattered-letter intro, pure-white Alabaster & Cobalt Blue theming with optional dark mode, shrink-on-scroll desktop pill nav, 5-slot mobile A. dock, and 1-click ATS PDF resume download.",
       metrics: [
         { label: "Visual Modes", value: "Light & Dark" },
         { label: "Localization", value: "ID / EN" },
@@ -532,43 +532,49 @@ Menjalankan 3 siklus perbaikan berdasarkan masukan pengujian, mencakup penataan 
 
     portfolio: {
       title: "Personal Portfolio: Arsitektur Editorial & Dual-Theme System",
-      subtitle: "Rancang Ulang UI/UX dengan Floating Pill Navbar & Mode Terang/Gelap",
+      subtitle: "Rancang Ulang UI/UX dengan Intro Interaktif, Floating Nav & Mode Terang/Gelap",
       sections: {
-        problem: `Portofolio sebelumnya memiliki keterbatasan UX seperti scroll-locking pada hero yang memperlambat akses konten, pola akordeon berulang di banyak bagian, dan interaksi proyek yang hanya bekerja saat hover desktop.
+        problem: `Portofolio sebelumnya memiliki keterbatasan UX seperti scroll-locking pada hero yang memperlambat akses konten, pola akordeon berulang di banyak bagian, serta interaksi proyek yang hanya bekerja saat hover desktop.
 
-Tujuan perancangan ini adalah merombak struktur visual, navigasi, dan pola interaksi agar informasi proyek dan kompetensi dapat diakses cepat di perangkat mobile maupun desktop.`,
+Tujuan perancangan ulang ini adalah mengganti hambatan tersebut dengan akses navigasi yang cepat lewat sentuhan, mouse, maupun keyboard, gerak scroll yang nyaman dibaca, serta unduh CV ATS 1-klik di mobile dan desktop.`,
 
-        solution: `Seluruh arsitektur UI/UX dirancang dengan pendekatan **Alabaster & Cobalt Atelier**:
+        solution: `Seluruh antarmuka dibangun dengan bahasa desain **Alabaster & Cobalt**:
 
-**1. Tema Dominan Putih & Mode Gelap Opsional**
-Menggunakan CSS variables RGB dinamis pada \`tailwind.config.js\` dan \`ThemeContext\` dengan default putih bersih (\`#FFFFFF\`) beraksen Cobalt Blue (\`#2563EB\`), serta mode gelap opsional (\`#090D16\`) yang tersimpan di \`localStorage\`.
+**1. Intro Huruf Menyatu & Reset Scroll Otomatis**
+Pengunjung disambut komponen \`AtelierIntro\` dengan huruf yang tersusun menyatu ke tengah, ubin stack yang bisa diketuk, tombol \`Lewati Intro\`, serta pengaturan ulang \`scrollRestoration = "manual"\` (\`index.html\` dan \`AtelierIntro\`) agar refresh halaman selalu kembali ke posisi paling atas.
 
-**2. Floating Pill Navbar (Desktop) & 5-Slot Bottom Tab Bar (Mobile)**
-Navigasi kapsul terpusat di desktop mengecil menjadi deretan ikon saat halaman di-scroll dan melebar ketika di-hover, sedangkan di mobile menggunakan *bottom tab bar* 5 slot simetris (\`Profil · Karya | ADS | Kronik · Kontak\`) yang menumpuk ke tengah menjadi logo \`ADS\` saat scroll beserta hub pop-up untuk \`Fitur\`, \`Kredensial\`, dan \`CV\`.
+**2. Tema Dominan Putih, Tekstur & Mode Gelap Opsional**
+Menggunakan variabel CSS RGB pada \`tailwind.config.js\` dan \`ThemeContext\` dengan warna utama putih bersih (\`#FFFFFF\`) beraksen Cobalt Blue (\`#2563EB\`), tiga tekstur latar halus (grid arsitektural, dot grid, dan micro-grain), blok kontras Cobalt Blueprint, serta mode gelap opsional (\`#090D16\`) yang tersimpan di \`localStorage\`.
 
-**3. Panggung Proyek Terpisah & Matriks Kapabilitas**
-Menampilkan karya pilihan secara interaktif dengan metrik terukur dan studi kasus slide-over, serta tab narasi profil dan matriks kapabilitas teknik terstruktur di halaman fitur.
+**3. Floating Pill Navbar (Desktop) & 5-Slot Bottom Tab Bar (Mobile)**
+Kapsul navigasi di desktop menyusut menjadi deretan ikon saat halaman di-scroll dan melebar ketika di-hover atau difokus keyboard (\`:focus-visible\`). Di mobile (\`< 1024px\`), bar bawah 5 slot simetris (\`Profil · Karya | A. | Kronik · Kontak\`) menumpuk ke tengah menjadi emblem geometris \`A.\` (\`BrandLogoIcon\`) saat scroll, disertai hub pop-up untuk \`Fitur\`, \`Kredensial\`, \`Tema\`, \`ID/EN\`, dan \`CV\`.
 
-**4. Kronik Perjalanan & Brankas Kredensial**
-Menyatukan Magang Industri, Pendidikan, dan Organisasi ke dalam tampilan Master-Detail Chronicle dengan galeri lightbox, serta menyusun sertifikasi dalam kisi kredensial yang dapat diperiksa detail kompetensinya.`,
+**4. Panggung Karya, Koreografi Scroll & Wipe Reveal Gambar**
+Menampilkan 5 proyek pilihan dengan filter kategori, drawer studi kasus slide-over, headline kinetik (\`KineticHeadline\`), pengungkapan kolom kiri/kanan bertahap, serta \`PortfolioImage\` berformat \`.webp\` dengan loading \`skeleton shimmer\` dan transisi \`clip-path\` wipe reveal.
 
-        challenges: `**Tantangan 1: Konsistensi Kontras pada Dual-Theme**
-Memastikan warna aksen dan seksi kontras tetap terbaca jelas pada latar gelap maupun terang. Solusi: Mendefinisikan token terkalibrasi (\`--c-void\`, \`--c-ivory\`, \`--c-paper\`, \`--c-contrastink\`, \`--c-contrastember\`) yang diaudit menggunakan \`contrast-check.py\` agar seluruh pasangan teks memenuhi standar WCAG AA (>= 4.5:1).
+**5. Kronik Timeline & Brankas Kredensial Bertingkat**
+Menyatukan Magang Industri, Pendidikan, dan Organisasi ke dalam Master-Detail Chronicle dengan garis timeline vertikal yang tergambar mengikuti scroll serta galeri lightbox. Bagian Kredensial memisahkan banner lisensi nasional **BNSP** (9 unit kompetensi) dari horizontal expanding accordion deck di desktop, sementara di mobile kartu kredensial dibiarkan terbuka agar perekrut dapat memindainya langsung tanpa klik satu per satu.
 
-**Tantangan 2: Kesetaraan Pengalaman Sentuh & Keyboard**
-Menghindari detail tersembunyi di balik hover dan memastikan seluruh modal mendukung navigasi keyboard. Solusi: Memakai pola klik/tap eksplisit serta dialog ARIA lengkap dengan focus trap dan pengembalian fokus saat ditutup.
+**6. Footer Sosial & Composer Kontak Terpusat**
+Memusatkan tautan sosial (\`GitHub\`, \`LinkedIn\`, \`Instagram\`, \`Email\`), jam lokal WIB langsung, serta salin email satu klik di \`FooterBar\` agar bagian \`ContactStudio\` berfokus penuh pada formulir \`Quick Brief Composer\` tanpa duplikasi tautan.`,
 
-**Tantangan 3: Penggantian Tautan CV Statis**
-Alih-alih mengandalkan file PDF eksternal, dibangun komponen **Interactive Resume Modal** dengan aturan \`@media print\` serta palet kertas cetak khusus sehingga CV dapat dibaca atau dicetak menjadi PDF dari browser.`,
+        challenges: `**Tantangan 1: Konsistensi Kontras pada Dual-Theme & Blok Biru**
+Memastikan lencana metrik, teks sekunder, dan blok biru Cobalt Blueprint tetap jelas di mode terang maupun gelap. Solusi: Mengkalibrasi token semantik RGB (\`--c-void\`, \`--c-ivory\`, \`--c-paper\`, \`--c-contrastink\`, \`--c-contrastember\`) dengan \`contrast-check.py\` agar pasangan teks memenuhi standar WCAG AA (>= 4.5:1).
+
+**Tantangan 2: Kelancaran Scroll di Perangkat Mobile Kelas Menengah**
+Efek blur penuh, parallax, dan filter SVG berisiko menurunkan frame rate pada HP Android kelas menengah. Solusi: Membatasi parallax dan lapisan noise khusus untuk desktop (\`>= 1024px\`), melacak section aktif lewat \`IntersectionObserver\` + \`rAF\`, mengganti filter blur pada dock mobile dengan latar \`bg-void/95\`, serta mengompres media ke \`.webp\`.
+
+**Tantangan 3: Unduh CV ATS 1-Klik & Kontrol Fokus Navbar**
+Membuka menu cetak browser saat mengunduh CV memperlambat perekrut, sedangkan menutup modal CV bisa membuat pill navigasi desktop tertahan melebar. Solusi: Menghubungkan tombol utama \`ResumeModal\` langsung ke unduhan PDF \`CV_AndrianDwiSaputra_Full-Stack_ID.pdf\` dan \`CV_AndrianDwiSaputra_Full-Stack_EN.pdf\` (sambil mempertahankan CSS \`@media print\`), serta membatasi ekspansi fokus navbar hanya pada navigasi keyboard (\`:focus-visible\`).`,
 
         testing: `**Fase 1: Verifikasi TypeScript, Kontras & Aksesibilitas**
-Memastikan proyek lolos pemeriksaan tipe ketat \`tsc --noEmit\` dan \`vite build\`, menguji seluruh pasangan warna Dark/Light menggunakan \`contrast-check.py\`, serta memverifikasi \`prefers-reduced-motion\`, focus trap dialog, dan sinkronisasi atribut \`lang\`.
+Memastikan proyek lolos \`tsc --noEmit\` dan \`vite build\`, menguji pasangan warna mode Terang/Gelap memakai \`contrast-check.py\`, serta memverifikasi \`prefers-reduced-motion\`, focus trap dialog ARIA, dan sinkronisasi atribut \`<html lang>\`.
 
-**Fase 2: Pengujian Responsif & Alur Interaksi**
-Menguji perpindahan tema terang/gelap, ganti bahasa ID/EN, navigasi floating pill shrink-on-scroll, filter proyek, drawer studi kasus, modal kredensial, lightbox gambar, dan validasi form kontak di viewport mobile hingga desktop.
+**Fase 2: Pengujian Interaksi Desktop & Mobile**
+Menguji animasi intro huruf menyatu plus reset posisi scroll saat refresh, perpindahan tema terang/gelap dan ID/EN, floating pill shrink-on-scroll desktop, dock bawah 5 slot \`A.\` mobile, expanding deck kredensial di desktop versus kartu terbuka di mobile, serta unduhan PDF CV ATS 1-klik.
 
-**Fase 3: Integritas Media, Dimensi & Kebersihan Kode**
-Memastikan seluruh media proyek dan dokumentasi memiliki dimensi eksplisit \`width\`/\`height\` untuk mencegah pergeseran layout serta fallback bila gagal dimuat.`,
+**Fase 3: Integritas Media & Stabilitas Dimensi**
+Memastikan seluruh aset \`.webp\` mendeklarasikan dimensi eksplisit di \`IMAGE_DIMENSIONS\`, menampilkan \`skeleton shimmer\` saat dimuat, dan menyediakan fallback saat gambar gagal dimuat.`,
       },
       documentation: [],
     },
@@ -773,43 +779,49 @@ Performed 3 design iterations based on feedback, including CTA order adjustments
 
     portfolio: {
       title: "Personal Portfolio: Editorial Architecture & Dual-Theme System",
-      subtitle: "UI/UX Architecture with Floating Pill Nav & Light/Dark Modes",
+      subtitle: "UI/UX Architecture with Kinetic Intro, Floating Nav & Light/Dark Modes",
       sections: {
         problem: `The previous portfolio relied on scroll-locking on hero entry, repeated accordion lists across sections, and desktop hover reveals that hid project context on touchscreens.
 
-The goal of this build was to replace those blockers with direct keyboard, touch, and mouse navigation while keeping project architecture, credentials, and metrics readable across screens.`,
+The goal of this build was to replace those blockers with direct keyboard, touch, and mouse navigation, balanced scroll motion across breakpoints, and 1-click ATS PDF resume delivery alongside scannable project architecture.`,
 
-        solution: `Built around an **Alabaster & Cobalt Atelier** design language:
+        solution: `Built around an **Alabaster & Cobalt** design language:
 
-**1. Pure White Dominant Theme & Optional Dark Mode**
-Powered by dynamic RGB CSS variables inside \`tailwind.config.js\` and \`ThemeContext\`, defaulting to crisp pure white (\`#FFFFFF\`) with Cobalt Blue accents (\`#2563EB\`) and an accessible dark toggle (\`#090D16\`) persisted in \`localStorage\`.
+**1. Scattered-Letter Intro & Clean Scroll Reset**
+Visitors open on the interactive \`AtelierIntro\` overlay with kinetic letter assembly, inspectable tech-stack tiles, a \`Skip Intro\` button, and manual \`scrollRestoration\` resetting (\`index.html\` and \`AtelierIntro\`) so browser refreshes always return cleanly to the top.
 
-**2. Floating Pill Navbar (Desktop) & 5-Slot Bottom Tab Bar (Mobile)**
-A centered frosted pill masthead on desktop contracts to icon-only landmarks on scroll and expands on hover, paired on mobile with a 5-slot floating bottom tab bar (\`Profile · Work | ADS | Journey · Contact\`) whose tabs converge symmetrically into the center \`ADS\` emblem on scroll with a quick-access hub for \`Features\`, \`Credentials\`, and \`CV\`.
+**2. Pure White Dominant Theme, Tactile Textures & Dark Toggle**
+Powered by dynamic RGB variables inside \`tailwind.config.js\` and \`ThemeContext\`, defaulting to crisp pure white (\`#FFFFFF\`) with Cobalt Blue accents (\`#2563EB\`), subtle background textures (architectural grid, dot grid, micro-grain), Cobalt Blueprint contrast anchors, and an accessible dark toggle (\`#090D16\`) persisted in \`localStorage\`.
 
-**3. Split-Stage Project Showcase & Capabilities Matrix**
-Interactive master-detail stage with category filters and case study slide-over reader, paired with chapter-based engineering narratives and filterable stack modules.
+**3. Floating Pill Navbar (Desktop) & 5-Slot Bottom Tab Bar (Mobile)**
+On desktop, a centered frosted pill contracts to icon-only landmarks on scroll and expands on hover or keyboard focus (\`:focus-visible\`). On mobile (\`< 1024px\`), a 5-slot floating bottom tab bar (\`Profile · Work | A. | Journey · Contact\`) converges symmetrically into the geometric \`A.\` emblem (\`BrandLogoIcon\`) when scrolled and opens a compact hub for \`Features\`, \`Credentials\`, \`Theme\`, \`ID/EN\`, and \`CV\`.
 
-**4. Unified Chronicle & Credentials Vault**
-Consolidates work internships, education, and campus leadership into one filterable Master-Detail Chronicle with image lightbox inspection, paired with a dedicated Credentials Vault.`,
+**4. Split-Stage Showcase, Scroll Motion & Adaptive Image Reveal**
+Displays 5 featured projects with category filters, slide-over case studies, masked \`KineticHeadline\` typography, once-per-entry column reveals, and \`.webp\` \`PortfolioImage\` media guarded by theme-aware \`skeleton shimmer\` loaders and directional \`clip-path\` wipe transitions.
 
-        challenges: `**Challenge 1: Contrast Parity Across Dark & Light Themes**
-Ensuring accent badges, technical metrics, and inverted contrast sections meet WCAG AA in both modes. Solution: Calibrating semantic RGB channel tokens (\`--c-void\`, \`--c-ivory\`, \`--c-paper\`, \`--c-contrastink\`, \`--c-contrastember\`) verified with \`contrast-check.py\` (>= 4.5:1 for normal text).
+**5. Timeline Chronicle & Two-Tier Credentials Vault**
+Unifies internships, education, and campus leadership inside a filterable Master-Detail Chronicle with a scroll-drawn Cobalt timeline spine and image lightbox. Credentials separate a flagship **BNSP** national license banner (9 competency units) from a horizontal expanding accordion deck on desktop while keeping mobile cards open by default so recruiters can scan without repetitive clicks.
 
-**Challenge 2: Touch & Keyboard Parity**
-Eliminating hover-gated details and keyboard focus escapes in overlays. Solution: Converting project inspection into click/tap flows and wiring modal dialogs with ARIA roles, focus trapping, and trigger focus restoration on close.
+**6. Consolidated Social Footer & Focused Contact Block**
+Places social tiles (\`GitHub\`, \`LinkedIn\`, \`Instagram\`, \`Email\`), a live WIB clock, and 1-click email copy in \`FooterBar\` so \`ContactStudio\` remains focused on the \`Quick Brief Composer\` form without duplicate links.`,
 
-**Challenge 3: Resilient Resume Delivery**
-Avoiding fragile external PDF links by building an in-app **Interactive Resume Sheet** backed by \`@media print\` CSS rules and dedicated print-sheet tokens for crisp browser PDF export.`,
+        challenges: `**Challenge 1: Contrast Parity Across Dual Themes & Blue Anchors**
+Ensuring metric badges, muted copy, and dark Cobalt Blueprint bands meet WCAG AA in both Light and Dark modes. Solution: Calibrating semantic RGB tokens (\`--c-void\`, \`--c-ivory\`, \`--c-paper\`, \`--c-contrastink\`, \`--c-contrastember\`) verified with \`contrast-check.py\` (>= 4.5:1 for normal text).
+
+**Challenge 2: Smooth Scroll Performance on Mid-Range Android**
+Full-bleed backdrop blur, continuous parallax, and SVG noise filters can drop frames on mobile GPUs. Solution: Locking parallax and noise layers to desktop (\`>= 1024px\`), tracking sections via \`IntersectionObserver\` + \`rAF\`, switching mobile dock chrome to solid \`bg-void/95\`, and serving compressed \`.webp\` images.
+
+**Challenge 3: 1-Click ATS CV Delivery & Focus Guard**
+Opening a browser print dialog slowed down recruiters, while returning focus from modals could hold the desktop nav expanded. Solution: Wiring \`ResumeModal\` directly to static PDF downloads (\`CV_AndrianDwiSaputra_Full-Stack_ID.pdf\` and \`CV_AndrianDwiSaputra_Full-Stack_EN.pdf\`) alongside \`@media print\` CSS support, and restricting nav focus expansion to keyboard \`:focus-visible\`.`,
 
         testing: `**Phase 1: Strict TypeScript, Contrast & Accessibility Verification**
-Verified zero TypeScript errors via \`tsc --noEmit\` and production bundling via \`vite build\`, tested Dark/Light contrast pairs with \`contrast-check.py\`, and checked \`prefers-reduced-motion\`, ARIA dialog focus traps, and dynamic \`<html lang>\` synchronization.
+Verified zero TypeScript errors via \`tsc --noEmit\` and production bundling via \`vite build\`, tested Light/Dark pairs with \`contrast-check.py\`, and checked \`prefers-reduced-motion\`, ARIA dialog focus traps, and dynamic \`<html lang>\` synchronization.
 
-**Phase 2: Interactive & Responsive Check**
-Tested theme toggling, ID/EN localization switching, shrink-on-scroll pill navbar, category filters, case study drawer navigation, credentials modal inspection, lightbox zoom, and inline contact form validation across viewports.
+**Phase 2: Desktop & Mobile Interaction Checks**
+Tested kinetic intro assembly plus reload top-scroll reset, theme and ID/EN switching, desktop shrink-on-scroll pill vs mobile 5-slot \`A.\` dock, desktop accordion deck vs open mobile credential cards, and 1-click ATS PDF downloads.
 
-**Phase 3: Media Integrity & Dimension Stability**
-Verified all visual assets declare explicit \`width\`/\`height\` dimensions to prevent layout shift and include error fallback states.`,
+**Phase 3: Media Stability & Dimension Reservation**
+Verified all \`.webp\` assets declare explicit dimensions in \`IMAGE_DIMENSIONS\`, display \`skeleton shimmer\` placeholders while decoding, and show safe fallback states on load failure.`,
       },
       documentation: [],
     },

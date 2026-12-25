@@ -71,7 +71,7 @@ export default function Masthead({ onOpenResume }: MastheadProps) {
     { id: "contact", label: t("navContact"), href: "#contact", icon: <MailIcon className="w-4 h-4 shrink-0" /> },
   ];
 
-  // Mobile Bottom Bar strictly uses 5 balanced slots: 2 Left + Center ADS + 2 Right
+  // Mobile Bottom Bar uses 5 slots: 2 Left + Center A. + 2 Right
   const bottomLeftItems = [navItems[0], navItems[1]]; // Profil, Karya
   const bottomRightItems = [navItems[3], navItems[5]]; // Kronik, Kontak
   const secondaryHubItems = [navItems[2], navItems[4]]; // Fitur, Kredensial
@@ -430,7 +430,7 @@ export default function Masthead({ onOpenResume }: MastheadProps) {
         </div>
       </header>
 
-      {/* Mobile Floating 5-Slot Bottom Tab Bar + ADS Quick Hub */}
+      {/* Mobile Floating 5-Slot Bottom Tab Bar + A. Quick Hub */}
       <div
         ref={mobileDockRef}
         className="no-print lg:hidden fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] inset-x-0 z-50 flex flex-col items-center px-3 pointer-events-none"
@@ -510,7 +510,7 @@ export default function Masthead({ onOpenResume }: MastheadProps) {
           )}
         </AnimatePresence>
 
-        {/* 5-Slot Symmetric Floating Bottom Pill (Profil · Karya | ADS | Kronik · Kontak) */}
+        {/* 5-Slot Symmetric Floating Bottom Pill (Profil · Karya | A. | Kronik · Kontak) */}
         <nav
           aria-label={language === "id" ? "Navigasi Tab Bawah" : "Mobile Bottom Tab Bar"}
           data-mobile-nav="true"
