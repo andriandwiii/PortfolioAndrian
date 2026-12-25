@@ -4,6 +4,7 @@ import { useLanguage } from "../context/LanguageContext";
 import { useDialogA11y } from "../hooks/useDialogA11y";
 import { caseStudies, projectsData } from "../data/portfolio";
 import PortfolioImage from "./PortfolioImage";
+import PresenceOverlay from "./PresenceOverlay";
 import {
   ArrowLeftIcon,
   ArrowRightIcon,
@@ -351,15 +352,13 @@ export default function CaseStudyDrawer({
   return (
     <AnimatePresence>
       {study && projectMeta && (
-        <div className="no-print fixed inset-0 z-[200] flex justify-end">
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
-            onClick={onClose}
-            className="fixed inset-0 bg-slate-950/70 lg:backdrop-blur-sm"
-          />
+        <PresenceOverlay
+          key="case-study-overlay"
+          className="no-print fixed inset-0 z-[200] flex justify-end"
+          backdropClassName="fixed inset-0 bg-slate-950/70 lg:backdrop-blur-sm"
+          backdropTransitionDuration={0.25}
+          onDismiss={onClose}
+        >
 
           <motion.aside
             ref={drawerRef}
@@ -491,19 +490,11 @@ export default function CaseStudyDrawer({
                           onClick={() => scrollToSection(sec.key)}
                           className={`relative w-full text-left px-3 py-2.5 rounded-lg text-xs border transition-colors duration-200 ${
                             isActive
-                              ? "border-ember text-white font-semibold shadow-sm"
+                              ? "border-ember bg-ember text-white font-semibold shadow-sm"
                               : "border-transparent text-ash font-medium hover:border-ivory/12 hover:bg-paperlight hover:text-ivory"
                           }`}
                         >
-                          {isActive && (
-                            <motion.span
-                              layoutId="case-study-desktop-toc-pill"
-                              aria-hidden="true"
-                              transition={{ type: "spring", stiffness: 420, damping: 34 }}
-                              className="absolute inset-0 rounded-lg bg-ember"
-                            />
-                          )}
-                          <span className="relative z-10 block truncate">{sec.label}</span>
+                          <span className="block truncate">{sec.label}</span>
                         </button>
                       );
                     })}
@@ -637,7 +628,7 @@ export default function CaseStudyDrawer({
               </div>
             </div>
           </motion.aside>
-        </div>
+        </PresenceOverlay>
       )}
     </AnimatePresence>
   );

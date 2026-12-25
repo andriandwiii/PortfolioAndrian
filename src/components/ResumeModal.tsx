@@ -5,6 +5,7 @@ import { useLanguage } from "../context/LanguageContext";
 import { useDialogA11y } from "../hooks/useDialogA11y";
 import { socialLinks } from "../data/portfolio";
 import { CloseIcon, DownloadIcon } from "./Icons";
+import PresenceOverlay from "./PresenceOverlay";
 
 interface ResumeModalProps {
   open: boolean;
@@ -36,14 +37,12 @@ export default function ResumeModal({ open, onClose }: ResumeModalProps) {
   return (
     <AnimatePresence>
       {open && (
-        <div className="print-resume-portal fixed inset-0 z-[240] flex items-center justify-center p-2 sm:p-6">
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={onClose}
-            className="no-print fixed inset-0 bg-black/80 lg:backdrop-blur-sm"
-          />
+        <PresenceOverlay
+          key="resume-modal-overlay"
+          className="print-resume-portal fixed inset-0 z-[240] flex items-center justify-center p-2 sm:p-6"
+          backdropClassName="no-print fixed inset-0 bg-black/80 lg:backdrop-blur-sm"
+          onDismiss={onClose}
+        >
 
           <motion.div
             ref={dialogRef}
@@ -354,7 +353,7 @@ export default function ResumeModal({ open, onClose }: ResumeModalProps) {
               </section>
             </div>
           </motion.div>
-        </div>
+        </PresenceOverlay>
       )}
     </AnimatePresence>
   );

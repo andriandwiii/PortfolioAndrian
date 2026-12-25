@@ -4,6 +4,7 @@ import { useLanguage } from "../context/LanguageContext";
 import { useDialogA11y } from "../hooks/useDialogA11y";
 import { credentialsData, type CredentialItem } from "../data/portfolio";
 import { ArrowRightIcon, ArrowUpRightIcon, CheckIcon, CloseIcon, ZoomInIcon } from "./Icons";
+import PresenceOverlay from "./PresenceOverlay";
 import {
   EASE_OUT_EXPO,
   KineticHeadline,
@@ -393,14 +394,12 @@ export default function CredentialsVault({ onInspectImage }: CredentialsVaultPro
 
       <AnimatePresence>
         {inspecting && (
-          <div className="no-print fixed inset-0 z-[220] flex items-center justify-center p-3 sm:p-4">
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setInspecting(null)}
-              className="fixed inset-0 bg-slate-950/70 lg:backdrop-blur-sm"
-            />
+          <PresenceOverlay
+            key="cred-modal-overlay"
+            className="no-print fixed inset-0 z-[220] flex items-center justify-center p-3 sm:p-4"
+            backdropClassName="fixed inset-0 bg-slate-950/70 lg:backdrop-blur-sm"
+            onDismiss={() => setInspecting(null)}
+          >
             <motion.div
               ref={modalRef}
               role="dialog"
@@ -491,7 +490,7 @@ export default function CredentialsVault({ onInspectImage }: CredentialsVaultPro
                 )}
               </div>
             </motion.div>
-          </div>
+          </PresenceOverlay>
         )}
       </AnimatePresence>
     </section>

@@ -529,7 +529,9 @@ export default function Masthead({ onOpenResume }: MastheadProps) {
               scale: mobileCompact ? 0.65 : 1,
             }}
             transition={{ duration: 0.32, ease: EASE_OUT_EXPO }}
-            className="flex items-center gap-2 overflow-hidden shrink-0"
+            className={`flex items-center gap-2 overflow-hidden shrink-0 ${
+              mobileCompact ? "pointer-events-none" : "pointer-events-auto"
+            }`}
           >
             {bottomLeftItems.map((item) => {
               const isActive = activeSection === item.id;
@@ -543,17 +545,12 @@ export default function Masthead({ onOpenResume }: MastheadProps) {
                   aria-hidden={mobileCompact}
                   aria-current={isActive ? "location" : undefined}
                   onClick={handleMobileNavSelect}
-                  className={`relative w-[50px] h-[44px] rounded-full flex items-center justify-center shrink-0 transition-colors ${
-                    isActive ? "text-white" : "text-ash hover:text-ivory"
+                  className={`relative w-[50px] h-[44px] rounded-full flex items-center justify-center shrink-0 transition-colors duration-200 ${
+                    isActive
+                      ? "bg-ember text-white shadow-sm"
+                      : "text-ash hover:text-ivory"
                   }`}
                 >
-                  {isActive && (
-                    <motion.span
-                      layoutId="mobile-bottom-active-pill"
-                      transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                      className="absolute inset-0 rounded-full bg-ember"
-                    />
-                  )}
                   <span className="relative z-10 flex items-center justify-center">{item.icon}</span>
                 </a>
               );
@@ -600,7 +597,9 @@ export default function Masthead({ onOpenResume }: MastheadProps) {
               scale: mobileCompact ? 0.65 : 1,
             }}
             transition={{ duration: 0.32, ease: EASE_OUT_EXPO }}
-            className="flex items-center gap-2 overflow-hidden shrink-0"
+            className={`flex items-center gap-2 overflow-hidden shrink-0 ${
+              mobileCompact ? "pointer-events-none" : "pointer-events-auto"
+            }`}
           >
             {bottomRightItems.map((item) => {
               const isActive = activeSection === item.id;
@@ -614,17 +613,12 @@ export default function Masthead({ onOpenResume }: MastheadProps) {
                   aria-hidden={mobileCompact}
                   aria-current={isActive ? "location" : undefined}
                   onClick={handleMobileNavSelect}
-                  className={`relative w-[50px] h-[44px] rounded-full flex items-center justify-center shrink-0 transition-colors ${
-                    isActive ? "text-white" : "text-ash hover:text-ivory"
+                  className={`relative w-[50px] h-[44px] rounded-full flex items-center justify-center shrink-0 transition-colors duration-200 ${
+                    isActive
+                      ? "bg-ember text-white shadow-sm"
+                      : "text-ash hover:text-ivory"
                   }`}
                 >
-                  {isActive && (
-                    <motion.span
-                      layoutId="mobile-bottom-active-pill"
-                      transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                      className="absolute inset-0 rounded-full bg-ember"
-                    />
-                  )}
                   <span className="relative z-10 flex items-center justify-center">{item.icon}</span>
                 </a>
               );

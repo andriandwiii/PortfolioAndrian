@@ -2,6 +2,7 @@ import { useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useDialogA11y } from "../hooks/useDialogA11y";
 import PortfolioImage from "./PortfolioImage";
+import PresenceOverlay from "./PresenceOverlay";
 import { CloseIcon } from "./Icons";
 
 interface ImageLightboxProps {
@@ -21,14 +22,12 @@ export default function ImageLightbox({ image, onClose }: ImageLightboxProps) {
   return (
     <AnimatePresence>
       {image && (
-        <div className="no-print fixed inset-0 z-[260] flex items-center justify-center p-3 sm:p-8">
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={onClose}
-            className="fixed inset-0 bg-slate-950/80 lg:backdrop-blur-sm"
-          />
+        <PresenceOverlay
+          key="lightbox-overlay"
+          className="no-print fixed inset-0 z-[260] flex items-center justify-center p-3 sm:p-8"
+          backdropClassName="fixed inset-0 bg-slate-950/80 lg:backdrop-blur-sm"
+          onDismiss={onClose}
+        >
 
           <motion.div
             ref={dialogRef}
@@ -66,7 +65,7 @@ export default function ImageLightbox({ image, onClose }: ImageLightboxProps) {
               />
             </div>
           </motion.div>
-        </div>
+        </PresenceOverlay>
       )}
     </AnimatePresence>
   );
