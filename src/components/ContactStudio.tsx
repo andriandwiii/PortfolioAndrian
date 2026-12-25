@@ -7,7 +7,6 @@ import { FileTextIcon, MailIcon } from "./Icons";
 import {
   EASE_OUT_EXPO,
   KineticHeadline,
-  SectionWatermark,
 } from "./ScrollMotion";
 
 interface ContactStudioProps {
@@ -108,7 +107,6 @@ export default function ContactStudio({ onOpenResume }: ContactStudioProps) {
       id="contact"
       className="relative w-full pt-16 pb-14 sm:pt-20 sm:pb-16 bg-cobalt-blueprint bg-texture-noise text-white transition-colors duration-300 overflow-x-clip"
     >
-      <SectionWatermark indexLabel="05" invert />
       <div className="relative z-10 max-w-[1320px] mx-auto px-4 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Left Column: Collaboration Intro & Service Scope arriving calmly from Left */}

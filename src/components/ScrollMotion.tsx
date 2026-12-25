@@ -3,8 +3,6 @@ import {
   motion,
   useInView,
   useReducedMotion,
-  useScroll,
-  useTransform,
 } from "framer-motion";
 
 export const EASE_OUT_EXPO = [0.22, 1, 0.36, 1] as const;
@@ -105,39 +103,6 @@ export function KineticHeadline({
         })}
       </span>
     </h2>
-  );
-}
-
-interface SectionWatermarkProps {
-  indexLabel: string;
-  invert?: boolean;
-}
-
-/** Architectural index numeral with gentle linear scroll glide on large viewports. */
-export function SectionWatermark({ indexLabel, invert = false }: SectionWatermarkProps) {
-  const ref = useRef<HTMLDivElement>(null);
-  const { enableParallax } = useDesktopScrollMotion();
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "end start"],
-  });
-  const x = useTransform(scrollYProgress, [0, 1], [14, -14]);
-
-  return (
-    <div
-      ref={ref}
-      aria-hidden="true"
-      className="pointer-events-none select-none hidden lg:block absolute top-10 right-8 z-0 overflow-hidden"
-    >
-      <motion.span
-        style={enableParallax ? { x } : undefined}
-        className={`block font-display font-extrabold text-[10rem] xl:text-[12rem] leading-none tracking-[-0.06em] ${
-          invert ? "text-white/[0.06]" : "text-ivory/[0.032]"
-        }`}
-      >
-        {indexLabel}
-      </motion.span>
-    </div>
   );
 }
 

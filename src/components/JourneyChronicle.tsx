@@ -6,7 +6,6 @@ import { ZoomInIcon } from "./Icons";
 import {
   EASE_OUT_EXPO,
   KineticHeadline,
-  SectionWatermark,
   useDesktopScrollMotion,
 } from "./ScrollMotion";
 import PortfolioImage from "./PortfolioImage";
@@ -71,7 +70,6 @@ export default function JourneyChronicle({ onInspectImage }: JourneyChroniclePro
       id="chronicle"
       className="relative w-full py-16 sm:py-24 bg-slatebase bg-texture-dots bg-texture-noise border-b border-ivory/10 overflow-x-clip"
     >
-      <SectionWatermark indexLabel="03" />
       <div className="relative z-10 max-w-[1320px] mx-auto px-4 sm:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12">
           <motion.div
