@@ -225,6 +225,46 @@ html.dark .bg-cobalt-blueprint {
   scrollbar-width: none;
 }
 
+/* Continuous tools marquee strip (GPU translate3d, pauses cleanly on hover, touch, focus, or reduced-motion) */
+@keyframes tools-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.tools-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: tools-marquee 46s linear infinite;
+  will-change: transform;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tools-marquee-root:hover .tools-marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+.tools-marquee-root[data-paused="true"] .tools-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tools-marquee-viewport {
+    overflow-x: auto !important;
+  }
+  .tools-marquee-dup {
+    display: none !important;
+  }
+  .tools-marquee-track {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
 /* Smooth theme switching: View Transitions radial clip-path + CSS fallback */
 html[data-theme-transitioning="true"],
 html[data-theme-transitioning="true"] body {

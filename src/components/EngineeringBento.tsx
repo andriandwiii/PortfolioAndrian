@@ -6,6 +6,7 @@ import {
   EASE_OUT_EXPO,
   KineticHeadline,
 } from "./ScrollMotion";
+import ToolsMarquee from "./ToolsMarquee";
 
 export default function EngineeringBento() {
   const { language, t } = useLanguage();
@@ -57,8 +58,9 @@ export default function EngineeringBento() {
   return (
     <section
       id="about"
-      className="relative w-full py-16 sm:py-24 bg-slatebase bg-texture-dots bg-texture-noise border-b border-ivory/10 transition-colors duration-300 overflow-x-clip"
+      className="relative w-full pb-16 sm:pb-24 bg-slatebase bg-texture-dots bg-texture-noise border-b border-ivory/10 transition-colors duration-300 overflow-x-clip"
     >
+      <ToolsMarquee />
       <div className="relative z-10 max-w-[1320px] mx-auto px-4 sm:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-14">
           <motion.div
