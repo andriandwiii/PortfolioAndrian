@@ -225,6 +225,47 @@ html.dark .bg-cobalt-blueprint {
   scrollbar-width: none;
 }
 
+/* Smooth theme switching: View Transitions radial clip-path + CSS fallback */
+html[data-theme-transitioning="true"],
+html[data-theme-transitioning="true"] body {
+  transition: none !important;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+html.theme-animating,
+html.theme-animating body,
+html.theme-animating header,
+html.theme-animating footer,
+html.theme-animating section,
+html.theme-animating nav,
+html.theme-animating article,
+html.theme-animating aside,
+html.theme-animating div,
+html.theme-animating span,
+html.theme-animating a,
+html.theme-animating button,
+html.theme-animating p,
+html.theme-animating h1,
+html.theme-animating h2,
+html.theme-animating h3 {
+  transition-property: background-color, color, border-color, box-shadow, fill, stroke !important;
+  transition-duration: 380ms !important;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
 /* Editorial print rules for interactive ATS Resume modal */
 @page {
   size: A4 portrait;

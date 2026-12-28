@@ -11,6 +11,7 @@ import { useLanguage } from "../context/LanguageContext";
 import { socialLinks } from "../data/portfolio";
 import { ArrowRightIcon, ArrowUpRightIcon, FileTextIcon, GitHubIcon, LinkedInIcon } from "./Icons";
 import { EASE_OUT_EXPO, useDesktopScrollMotion } from "./ScrollMotion";
+import HeroMatrixBackground from "./HeroMatrixBackground";
 import PortfolioImage from "./PortfolioImage";
 
 interface AtelierHeroProps {
@@ -74,7 +75,6 @@ export default function AtelierHero({ onOpenResume, onOpenCaseStudy }: AtelierHe
     target: sectionRef,
     offset: ["start start", "end start"],
   });
-  const gridParallaxY = useTransform(scrollYProgress, [0, 1], [0, 28]);
   const portraitScale = useTransform(scrollYProgress, [0, 1], [1, 1.04]);
 
   const disciplines = [
@@ -124,18 +124,8 @@ export default function AtelierHero({ onOpenResume, onOpenCaseStudy }: AtelierHe
       id="intro"
       className="relative w-full pt-6 pb-14 sm:pt-10 sm:pb-20 lg:pt-32 lg:pb-24 bg-void bg-texture-noise border-b border-ivory/10 overflow-hidden"
     >
-      {/* Subtle architectural coordinate grid + soft radial focal halo */}
-      <motion.div
-        aria-hidden="true"
-        style={{
-          y: enableParallax ? gridParallaxY : 0,
-          maskImage:
-            "radial-gradient(ellipse 85% 75% at 50% 35%, rgba(0, 0, 0, 1) 30%, transparent 96%)",
-          WebkitMaskImage:
-            "radial-gradient(ellipse 85% 75% at 50% 35%, rgba(0, 0, 0, 1) 30%, transparent 96%)",
-        }}
-        className="pointer-events-none absolute inset-x-0 top-0 h-[560px] bg-texture-grid"
-      />
+      {/* Interactive random monospace matrix backdrop replacing static Hero square grid */}
+      <HeroMatrixBackground containerRef={sectionRef} />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-[420px] opacity-100"

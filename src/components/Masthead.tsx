@@ -22,6 +22,26 @@ interface MastheadProps {
 const SECTION_IDS = ["intro", "work", "about", "chronicle", "credentials", "contact"] as const;
 const EASE_OUT_EXPO = [0.22, 1, 0.36, 1] as const;
 
+function AnimatedThemeGlyph({
+  theme,
+  className = "w-4 h-4",
+}: {
+  theme: "light" | "dark";
+  className?: string;
+}) {
+  return (
+    <motion.span
+      key={theme}
+      initial={{ rotate: -45, scale: 0.72, opacity: 0 }}
+      animate={{ rotate: 0, scale: 1, opacity: 1 }}
+      transition={{ duration: 0.28, ease: EASE_OUT_EXPO }}
+      className="inline-flex items-center justify-center"
+    >
+      {theme === "dark" ? <SunIcon className={className} /> : <MoonIcon className={className} />}
+    </motion.span>
+  );
+}
+
 export default function Masthead({ onOpenResume }: MastheadProps) {
   const { language, setLanguage, t } = useLanguage();
   const { theme, setTheme } = useTheme();
@@ -290,39 +310,41 @@ export default function Masthead({ onOpenResume }: MastheadProps) {
               {isCompact ? (
                 <button
                   type="button"
-                  onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+                  onClick={(e) => setTheme(theme === "dark" ? "light" : "dark", e)}
                   title={theme === "dark" ? t("themeLight") : t("themeDark")}
                   aria-label={theme === "dark" ? t("themeLight") : t("themeDark")}
                   className="w-9 h-9 rounded-full flex items-center justify-center text-ash hover:text-ivory hover:bg-slatebase transition-colors"
                 >
-                  {theme === "dark" ? <SunIcon className="w-4 h-4" /> : <MoonIcon className="w-4 h-4" />}
+                  <AnimatedThemeGlyph theme={theme} className="w-4 h-4" />
                 </button>
               ) : (
                 <>
-                  <button
+                  <motion.button
                     type="button"
-                    onClick={() => setTheme("light")}
+                    whileTap={{ scale: 0.9 }}
+                    onClick={(e) => setTheme("light", e)}
                     title={t("themeLight")}
                     aria-label={t("themeLight")}
                     aria-pressed={theme === "light"}
-                    className={`p-1.5 rounded-full transition-colors flex items-center justify-center ${
-                      theme === "light" ? "bg-ember text-white" : "text-ash hover:text-ivory"
+                    className={`p-1.5 rounded-full transition-colors duration-200 flex items-center justify-center ${
+                      theme === "light" ? "bg-ember text-white shadow-sm" : "text-ash hover:text-ivory"
                     }`}
                   >
                     <SunIcon className="w-3.5 h-3.5" />
-                  </button>
-                  <button
+                  </motion.button>
+                  <motion.button
                     type="button"
-                    onClick={() => setTheme("dark")}
+                    whileTap={{ scale: 0.9 }}
+                    onClick={(e) => setTheme("dark", e)}
                     title={t("themeDark")}
                     aria-label={t("themeDark")}
                     aria-pressed={theme === "dark"}
-                    className={`p-1.5 rounded-full transition-colors flex items-center justify-center ${
-                      theme === "dark" ? "bg-ember text-white" : "text-ash hover:text-ivory"
+                    className={`p-1.5 rounded-full transition-colors duration-200 flex items-center justify-center ${
+                      theme === "dark" ? "bg-ember text-white shadow-sm" : "text-ash hover:text-ivory"
                     }`}
                   >
                     <MoonIcon className="w-3.5 h-3.5" />
-                  </button>
+                  </motion.button>
                 </>
               )}
             </div>
@@ -395,14 +417,15 @@ export default function Masthead({ onOpenResume }: MastheadProps) {
           </a>
 
           <div className="flex items-center gap-1.5 shrink-0">
-            <button
+            <motion.button
               type="button"
-              onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+              whileTap={{ scale: 0.92 }}
+              onClick={(e) => setTheme(theme === "dark" ? "light" : "dark", e)}
               aria-label={theme === "dark" ? t("themeLight") : t("themeDark")}
               className="w-11 h-11 rounded-full border border-ivory/12 bg-slatebase flex items-center justify-center text-ivory hover:border-ember/40 transition-colors"
             >
-              {theme === "dark" ? <SunIcon className="w-4 h-4" /> : <MoonIcon className="w-4 h-4" />}
-            </button>
+              <AnimatedThemeGlyph theme={theme} className="w-4 h-4" />
+            </motion.button>
 
             <button
               type="button"
@@ -475,14 +498,15 @@ export default function Masthead({ onOpenResume }: MastheadProps) {
                 </span>
 
                 <div className="flex items-center gap-1 shrink-0">
-                  <button
+                  <motion.button
                     type="button"
-                    onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+                    whileTap={{ scale: 0.92 }}
+                    onClick={(e) => setTheme(theme === "dark" ? "light" : "dark", e)}
                     aria-label={theme === "dark" ? t("themeLight") : t("themeDark")}
                     className="w-11 h-11 rounded-xl border border-ivory/10 bg-slatebase flex items-center justify-center text-ivory"
                   >
-                    {theme === "dark" ? <SunIcon className="w-3.5 h-3.5" /> : <MoonIcon className="w-3.5 h-3.5" />}
-                  </button>
+                    <AnimatedThemeGlyph theme={theme} className="w-3.5 h-3.5" />
+                  </motion.button>
                   <button
                     type="button"
                     onClick={() => setLanguage(language === "id" ? "en" : "id")}
