@@ -172,6 +172,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
           Math.max(x, window.innerWidth - x),
           Math.max(y, window.innerHeight - y)
         );
+        const toDark = nextTheme === "dark";
 
         root.setAttribute("data-theme-transitioning", "true");
 
@@ -186,19 +187,51 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
           transition.ready
             .then(() => {
-              root.animate(
-                {
-                  clipPath: [
-                    `circle(0px at ${x}px ${y}px)`,
-                    `circle(${endRadius}px at ${x}px ${y}px)`,
+              const easing = "cubic-bezier(0.32, 0.02, 0.16, 1)";
+              const duration = 950;
+              const finalRadius = Math.ceil(endRadius * 1.12);
+
+              if (toDark) {
+                // Dusk eclipse: gentle circular veil expanding calmly from clicked control
+                root.animate(
+                  [
+                    { clipPath: `circle(0px at ${x}px ${y}px)`, opacity: 0.14, offset: 0 },
+                    {
+                      clipPath: `circle(${Math.round(finalRadius * 0.24)}px at ${x}px ${y}px)`,
+                      opacity: 0.88,
+                      offset: 0.28,
+                    },
+                    { clipPath: `circle(${finalRadius}px at ${x}px ${y}px)`, opacity: 1, offset: 1 },
                   ],
-                },
-                {
-                  duration: 500,
-                  easing: "cubic-bezier(0.22, 1, 0.36, 1)",
-                  pseudoElement: "::view-transition-new(root)",
-                }
-              );
+                  {
+                    duration,
+                    easing,
+                    pseudoElement: "::view-transition-new(root)",
+                  }
+                );
+              } else {
+                // Dawn horizon: wide elliptical daylight wave gliding outward from the toggle
+                root.animate(
+                  [
+                    { clipPath: `ellipse(0px 0px at ${x}px ${y}px)`, opacity: 0.12, offset: 0 },
+                    {
+                      clipPath: `ellipse(${Math.round(finalRadius * 0.56)}px ${Math.round(finalRadius * 0.34)}px at ${x}px ${y}px)`,
+                      opacity: 0.9,
+                      offset: 0.38,
+                    },
+                    {
+                      clipPath: `ellipse(${finalRadius}px ${finalRadius}px at ${x}px ${y}px)`,
+                      opacity: 1,
+                      offset: 1,
+                    },
+                  ],
+                  {
+                    duration,
+                    easing,
+                    pseudoElement: "::view-transition-new(root)",
+                  }
+                );
+              }
             })
             .catch(() => {
               // Ignore aborted or skipped view transition animations
@@ -227,7 +260,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       fallbackTimerRef.current = window.setTimeout(() => {
         root.classList.remove("theme-animating");
         fallbackTimerRef.current = null;
-      }, 420);
+      }, 820);
     },
     [theme, clearFallbackTransition]
   );

@@ -32,9 +32,9 @@ function AnimatedThemeGlyph({
   return (
     <motion.span
       key={theme}
-      initial={{ rotate: -45, scale: 0.72, opacity: 0 }}
+      initial={{ rotate: -135, scale: 0.6, opacity: 0 }}
       animate={{ rotate: 0, scale: 1, opacity: 1 }}
-      transition={{ duration: 0.28, ease: EASE_OUT_EXPO }}
+      transition={{ duration: 0.68, ease: EASE_OUT_EXPO }}
       className="inline-flex items-center justify-center"
     >
       {theme === "dark" ? <SunIcon className={className} /> : <MoonIcon className={className} />}

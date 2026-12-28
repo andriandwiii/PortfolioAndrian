@@ -244,9 +244,9 @@ export default function FooterBar() {
               >
                 <motion.span
                   key={theme}
-                  initial={{ rotate: -45, opacity: 0 }}
-                  animate={{ rotate: 0, opacity: 1 }}
-                  transition={{ duration: 0.25 }}
+                  initial={{ rotate: -135, scale: 0.6, opacity: 0 }}
+                  animate={{ rotate: 0, scale: 1, opacity: 1 }}
+                  transition={{ duration: 0.68, ease: EASE_OUT_EXPO }}
                 >
                   {theme === "dark" ? (
                     <SunIcon className="w-3.5 h-3.5" />

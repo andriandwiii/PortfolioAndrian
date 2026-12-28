@@ -265,7 +265,7 @@ html.dark .bg-cobalt-blueprint {
   }
 }
 
-/* Smooth theme switching: View Transitions radial clip-path + CSS fallback */
+/* Smooth theme switching: View Transitions celestial wave + CSS fallback */
 html[data-theme-transitioning="true"],
 html[data-theme-transitioning="true"] body {
   transition: none !important;
@@ -300,10 +300,11 @@ html.theme-animating button,
 html.theme-animating p,
 html.theme-animating h1,
 html.theme-animating h2,
-html.theme-animating h3 {
+html.theme-animating h3,
+html.theme-animating svg {
   transition-property: background-color, color, border-color, box-shadow, fill, stroke !important;
-  transition-duration: 380ms !important;
-  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1) !important;
+  transition-duration: 780ms !important;
+  transition-timing-function: cubic-bezier(0.32, 0.02, 0.16, 1) !important;
 }
 
 /* Editorial print rules for interactive ATS Resume modal */
