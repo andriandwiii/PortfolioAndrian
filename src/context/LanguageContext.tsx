@@ -32,7 +32,6 @@ const translations = {
 
     // Hero
     heroCoord: "Madiun, Jawa Timur",
-    heroBadge: "Lulusan Cum Laude D3 Teknik Informatika UNS · IPK 3,72",
     heroHeadlinePre: "Merancang",
     heroHeadlineAccent: "Sistem Skalabel",
     heroHeadlineMid: "& Antarmuka",
@@ -41,6 +40,7 @@ const translations = {
       "Saya Andrian Dwi Saputra, Full-Stack Web, Mobile, IoT & AI Engineer yang membangun layanan backend terstruktur, basis data relasional, serta aplikasi yang nyaman digunakan.",
     heroCtaWork: "Jelajahi Karya Pilihan",
     heroCtaResume: "Buka CV Interaktif",
+    portraitBrushAria: "Arahkan kursor atau ketuk untuk lensa hover potret monokrom, klik untuk mengunci",
     focusTab1: "Full-Stack Web",
     focusTab2: "IoT & Visi AI",
     focusTab3: "Mobile & UI/UX",
@@ -147,7 +147,6 @@ const translations = {
 
     // Hero
     heroCoord: "Madiun, East Java",
-    heroBadge: "Cum Laude Informatics Graduate UNS · 3.72 GPA",
     heroHeadlinePre: "Engineering",
     heroHeadlineAccent: "Scalable Systems",
     heroHeadlineMid: "& Precise",
@@ -156,6 +155,7 @@ const translations = {
       "I'm Andrian Dwi Saputra, a Full-Stack Web, Mobile, IoT & AI Engineer building structured backend services, normalized databases, and refined web/mobile apps.",
     heroCtaWork: "Explore Selected Work",
     heroCtaResume: "Open Interactive CV",
+    portraitBrushAria: "Hover or tap for monochrome portrait spotlight reveal, click to lock",
     focusTab1: "Full-Stack Web",
     focusTab2: "IoT & AI Vision",
     focusTab3: "Mobile & UI/UX",

@@ -4,6 +4,7 @@ export type Language = "id" | "en";
 
 export const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }> = {
   "/img/profile.webp": { width: 890, height: 1112 },
+  "/img/profile-hover.webp": { width: 890, height: 1112 },
   "/img/growsafe mockup.webp": { width: 933, height: 1400 },
   "/img/rintisku1.webp": { width: 1400, height: 933 },
   "/img/rintisku2.webp": { width: 1400, height: 692 },

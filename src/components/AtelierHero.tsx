@@ -12,6 +12,7 @@ import { socialLinks } from "../data/portfolio";
 import { ArrowRightIcon, ArrowUpRightIcon, FileTextIcon, GitHubIcon, LinkedInIcon } from "./Icons";
 import { EASE_OUT_EXPO, useDesktopScrollMotion } from "./ScrollMotion";
 import HeroMatrixBackground from "./HeroMatrixBackground";
+import HeroPortraitBrush from "./HeroPortraitBrush";
 import PortfolioImage from "./PortfolioImage";
 
 interface AtelierHeroProps {
@@ -140,16 +141,13 @@ export default function AtelierHero({ onOpenResume, onOpenCaseStudy }: AtelierHe
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, ease: EASE_OUT_EXPO }}
-          className="flex flex-wrap items-center justify-between gap-3 pb-6 mb-8 border-b border-ivory/10 text-xs"
+          className="flex flex-wrap items-center gap-3 pb-6 mb-8 border-b border-ivory/10 text-xs"
         >
           <span className="inline-flex items-center gap-2 font-medium text-ash">
             <span className="w-2 h-2 rounded-full bg-volt shrink-0" aria-hidden="true" />
             <span>{t("statusAvailable")}</span>
             <span className="text-ivory/30" aria-hidden="true">/</span>
             <span>{t("heroCoord")}</span>
-          </span>
-          <span className="font-mono text-[11px] font-medium text-emberdeep">
-            {t("heroBadge")}
           </span>
         </motion.div>
 
@@ -338,26 +336,30 @@ export default function AtelierHero({ onOpenResume, onOpenCaseStudy }: AtelierHe
             className="lg:col-span-5"
           >
             <div className="rounded-3xl border border-ivory/12 bg-slatebase p-3 shadow-sm lg:shadow-[0_18px_45px_-18px_rgb(15_23_42/0.12)]">
-              <div className="relative aspect-[4/4.3] rounded-2xl overflow-hidden bg-slateelev group">
+              <div className="relative aspect-[4/4.3] rounded-2xl overflow-hidden bg-slateelev">
                 <motion.div
                   style={enableParallax ? { scale: portraitScale } : undefined}
-                  className="w-full h-full will-change-transform"
+                  className="relative w-full h-full will-change-transform"
                 >
                   <PortfolioImage
                     src="/img/profile.webp"
                     alt="Andrian Dwi Saputra"
                     priority
                     wipeDirection="up"
-                    className="w-full h-full object-cover object-top transition-transform duration-700 ease-out lg:group-hover:scale-[1.03]"
+                    className="w-full h-full object-cover object-top"
+                  />
+                  <HeroPortraitBrush
+                    hoverSrc="/img/profile-hover.webp"
+                    ariaLabel={t("portraitBrushAria")}
                   />
                 </motion.div>
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/15 to-transparent pointer-events-none" />
+                <div className="absolute inset-0 z-20 bg-gradient-to-t from-slate-950/75 via-slate-950/15 to-transparent pointer-events-none" />
 
                 <motion.div
                   initial={{ opacity: 0, y: 14 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.45, delay: 0.34, ease: EASE_OUT_EXPO }}
-                  className="absolute bottom-3 left-3 right-3 rounded-xl border border-white/20 bg-white/95 dark:bg-slate-900/95 p-3.5"
+                  className="pointer-events-none absolute bottom-3 left-3 right-3 z-30 rounded-xl border border-white/20 bg-white/95 dark:bg-slate-900/95 p-3.5"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <div>
