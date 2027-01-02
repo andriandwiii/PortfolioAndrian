@@ -39,7 +39,7 @@ export function KineticHeadline({
   prefix,
   accent,
   className = "",
-  accentClassName = "font-serif italic font-normal text-emberdeep",
+  accentClassName = "text-emberdeep",
 }: KineticHeadlineProps) {
   const prefersReduced = Boolean(useReducedMotion());
   const headingRef = useRef<HTMLHeadingElement>(null);

@@ -156,7 +156,7 @@ export default function SelectedWorks({ onOpenCaseStudy, onInspectImage }: Selec
             <KineticHeadline
               prefix={t("workTitlePre")}
               accent={t("workTitleAccent")}
-              className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl tracking-[-0.03em] text-ivory leading-[1.1] max-w-2xl"
+              className="font-headline font-bold text-3xl sm:text-4xl lg:text-5xl tracking-[-0.025em] text-ivory leading-[1.06] max-w-2xl"
             />
           </motion.div>
 

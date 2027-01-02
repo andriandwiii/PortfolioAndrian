@@ -75,7 +75,7 @@ export default function EngineeringBento() {
             <KineticHeadline
               prefix={t("aboutTitlePre")}
               accent={t("aboutTitleAccent")}
-              className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl tracking-[-0.03em] text-ivory leading-[1.1] max-w-3xl"
+              className="font-headline font-bold text-3xl sm:text-4xl lg:text-5xl tracking-[-0.025em] text-ivory leading-[1.06] max-w-3xl"
             />
           </motion.div>
 

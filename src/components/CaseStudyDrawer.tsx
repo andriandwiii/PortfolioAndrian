@@ -535,7 +535,7 @@ export default function CaseStudyDrawer({
                 </div>
 
                 <div className="lg:col-span-8 p-5 sm:p-10 lg:p-12">
-                  <h2 id="case-study-title" className="font-display font-extrabold text-2xl sm:text-4xl tracking-[-0.03em] text-ivory leading-tight mb-3">
+                  <h2 id="case-study-title" className="font-headline font-bold text-2xl sm:text-4xl tracking-[-0.025em] text-ivory leading-[1.06] mb-3">
                     {study.title}
                   </h2>
                   <p className="font-serif italic text-lg sm:text-2xl text-ash mb-8 pb-6 border-b border-ivory/12">

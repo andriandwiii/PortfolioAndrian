@@ -154,7 +154,7 @@ export default function AtelierHero({ onOpenResume, onOpenCaseStudy }: AtelierHe
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div className="lg:col-span-7 flex flex-col">
             <div>
-              <h1 className="font-display font-extrabold text-[clamp(2.25rem,5.4vw,4.35rem)] leading-[1.06] tracking-[-0.03em] text-ivory mb-5 sm:mb-6">
+              <h1 className="font-headline font-bold text-[clamp(2.25rem,5.4vw,4.35rem)] leading-[1.03] tracking-[-0.025em] text-ivory mb-5 sm:mb-6">
                 <motion.span
                   initial={{ opacity: 0, y: 18 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -162,7 +162,7 @@ export default function AtelierHero({ onOpenResume, onOpenCaseStudy }: AtelierHe
                   className="inline-block"
                 >
                   {t("heroHeadlinePre")}{" "}
-                  <span className="font-serif italic font-normal text-emberdeep text-[1.08em]">
+                  <span className="text-emberdeep">
                     {t("heroHeadlineAccent")}
                   </span>
                 </motion.span>{" "}

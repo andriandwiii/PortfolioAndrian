@@ -123,8 +123,8 @@ export default function ContactStudio({ onOpenResume }: ContactStudioProps) {
             <KineticHeadline
               prefix={t("contactTitlePre")}
               accent={t("contactTitleAccent")}
-              className="font-display font-bold text-3xl sm:text-4xl lg:text-[42px] tracking-[-0.03em] text-white leading-[1.1] mb-4"
-              accentClassName="font-serif italic font-normal text-blue-100"
+              className="font-headline font-bold text-3xl sm:text-4xl lg:text-[42px] tracking-[-0.025em] text-white leading-[1.06] mb-4"
+              accentClassName="text-blue-100"
             />
             <p className="text-sm sm:text-base text-blue-50 leading-relaxed mb-6">
               {t("contactSub")}

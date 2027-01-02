@@ -30,6 +30,14 @@ export default {
       },
       fontFamily: {
         display: ["'Plus Jakarta Sans'", "system-ui", "sans-serif"],
+        headline: [
+          "'Neue Haas Grotesk Display Pro'",
+          "'Helvetica Neue'",
+          "Helvetica",
+          "'Plus Jakarta Sans'",
+          "system-ui",
+          "sans-serif",
+        ],
         serif: ["'Instrument Serif'", "serif"],
         sans: ["'Plus Jakarta Sans'", "system-ui", "sans-serif"],
         mono: ["'JetBrains Mono'", "monospace"],
